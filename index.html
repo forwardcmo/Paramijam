@@ -112,7 +112,7 @@ details[open] .pj-plus{transform:rotate(45deg)}
       <span>Park City, UT · Jan 26 – 28, 2027</span>
     </div>
 
-    <a class="pj-bf" href="/tickets" aria-label="Drop 2 is live: half price tickets"><span class="pj-bf-dot" aria-hidden="true"></span><span class="pj-bf-a">Drop 2 is live</span><span class="pj-bf-b">Half price!</span></a>
+    <a class="pj-bf pj-bf-12" href="/12days" aria-label="12 Days of Paramijam: Day 1 of 12, buy tickets today, get a Lola Blanket"><span class="pj-bf-dot" aria-hidden="true"></span><span class="pj-bf-a">Day 1 of 12</span><span class="pj-bf-b">Buy tickets TODAY, get a LOLA Blanket!</span></a>
     <div style="display:flex;flex-direction:column;gap:clamp(16px,4vh,48px)">
       <div style="position:relative;width:min(100%,1000px,85vh);aspect-ratio:518/100;animation:fadeUp .9s ease-out 1.4s both">
         <img src="assets/paramijam-wordmark-text.svg" alt="paramijam" style="position:absolute;inset:0;width:100%;height:100%">
@@ -434,7 +434,7 @@ details[open] .pj-plus{transform:rotate(45deg)}
 <!-- 11 DROPS -->
 <div class="pj-site" style="background:#0B0A0A;color:#fff;font-family:'Helvetica Neue',Helvetica,Arial,sans-serif">
 <section class="pj-sec" id="drops" data-screen-label="11 Drops"><div class="pj-wrap"><div class="pj-sec-head"><div><span class="pj-eyebrow">&gt; How drops work</span><h2 class="pj-h2">Tickets are on sale every day. <em>Drops</em> are the deals.</h2></div><p class="pj-p">Each drop has its own limited batch of tickets and its own perks. <a href="/tickets#drops">More on drops</a>.</p></div>
-<div class="pj-drops"><div class="pj-drop closed"><span class="pj-st">CLOSED</span><b>Drop 1</b><span class="pj-dt">Nov 3–13</span><p>The first 120 tickets at $300 off. Done and dusted.</p></div><div class="pj-drop live"><span class="pj-st">LIVE NOW</span><b>Drop 2 · Black Friday</b><span class="pj-dt">Nov 17–Dec 4</span><p>50% off GA, Preferred and VIP, buy now and pay later, and a $100 GTA VI gift card per ticket bought Nov 17–20. 100 tickets.</p></div><div class="pj-drop "><span class="pj-st">NEXT</span><b>Next drop</b><span class="pj-dt">Dec 5–7</span><p>Revealed when it opens.</p></div><div class="pj-drop "><span class="pj-st">LOCKED</span><b>12 Days of Christmas</b><span class="pj-dt">Dec 8–23</span><p>A new reason to buy every day for 12 days.</p></div><div class="pj-drop "><span class="pj-st">LOCKED</span><b>Holiday drop</b><span class="pj-dt">Dec 24–Jan 4</span><p>Revealed when it opens.</p></div><div class="pj-drop "><span class="pj-st">LOCKED</span><b>Final call</b><span class="pj-dt">Jan 5–24</span><p>Last chance for remaining seats. Pay now only.</p></div></div></div></section>
+<div class="pj-drops"><div class="pj-drop closed"><span class="pj-st">CLOSED</span><b>Drop 1</b><span class="pj-dt">Nov 3–13</span><p>The first 120 tickets at $300 off. Done and dusted.</p></div><div class="pj-drop live"><span class="pj-st">LIVE NOW</span><b>Drop 2 · Black Friday</b><span class="pj-dt">Nov 17–Dec 4</span><p>50% off GA, Preferred and VIP, buy now and pay later, and a $100 GTA VI gift card per ticket bought Nov 17–20. 100 tickets.</p></div><div class="pj-drop "><span class="pj-st">NEXT</span><b>12 Days of Paramijam</b><span class="pj-dt">Dec 3–18</span><p>A new gift every weekday at 6 AM ET. Buy that day and the gift is yours. <a href="/12days">See the gifts</a></p></div><div class="pj-drop "><span class="pj-st">LOCKED</span><b>Holiday drop</b><span class="pj-dt">Dec 24–Jan 4</span><p>Revealed when it opens.</p></div><div class="pj-drop "><span class="pj-st">LOCKED</span><b>Final call</b><span class="pj-dt">Jan 5–24</span><p>Last chance for remaining seats. Pay now only.</p></div></div></div></section>
 </div>
 
 <!-- 13 SITE FOOTER -->
@@ -520,7 +520,7 @@ class Component extends DCLogic {
       heroUrgency: soldOut ? 'Drop 2 is coming.' : "Once they're gone, they're gone.",
       seatsLeftNum: String(left), bigMeter: seg(120, claimed), midMeter: seg(40, claimed),
       daysLeft: String(Math.ceil(d / 86400)), daysUnit: Math.ceil(d / 86400) === 1 ? 'day' : 'days', daysUnitUpper: Math.ceil(d / 86400) === 1 ? 'DAY' : 'DAYS',
-      daysLine: soldOut ? 'Drop 2 is sold out. The next drop opens Dec 5.' : 'until Drop 2 closes on Dec 4 (or once it\'s sold out)',
+      daysLine: soldOut ? 'Drop 2 is sold out. The 12 Days of Paramijam starts Dec 3.' : 'until Drop 2 closes on Dec 4 (or once it\'s sold out)',
       remainingHeadline: soldOut ? 'Drop 1 is sold out.' : 'tickets remaining in Drop 1.',
       leftLabel: soldOut ? '0 LEFT' : left + ' LEFT',
       dropEyebrow: soldOut ? 'DROP 2 · SOLD OUT' : 'DROP 2 · LIVE NOW · 50% OFF',
@@ -729,5 +729,18 @@ class Component extends DCLogic {
   var tries=0,t=setInterval(function(){var g=document.querySelector('.pj-rotate');if(g&&g.children.length){clearInterval(t);start(g);}else if(++tries>100)clearInterval(t);},150);
 })();
 </script>
-</body>
+<script>(function(){
+var G=JSON.parse(atob("d1nIhs2Yl52dlJ3YgUEWVxEIlhGdgQXZnBCLZFERPRFIzRXZrNWa0BSe1JkIgojIiJCIsISayZkIgojIkdnIgwiIaBDM6ADM6ETMUhTMtITMtYjMwIjIgojI0JCIsITMgojIkJyegwSfiESZpR2bvhGIl5WdEBSZoRHI0V2ZgwSWBR0TUByc0V2ajlGdgkXdCJCI6IiYiACLiUHaUJCI6ICZ3JCIsIiWwAjOwAjOxEDV3ETLyETL2IDMyICI6ICdiACLxEDI6ICZisHIs0nIhs2YhB3ajFmYgMUSUFUTP5EIhBCdldGIskVQE9EVgMHdlt2YpRHI5VnQiAiOiImIgwiIkV2ViAiOiQ2diACLioFMwoDMwoTMxQlNx0iMx0iNyAjMiAiOiQnIgwCMxAiOiQmI7BCL9JSIl5Wa3BicvBSerNXaodHI0V2ZgwSWBR0TUByc0V2ajlGdgkXdCJCI6IiYiACLiUWdUJCI6ICZ3JCIsIiWwAjOwAjOxEDV1ETLyETL2IDMyICI6ICdiACL5AiOiQmI7BCL9JSIQlkVgQnclNmbvNGI0V2ZgwSWBR0TUByc0V2ajlGdgkXdCJCI6IiYiACLi42bNJCI6ICZ3JCIsIiWwAjOwAjOxEDV0ETLyETL2IDMyICI6ICdiACL4AiOiQmI7BCL9JSI0V2cgUmb1REIPdURMBSZoRHI0V2ZgwSWBR0TUByc0V2ajlGdgkXdCJCI6IiYiACLikmcGJCI6ICZ3JCIsIiWwAjOwAjOxEDVxETLyETL2IDMyICI6ICdiACL3AiOiQmI7BCL9JSIDx0Ug02byZGIlRWayBCUJZFIhBCdldGIskVQE9EVgMHdlt2YpRHI5VnQiAiOiImIgwiI1hGViAiOiQ2diACLioFMwoDMwoTMxQFMx0iMx0iNyAjMiAiOiQnIgwiNgojIkJyegwSfiEiclRWYWBCa0JXYEByTHVETgQXZnBCLZFERPRFIzRXZrNWa0BSe1JkIgojIiJCIsICZldlIgojIkdnIgwiIaBDM6ADM6ETMUlDMtITMtYjMwIjIgojI0JCIsUDI6ICZisHIs0nIhUWak92boBSYgsCIJZFIBR1RgQXZnBCLZFERPRFIzRXZrNWa0BSe1JkIgojIiJCIsISZ1RlIgojIkdnIgwiIaBDM6ADM6ETMUhDMtITMtYjMwIjIgojI0JCIsQDI6ICZisHIs0nIhM3chBHISFkQg4URQ9EIuFGI0V2ZgwSWBR0TUByc0V2ajlGdgkXdCJCI6IiYiACLi42bNJCI6ICZ3JCIsIiWwAjOwAjOxEDV3ATLyETL2IDMyICI6ICdiACLzAiOiQmI7BCL9JSIu92YsFmRg0Wdp5mblxGbp1EIPdURMBSYg4Wa3BCLZFERPRFIzRXZrNWa0BSe1JkIgojIiJCIsISayZkIgojIkdnIgwiIaBDM6ADM6ETMURDMtITMtYjMwIjIgojI0JCIsIDI6ICZisHIs0nIhQXZr5WYsJEIBx0TMBSYgQXZnBCLZFERPRFIzRXZrNWa0BSe1JkIgojIiJCIsISdoRlIgojIkdnIgwiIaBDM6ADM6ETMUNDMtITMtYjMwIjIgojI0JCIsEDI6ICZis3W".split("").reverse().join("")));G.forEach(function(g){g.a=Date.parse(g.t);g.e=g.a+864e5});
+var q=new URLSearchParams(location.search),at=q.get('at'),off=at?Date.parse(at)-Date.now():0;
+function tick(){var el=document.querySelector('.pj-bf-12');if(!el)return;var t=Date.now()+off,live=null,next=null;
+ G.forEach(function(g){if(t>=g.a&&t<g.e)live=g;if(t<g.a&&!next)next=g});
+ var a,b,href='/12days';
+ if(live){a='Day '+live.d+' of 12';b=live.b}
+ else if(next){a='Day '+next.d+' of 12';b='Next gift drops '+next.wd+' 6 AM ET!'}
+ else{a='Paramijam 2027';b='Get your tickets!';href='/tickets'}
+ var A=el.querySelector('.pj-bf-a'),B=el.querySelector('.pj-bf-b');
+ if(A.textContent!==a)A.textContent=a;if(B.textContent!==b)B.textContent=b;
+ if(el.getAttribute('href')!==href&&href==='/tickets')el.setAttribute('href',href);
+ var l=a+': '+b;if(el.getAttribute('aria-label')!==l)el.setAttribute('aria-label',l)}
+tick();setInterval(tick,1000);})();</script></body>
 </html>
