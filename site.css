@@ -281,3 +281,9 @@ a.pj-bf:hover,a.pj-bf:focus-visible{background:#000!important;color:#20FC8F!impo
 .pj-also a{display:flex;justify-content:space-between;align-items:baseline;gap:16px;padding:14px 0;border-top:1px dashed var(--g3);color:var(--g6)!important;text-decoration:none;font-weight:700;font-size:clamp(16px,1.3vw,19px);letter-spacing:-.015em}
 .pj-also a:hover{color:var(--white)!important}
 .pj-also-go{flex:none;font-family:var(--mono);font-size:12px;letter-spacing:.06em;text-transform:uppercase;color:var(--jam)}
+
+/* 12 Days hero sticker */
+.pj-bf.pj-bf-12{width:clamp(200px,18vw,270px);padding:0 24px;gap:6px}
+.pj-bf-12 .pj-bf-a{max-width:none;font-size:clamp(12px,1vw,14px)}
+.pj-bf-12 .pj-bf-b{font-size:clamp(16px,1.45vw,22px);line-height:1.02;letter-spacing:-.02em;max-width:12ch}
+@media (max-width:900px){.pj-bf.pj-bf-12{width:auto;padding:10px 14px;flex-wrap:wrap}.pj-bf-12 .pj-bf-b{font-family:'IBM Plex Mono',monospace;font-size:13px;letter-spacing:.04em;max-width:none}}

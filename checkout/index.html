@@ -325,13 +325,30 @@ const SIZES = ['XS', 'S', 'M', 'L', 'XL', '2XL', '3XL'];
 const KNOW = ['Partner (Club 7739 Member)', 'Evaluating Paramify', 'Current Customer', 'Previous Customer', 'Brand Ambassador', 'None. Paramify is new to me!'];
 const FW = ['FedRAMP Rev5', 'FedRAMP 20x', 'FISMA', 'DoD ATO', 'CMMC', 'Other'];
 const ADDON = 150, MAXQ = 10, KEY = 'pj-checkout-v1';
-const DROP = { name: 'Drop 2', cap: 100, pct: 50, label: 'Drop 2: 50% off', tiers: ['ga', 'preferred', 'vip'], ends: Date.parse('2026-12-04T23:59:59-07:00') };
+const DROP = { name: 'Drop 3', cap: 80, pct: 50, label: 'Drop 3: 50% off', tiers: ['ga', 'preferred', 'vip'], ends: Date.parse('2027-01-04T23:59:59-07:00') };
 const PAY_LATER_UNTIL = Date.parse('2027-01-04T23:59:59-07:00'), INVOICE_DUE = 'Jan 15, 2027';
-const dropOn = adv => !adv && Date.now() <= DROP.ends;
+let SRV_DROP = null; /* the checkout server says whether the drop discount is live; it decides the real charge */
+const dropOn = adv => !adv && (SRV_DROP === null ? Date.now() <= DROP.ends : SRV_DROP);
+// 12 Days of Paramijam. Each gift runs 6 AM ET on its date to 6 AM ET the next day. The worker stamps the real gift day on the order.
+const G12 = [
+  { d: 1, t: '2026-12-03', n: 'Lola Blanket' },
+  { d: 2, t: '2026-12-04', n: 'LEGO Millennium Falcon drawing', draw: true },
+  { d: 3, t: '2026-12-07', n: 'Open bar pass' },
+  { d: 4, t: '2026-12-08', n: 'GTA VI + GTA hoodie', qs: [{ k: 'giftA', q: 'GTA VI: which console?', opts: ['PS5', 'Xbox Series X|S'] }, { k: 'giftB', q: 'GTA hoodie size', opts: SIZES }] },
+  { d: 5, t: '2026-12-09', n: 'LEGO Darth Vader set' },
+  { d: 6, t: '2026-12-10', n: 'VIP ride from SLC airport', qs: [{ k: 'giftA', q: 'When do you land at SLC?', opts: ['Sun, Jan 24', 'Mon, Jan 25', 'Tue, Jan 26', 'Not sure yet', 'Not flying into SLC'] }] },
+  { d: 7, t: '2026-12-11', n: 'LEGO Dune set' },
+  { d: 8, t: '2026-12-14', n: 'Private concert VIP section' },
+  { d: 9, t: '2026-12-15', n: 'Bottle of whisky or wine', qs: [{ k: 'giftA', q: 'Whisky or wine?', opts: ['Whisky', 'Red wine', 'White wine', 'Surprise me'], hint: 'REQUIRED · 21+ ONLY' }] },
+  { d: 10, t: '2026-12-16', n: 'Nomatic backpack' },
+  { d: 11, t: '2026-12-17', n: 'Custom Dune collab hoodie', qs: [{ k: 'giftA', q: 'Dune hoodie size', opts: SIZES }] },
+  { d: 12, t: '2026-12-18', n: 'Paramijam Luxe crewneck', qs: [{ k: 'giftA', q: 'Luxe crewneck size', opts: SIZES }] }
+];
+const giftAt = ms => G12.find(g => { const a = Date.parse(g.t + 'T11:00:00Z'); return ms >= a && ms < a + 864e5; }) || null;
 const EMAIL = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 const DEMO = { kennyeatworld: { label: 'Drop 1: $300 off every ticket', perTicket: 300 }, cab2027: { label: 'Advisory + partner pass', capOne: 599, tiers: ['preferred', 'vip', 'black'] } };
 const money = n => (n < 0 ? '-' : '') + '$' + Math.abs(n).toLocaleString('en-US', { minimumFractionDigits: Math.abs(n) % 1 ? 2 : 0, maximumFractionDigits: 2 });
-const blank = t => ({ tier: t, first: '', last: '', email: '', title: '', company: '', phone: '', diet: '', access: '', fit: '', size: '', know: '', fw: [], fwOther: '', wType: '', sport: '', lesson: '', equip: '', tue: '', wed: '', ws: [], addW: false, addK: false });
+const blank = t => ({ tier: t, first: '', last: '', email: '', title: '', company: '', phone: '', diet: '', access: '', fit: '', size: '', know: '', fw: [], fwOther: '', wType: '', sport: '', lesson: '', equip: '', tue: '', wed: '', ws: [], addW: false, addK: false, giftA: '', giftB: '' });
 const tierOf = id => TIERS.find(t => t.id === id);
 const chip = (on, label, pick) => ({ label, pick, bg: on ? '#20FC8F' : 'transparent', fg: on ? '#000000' : '#FFFFFF', bd: on ? '#20FC8F' : '#343434' });
 
@@ -358,7 +375,7 @@ class Component extends DCLogic {
   api() { return (this.props.apiUrl || '').trim().replace(/\/$/, ''); }
   async pollLeft() {
     const a = this.api(); if (!a) return;
-    try { const j = await (await fetch(a + '/count')).json(); if (typeof j.left === 'number') this.setState({ left: j.left }); } catch (e) {}
+    try { const j = await (await fetch(a + '/count', { cache: 'no-store' })).json(); if (typeof j.dropLive === 'boolean') SRV_DROP = j.dropLive; if (typeof j.left === 'number') this.setState({ left: j.left }); } catch (e) {}
   }
   async loadOrder(id, finish, tries) {
     const a = this.api(); if (!a) return;
@@ -428,14 +445,20 @@ class Component extends DCLogic {
       return { qty, att, buyer: Math.min(st.buyer, Math.max(0, att.length - 1)), fill: att.length > 1 ? st.fill : '', err: '' };
     });
   }
+  gift() {
+    const o = this.state.order;
+    if (o) return o.gift12 ? G12.find(g => g.d === o.gift12.day) || null : null;
+    let off = 0; try { const at = new URLSearchParams(location.search).get('at'); if (at) off = Date.parse(at) - Date.now(); } catch (e) {}
+    return giftAt(Date.now() + (off || 0));
+  }
   setAtt(i, k, v) { this.setState(st => { const att = st.att.slice(); att[i] = { ...att[i], [k]: v }; return { att, err: '' }; }); }
 
   invalid(sc) {
     const { att, left, advisory, buyer } = this.state, n = att.length;
     if (!sc) return '';
-    if (sc.k === 'tickets') { if (!n) return 'Add at least one ticket.'; if (advisory && this.state.qty.ga) return "General Admission isn't available with the advisory pass. Remove it to continue."; if (left != null && !advisory && n > left) return 'Only ' + left + ' tickets left in ' + DROP.name + '.'; }
+    if (sc.k === 'tickets') { if (!n) return 'Add at least one ticket.'; if (advisory && this.state.qty.ga) return "General Admission isn't available with the advisory pass. Remove it to continue."; /* drop cap is display-only; never block a sale */ }
     if (sc.k === 'mode' && !this.state.fill) return "Pick how you want to handle everyone's details.";
-    if (sc.k === 'info') { const a = att[sc.i]; if (['first', 'last', 'email', 'title', 'company'].some(k => !String(a[k]).trim())) return 'Fill in all required fields.'; if (!EMAIL.test(a.email.trim())) return 'Enter a valid email.'; if (!a.size) return 'Pick a shirt size.'; if (!a.know) return 'Tell us how you know Paramify.'; if (!(a.fw || []).length) return 'Pick at least one framework.'; }
+    if (sc.k === 'info') { const a = att[sc.i]; if (['first', 'last', 'email', 'title', 'company'].some(k => !String(a[k]).trim())) return 'Fill in all required fields.'; if (!EMAIL.test(a.email.trim())) return 'Enter a valid email.'; if (!a.size) return 'Pick a shirt size.'; if (!a.know) return 'Tell us how you know Paramify.'; if (!(a.fw || []).length) return 'Pick at least one framework.'; const g = this.gift(); if (g && g.qs && g.qs.some(x => !a[x.k])) return 'Answer the gift question so we get your Day ' + g.d + ' gift right.'; }
     if (sc.k === 'winter') { const a = att[sc.i]; if (!a.wType) return 'Pick an option.'; if (a.wType === 'ski' && (!a.sport || !a.lesson || !a.equip)) return 'Answer all three questions.'; if (a.wType === 'other' && (!a.tue || !a.wed)) return 'Pick an activity for both days.'; if (a.tier !== 'black' && (a.tue === 'Snowmobile' || a.wed === 'Snowmobile')) return 'Snowmobiling is only available with Black tickets. Pick another activity.'; }
     if (sc.k === 'workshops' && !att[sc.i].ws.length) return 'Pick at least one, or N/A.';
     if (sc.k === 'guests') for (let i = 0; i < n; i++) { if (i === buyer) continue; const a = att[i]; if (!a.first.trim() || !a.last.trim() || !a.title.trim()) return 'Add a name and title for ticket ' + (i + 1) + '.'; if (!EMAIL.test(a.email.trim())) return 'Add a valid email for ticket ' + (i + 1) + '.'; }
@@ -482,8 +505,9 @@ class Component extends DCLogic {
     }
     this.setState({ busy: true, err: '' });
     try {
-      const r = await fetch(api + '/checkout', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ ...body, returnUrl: location.origin + location.pathname }) });
+      const r = await fetch(api + '/checkout', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ ...body, expectTotal: c.total, returnUrl: location.origin + location.pathname }) });
       const j = await r.json();
+      if (r.status === 409 && typeof j.total === 'number') { SRV_DROP = j.dropLive; this.setState({ busy: false, err: j.error }); return; }
       if (!r.ok || !j.url) throw new Error(j.error || 'Checkout is unavailable right now. Try again in a minute.');
       location.href = j.url;
     } catch (e) { this.setState({ busy: false, err: e.message }); }
@@ -517,7 +541,8 @@ class Component extends DCLogic {
     const backHref = st.advisory ? ((this.props.advisoryUrl || '').trim() || 'https://www.paramijam.com/advisory') : ((this.props.siteUrl || '').trim() || 'https://www.paramijam.com/');
 
     let eyebrow = '', title = '', sub = '', tagLine = '', tagColor = '#20FC8F';
-    if (sc.k === 'tickets') { eyebrow = st.advisory ? 'TICKETS · ADVISORY + PARTNERS' : dropOn(false) ? 'TICKETS · DROP 2 · 50% OFF GA, PREFERRED + VIP' : 'TICKETS'; title = 'Very smart move! Which tier, and how many?'; sub = 'Buy for yourself or your whole team. Mix tiers in one order.'; }
+    const gift = this.gift();
+    if (sc.k === 'tickets') { eyebrow = st.advisory ? 'TICKETS · ADVISORY + PARTNERS' : dropOn(false) ? 'TICKETS · DROP 3 · 12 DAYS OF CHRISTMAS · 50% OFF GA, PREFERRED + VIP' : 'TICKETS'; title = 'Very smart move! Which tier, and how many?'; sub = 'Buy for yourself or your whole team. Mix tiers in one order.'; }
     if (sc.k === 'mode') { eyebrow = "WHO'S COMING"; title = 'Do you have everyone’s info?'; sub = "You're buying " + n + " tickets. Pick how you want to handle everyone's details."; }
     if (sc.k === 'info') { eyebrow = 'TICKET ' + (sc.i + 1) + ' OF ' + n + ' · ' + tierUpper; title = st.finish ? 'Finish ' + (a.first || 'their') + '’s details.' : you ? 'Tell us about you.' : 'Who’s on ticket ' + (sc.i + 1) + '?'; sub = 'We use this for badges, check-in and event updates.'; }
     if (sc.k === 'winter') {
@@ -531,6 +556,7 @@ class Component extends DCLogic {
     }
     if (sc.k === 'guests') { eyebrow = 'YOUR CREW · ' + (n - 1) + ' MORE ' + (n - 1 === 1 ? 'TICKET' : 'TICKETS'); title = 'Just the basics for now.'; sub = 'Name, email and title for each ticket. After checkout you can finish their activity and workshop picks, or send them the link.'; }
     if (sc.k === 'review') { eyebrow = 'REVIEW + PAY'; title = 'Review and pay.'; sub = 'Check everyone’s details, choose to pay now or pay later by invoice, then confirm.'; }
+    if (gift && !tagLine && (sc.k === 'tickets' || sc.k === 'review' || done)) tagLine = '12 DAYS OF PARAMIJAM · DAY ' + gift.d + ': ' + gift.n.toUpperCase() + (gift.draw ? ' · ONE ENTRY PER TICKET' : ' · ONE PER TICKET');
     const invoiced = done && st.order.status === 'invoiced';
     const pending = done && st.order.status && st.order.status !== 'paid' && !invoiced;
     const later = (st.order && st.order.fill === 'later') && n > 1;
@@ -544,7 +570,7 @@ class Component extends DCLogic {
       { q: 'Shirt size', hint: 'REQUIRED · UNISEX SIZES · FOR YOUR PARAMIJAM SWAG', opts: SIZES.map(v => chip(a.size === v, v, () => this.setAtt(sc.i, 'size', v))) },
       { q: you ? 'How do you know Paramify?' : 'How do they know Paramify?', hint: 'REQUIRED · PICK ONE', opts: KNOW.map(v => chip(a.know === v, v.toUpperCase(), () => this.setAtt(sc.i, 'know', v))) },
       { q: 'Which frameworks are of interest?', hint: 'REQUIRED · PICK ANY', opts: FW.map(v => { const cur = a.fw || [], on = cur.includes(v); return chip(on, (on ? '✓ ' : '') + v.toUpperCase(), () => this.setAtt(sc.i, 'fw', on ? cur.filter(x => x !== v) : cur.concat(v))); }) }
-    ] : [];
+    ].concat(gift && gift.qs ? gift.qs.map(x => ({ q: x.q, hint: x.hint || 'REQUIRED · FOR YOUR DAY ' + gift.d + ' GIFT', opts: x.opts.map(v => chip(a[x.k] === v, v.toUpperCase(), () => this.setAtt(sc.i, x.k, v))) })) : []) : [];
     const price = id => id === 'none' ? '—' : ga ? (st.finish ? 'PAID' : '+$150') : 'INCLUDED';
     const wOpts = sc.k === 'winter' ? [
       { id: 'ski', tag: 'A', label: 'Ski or snowboard', sub: 'Both days, Tue + Wed. Lift pass, equipment and a lesson if you want one.' },
@@ -584,7 +610,7 @@ class Component extends DCLogic {
     const reviewRows = sc.k === 'review' ? st.att.map((x, i) => {
       const full = this.isFull(i), ws = x.ws.filter(w => w !== 'na').length;
       const bits = [x.email];
-      if (full) { bits.push('Unisex ' + x.size + ' shirt'); bits.push(this.winterText(x)); bits.push(ws ? ws + (ws === 1 ? ' workshop' : ' workshops') : 'No workshops'); }
+      if (full) { bits.push('Unisex ' + x.size + ' shirt'); bits.push(this.winterText(x)); bits.push(ws ? ws + (ws === 1 ? ' workshop' : ' workshops') : 'No workshops'); const gc = [x.giftA, x.giftB].filter(Boolean).join(', '); if (gc) bits.push('Gift: ' + gc); }
       else { bits.push('Activities + workshops after checkout'); if (x.tier === 'ga') { if (x.addW) bits.push('+ winter activities'); if (x.addK) bits.push('+ workshops'); } }
       return { label: 'TICKET ' + (i + 1) + ' · ' + label(i), name: (x.first + ' ' + x.last).trim() || 'Name TBD', detail: bits.join(' · '), edit: () => full ? this.jump(s => s.k === 'info' && s.i === i) : this.jump(s => s.k === 'guests') };
     }) : [];
@@ -618,7 +644,7 @@ class Component extends DCLogic {
       showPay: sc.k === 'review' && c.total > 0 && Date.now() <= PAY_LATER_UNTIL,
       payOpts: [['now', 'A / PAY NOW', 'Pay by card', 'Pay securely on Stripe and get your receipt right away.'], ['later', 'B / BUY NOW, PAY LATER', 'Pay later by invoice', 'Your seats are held now. We email an invoice you can pay online. Due in full by ' + INVOICE_DUE + '.']].map(([id, tag, l, sb]) => { const on = st.pay === id; return { tag, label: l, sub: sb, bg: on ? '#20FC8F' : '#0B0A0A', fg: on ? '#000000' : '#FFFFFF', subColor: on ? '#000000' : '#BFBFBF', bd: on ? '#20FC8F' : '#343434', pick: () => this.setState({ pay: id, err: '' }) }; }),
       codeIn: st.codeIn, setCode: e => this.setState({ codeIn: e.target.value }), applyCode: e => this.applyCode(e),
-      hasCodeMsg: !!st.codeMsg, codeMsg: (st.codeOk && c.ddRaw > 0 && !c.useCode ? 'Drop 2 pricing already includes 50% off. Discounts don’t stack, so you’re already getting the best price.' : String(st.codeMsg)).toUpperCase(), codeMsgColor: st.codeOk ? '#20FC8F' : '#FF273B',
+      hasCodeMsg: !!st.codeMsg, codeMsg: (st.codeOk && c.ddRaw > 0 && !c.useCode ? 'Drop 3 pricing already includes 50% off. Discounts don’t stack, so you’re already getting the best price.' : String(st.codeMsg)).toUpperCase(), codeMsgColor: st.codeOk ? '#20FC8F' : '#FF273B',
       showNav: !done && !fin, hasErr: !!st.err, err: st.err, canBack: !done && pos > 0, noBack: !done && !fin && pos === 0,
       back: () => this.back(), next: () => this.next(), busy: st.busy,
       nextLabel: st.busy ? 'ONE SEC…' : isLastFinish ? 'SAVE DETAILS' : sc.k === 'review' ? (c.total === 0 ? 'CONFIRM ORDER' : this.payLater() ? 'RESERVE + EMAIL MY INVOICE' : 'PAY ' + money(c.total) + ' ON STRIPE') : 'CONTINUE',
