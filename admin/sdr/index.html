@@ -1,0 +1,307 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>SDR Spiff · Road to 84 · Paramijam</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;700&display=swap" rel="stylesheet">
+<style>
+:root{--ink:#0B0A0A;--jam:#20FC8F;--red:#FF273B;--gold:#FFD23F;--g1:#141414;--g2:#2A2A2A;--g3:#343434;--g5:#8C8C8C;--g6:#BFBFBF;--mono:'IBM Plex Mono',ui-monospace,Menlo,monospace;--sans:'Helvetica Neue',Helvetica,Arial,sans-serif}
+*{box-sizing:border-box}html,body{margin:0;background:var(--ink);color:#fff;font-family:var(--sans)}
+button,select,input{font:inherit}
+.mono{font-family:var(--mono);font-weight:700;letter-spacing:.06em;text-transform:uppercase}
+[hidden]{display:none!important}
+/* ---------- sign in ---------- */
+.signin{max-width:520px;margin:12vh auto;padding:0 20px;display:flex;flex-direction:column;gap:18px}
+.signin h1{margin:0;font-size:44px;letter-spacing:-.04em;line-height:1}
+.signin input{background:var(--g1);border:1px solid var(--g3);color:#fff;padding:14px;font-family:var(--mono);outline:none}.signin input:focus{border-color:var(--jam)}
+.btn{cursor:pointer;background:var(--jam);color:#000;border:0;padding:14px 18px;font-family:var(--mono);font-weight:700;letter-spacing:.06em;text-transform:uppercase;font-size:13px}
+.btn.ghost{background:transparent;color:#fff;border:1px solid var(--g3)}.btn.ghost:hover{border-color:var(--jam);color:var(--jam)}
+.btn.sm{padding:8px 12px;font-size:11px}.btn.red{background:transparent;color:var(--g6);border:1px solid var(--g3)}.btn.red:hover{border-color:var(--red);color:var(--red)}
+.err{color:var(--red);font-family:var(--mono);font-size:13px}
+/* ---------- TV ---------- */
+.tv{height:100vh;display:grid;grid-template-rows:auto minmax(0,1fr) auto;gap:1.6vh;padding:2.2vh 2.4vw;overflow:hidden}
+.top{display:flex;justify-content:space-between;align-items:center;gap:2vw}
+.brand{display:flex;align-items:center;gap:1vw;font-size:clamp(12px,1vw,18px)}.brand i{width:.8em;height:.8em;background:var(--jam);display:inline-block}
+.top .right{display:flex;align-items:center;gap:1.4vw;font-size:clamp(11px,.85vw,16px);color:var(--g5)}
+.top .right .live{color:var(--jam)}
+.grid{display:grid;grid-template-columns:1.2fr 1fr;gap:2.4vw;min-height:0}
+.panel{border:1px solid var(--g2);background:#000;padding:2vh 1.8vw;display:flex;flex-direction:column;min-height:0;overflow:hidden}
+.ph{display:flex;justify-content:space-between;align-items:baseline;gap:1vw;font-size:clamp(11px,.9vw,16px);color:var(--g6);margin-bottom:1.4vh}
+.title{font-size:clamp(26px,2.9vw,58px);font-weight:700;letter-spacing:-.045em;line-height:.95;margin:0}
+.title em{font-style:normal;color:var(--jam)}
+.big{display:flex;align-items:flex-end;gap:2.6vw;margin:1.6vh 0 1vh}
+.big .n{font-family:var(--mono);font-weight:700;font-size:clamp(60px,7.4vw,150px);line-height:.8;letter-spacing:-.06em;color:var(--jam);white-space:nowrap}
+.big .n small{font-size:.32em;color:var(--g5);letter-spacing:-.02em}
+.big .side{display:flex;flex-direction:column;gap:1vh;padding-bottom:.6vh}
+.big .side b{font-family:var(--mono);font-size:clamp(28px,3.2vw,62px);line-height:.9;letter-spacing:-.04em}
+.big .side span{font-size:clamp(11px,.8vw,15px);color:var(--g6);max-width:22ch;line-height:1.3}
+.bar{position:relative;height:1.8vh;min-height:12px;background:var(--g2);margin:1vh 0 3.4vh;flex:none}
+.bar .fill{position:absolute;left:0;top:0;bottom:0;background:var(--jam);transition:width .8s}
+.bar .tick{position:absolute;top:-.6vh;bottom:-.6vh;width:2px;background:#000}
+.bar .tick span{position:absolute;top:calc(100% + .5vh);left:50%;transform:translateX(-50%);font-family:var(--mono);font-weight:700;font-size:clamp(10px,.75vw,14px);color:var(--g5)}
+.bar .tick.on span{color:var(--jam)}
+.ladder{display:flex;flex-direction:column;gap:.6vh;flex:1;min-height:0;justify-content:space-between}
+.rung{display:grid;grid-template-columns:7.5vw 1fr auto;align-items:center;gap:1.2vw;padding:.7vh 1vw;border:1px solid var(--g2);font-size:clamp(13px,1.1vw,22px)}
+.rung .at{font-family:var(--mono);font-weight:700;color:var(--g5);font-size:.9em}
+.rung .what{font-weight:700;color:var(--g5)}
+.rung .st{font-family:var(--mono);font-weight:700;font-size:.62em;letter-spacing:.08em;color:var(--g5)}
+.rung.done{border-color:#1E5C3E;background:#0D1F16}.rung.done .at,.rung.done .what{color:#fff}.rung.done .st{color:var(--jam)}
+.rung.next{border:2px solid var(--gold);background:#1F1A06;animation:pulse 2.4s ease-in-out infinite}.rung.next .at,.rung.next .what{color:#fff}.rung.next .st{color:var(--gold);font-size:.75em}
+.rung.grand.next,.rung.grand.done{border-color:var(--jam)}
+@keyframes pulse{50%{box-shadow:0 0 0 6px rgba(255,210,63,.12)}}
+.lb{display:flex;flex-direction:column;gap:1vh;flex:1;min-height:0}
+.row{display:grid;grid-template-columns:3vw 1fr 7vw 7vw;align-items:center;gap:1vw;padding:1.1vh 1vw;border:1px solid var(--g2);position:relative;overflow:hidden}
+.row .barbg{position:absolute;left:0;top:0;bottom:0;background:rgba(32,252,143,.09);transition:width .8s}
+.row>*{position:relative}
+.row .rk{font-family:var(--mono);font-weight:700;font-size:clamp(16px,1.6vw,32px);color:var(--g5)}
+.row .nm{font-weight:700;font-size:clamp(16px,1.6vw,32px);letter-spacing:-.03em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.row .num{text-align:right;font-family:var(--mono);font-weight:700;font-size:clamp(22px,2.3vw,46px);letter-spacing:-.04em;line-height:1}
+.row .num small{display:block;font-size:clamp(9px,.6vw,12px);letter-spacing:.08em;color:var(--g5);margin-top:.4vh}
+.row.first{border-color:var(--gold)}.row.first .rk{color:var(--gold)}
+.row.zero .nm,.row.zero .num{color:var(--g5)}
+.lbh{display:grid;grid-template-columns:3vw 1fr 7vw 7vw;gap:1vw;padding:0 1vw;font-size:clamp(10px,.75vw,14px);color:var(--g5)}.lbh span:nth-child(n+3){text-align:right}
+.feed{display:flex;align-items:center;gap:1.4vw;border-top:1px solid var(--g2);padding-top:1.2vh;font-size:clamp(11px,.85vw,17px);overflow:hidden;white-space:nowrap}
+.feed .lab{color:var(--jam);flex:none}
+.feed .items{display:flex;gap:2.4vw;overflow:hidden}
+.feed .items span{color:var(--g6)}.feed .items b{color:#fff}
+.feed .rev{margin-left:auto;flex:none;color:var(--gold)}
+.boom{position:fixed;inset:0;display:flex;align-items:center;justify-content:center;flex-direction:column;gap:2vh;background:rgba(0,0,0,.88);z-index:9;text-align:center;padding:4vw}
+.boom b{font-family:var(--mono);color:var(--jam);font-size:clamp(20px,2vw,40px)}
+.boom h2{margin:0;font-size:clamp(48px,7vw,140px);letter-spacing:-.05em;line-height:.9}
+/* ---------- review ---------- */
+.rv{max-width:1500px;margin:0 auto;padding:28px clamp(16px,3vw,40px) 80px;display:flex;flex-direction:column;gap:22px}
+.rv h2{margin:0;font-size:clamp(28px,3vw,44px);letter-spacing:-.035em;line-height:1}
+.rv p.sub{margin:0;color:var(--g5);font-size:14px;max-width:90ch;line-height:1.5}
+.tabs{display:flex;gap:6px;flex-wrap:wrap}
+.tabs button{cursor:pointer;background:transparent;color:#fff;border:1px solid var(--g3);padding:9px 13px;font-family:var(--mono);font-weight:700;font-size:11px;letter-spacing:.06em}
+.tabs button.on{background:var(--jam);color:#000;border-color:var(--jam)}
+table{width:100%;border-collapse:collapse;font-size:14px;line-height:1.35}
+.tw{overflow-x:auto;border:1px solid var(--g2)}
+th{text-align:left;font-family:var(--mono);font-size:11px;letter-spacing:.06em;color:var(--g5);background:#000;padding:11px 12px;font-weight:700}
+td{padding:11px 12px;border-top:1px solid #1F1F1F;vertical-align:top}
+td .s{color:var(--g5);font-size:12.5px}
+td select{background:var(--g1);color:#fff;border:1px solid var(--g3);padding:8px;font-size:13px;max-width:180px}
+.acts{display:flex;gap:6px;flex-wrap:wrap;align-items:center}
+.tag{display:inline-block;font-family:var(--mono);font-weight:700;font-size:10.5px;letter-spacing:.06em;padding:3px 6px;border:1px solid var(--g3);color:var(--g6)}
+.tag.j{border-color:var(--jam);color:var(--jam)}.tag.y{border-color:var(--gold);color:var(--gold)}
+.search{background:var(--g1);border:1px solid var(--g3);color:#fff;padding:10px 12px;font-family:var(--mono);font-size:13px;min-width:280px;outline:none}
+.rvtop{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
+</style>
+</head>
+<body>
+
+<div id="signin" class="signin" hidden>
+  <span class="mono" style="color:var(--jam);font-size:12px">&gt; PARAMIJAM · SDR SPIFF</span>
+  <h1>Sign in once.</h1>
+  <p style="margin:0;color:var(--g6);line-height:1.5">Use the same admin key as the Paramijam admin page. This screen remembers it, so the TV stays signed in.</p>
+  <form id="f" style="display:flex;gap:8px"><input id="k" type="password" placeholder="Admin key" style="flex:1" autocomplete="off"><button class="btn">Sign in</button></form>
+  <span id="err" class="err"></span>
+</div>
+
+<div id="tv" class="tv" hidden>
+  <div class="top">
+    <div class="brand mono"><i></i>PARAMIJAM 2027 · SDR SPIFF</div>
+    <div class="right mono"><span class="live" id="upd">LIVE</span><span id="clock"></span><a href="?review" class="btn ghost sm" style="text-decoration:none">Manager review</a></div>
+  </div>
+  <div class="grid">
+    <section class="panel">
+      <div class="ph mono"><span>&gt; Team goal</span><span>Rewards stack. Every SDR earns every reward the team unlocks.</span></div>
+      <h1 class="title">Road to <em>84 accounts.</em></h1>
+      <div class="big"><div class="n" id="acc">0<small> / 84</small></div>
+        <div class="side"><b id="tix">0</b><span class="mono">Tickets from SDRs</span></div>
+        <div class="side"><b id="togo" style="color:var(--gold)">7</b><span class="mono" id="togol">Accounts to the next reward</span></div></div>
+      <div class="bar" id="bar"><div class="fill" id="fill"></div></div>
+      <div class="ladder" id="ladder"></div>
+    </section>
+    <section class="panel">
+      <div class="ph mono"><span>&gt; Leaderboard</span><span id="lbnote">Accounts · tickets</span></div>
+      <div class="lbh mono"><span>#</span><span>SDR</span><span>Accounts</span><span>Tickets</span></div>
+      <div class="lb" id="lb" style="margin-top:1vh"></div>
+    </section>
+  </div>
+  <div class="feed mono"><span class="lab">&gt; Latest wins</span><div class="items" id="feed"></div><span class="rev" id="revn"></span></div>
+</div>
+
+<div id="rv" class="rv" hidden>
+  <div class="rvtop">
+    <div style="display:flex;flex-direction:column;gap:8px"><span class="mono" style="color:var(--jam);font-size:12px">&gt; SDR SPIFF · MANAGER REVIEW</span><h2>Give SDRs the credit they earned.</h2>
+      <p class="sub">Orders that came in through an SDR’s link or the “Who invited you?” dropdown are credited automatically. Everything else lands here. If an SDR called, emailed or messaged that person or company, credit the order to them. If not, mark it “Not SDR” so it leaves the queue. Every ticket on the order moves with it. AE credit isn’t changed.</p></div>
+    <div class="acts"><a href="./" class="btn sm" style="text-decoration:none">Back to the TV view</a><button class="btn ghost sm" id="csv">↓ CSV</button></div>
+  </div>
+  <div class="rvtop"><div class="tabs" id="tabs"></div><input class="search" id="q" placeholder="Search name, company, email, order…"></div>
+  <span id="rverr" class="err"></span>
+  <div class="tw"><table><thead><tr><th>ORDERED</th><th>BUYER</th><th>ACCOUNT(S)</th><th>TICKETS</th><th>HOW THEY CAME IN</th><th>SDR CREDIT</th><th></th></tr></thead><tbody id="rows"></tbody></table></div>
+  <p class="sub" id="empty" hidden>Nothing here. Nice.</p>
+</div>
+
+<script>
+(function () {
+  var API = 'https://paramijam-checkout.pages.dev', KEY = 'pj-admin-key';
+  /* The SDR team. Keep in sync with the worker's SDR_IDS and the admin page's REPS list. */
+  var SDRS = [['mwall', 'McKay Wall'], ['bhancock', 'Britton Hancock'], ['cfrandsen', 'Caze Frandsen'], ['cdean', 'Colby Dean'], ['dturner', 'Dallin Turner'], ['mhammond', 'Meredith Hammond'], ['tporter', 'Tyler Porter']];
+  var AES = { nwilkinson: 'Nate Wilkinson', xmartin: 'Xavier Martin', bbarber: 'Blake Barber', mking: 'Mackinnon King', abrady: 'Alex Brady', kwoodbury: 'Kyle Woodbury', mpingel: 'McKay Pingel', sdean: 'Spencer Dean', jmurray: 'Jay Murray', whadlock: 'Weston Hadlock', anaylor: 'Andy Naylor', tdrexler: 'Tanner Drexler' };
+  var LADDER = [[7, 'Kickoff lunch + Paramijam swag'], [14, 'DoorDash or Uber Eats credit'], [21, 'Date night or family night on Paramify'], [35, 'Pick-your-own gift card'], [49, 'Sneaker credit or AirPods'], [63, 'Ski day, concert, or dinner for two'], [77, 'Delta gift card · $250 each'], [84, '$1,000 cash prize · grand prize, each']];
+  var GOAL = 84;
+  var FREE = ['gmail.com', 'yahoo.com', 'outlook.com', 'hotmail.com', 'icloud.com', 'aol.com', 'me.com', 'proton.me', 'protonmail.com', 'live.com', 'msn.com'];
+  var $ = function (id) { return document.getElementById(id); };
+  var esc = function (s) { return String(s == null ? '' : s).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); };
+  var sdrName = function (id) { var r = SDRS.find(function (x) { return x[0] === id; }); return r ? r[1] : ''; };
+  var isSdr = function (id) { return SDRS.some(function (x) { return x[0] === id; }); };
+  var key = ''; try { key = localStorage.getItem(KEY) || ''; } catch (e) {}
+  var review = /[?&]review\b/.test(location.search), demo = /[?&]demo\b/.test(location.search);
+  var data = null, tab = 'queue', q = '', lastAcc = null;
+
+  /* Credit rules: manual credit (or "none") wins; otherwise the order's referral, if it's an SDR. */
+  function sdrOf(o) { var a = o.attr || {}; if (a.sdrCredit === 'none') return ''; if (a.sdrCredit && isSdr(a.sdrCredit)) return a.sdrCredit; return isSdr(a.ref) ? a.ref : ''; }
+  function how(o) { var a = o.attr || {}; if (a.sdrCredit === 'none') return 'none'; if (a.sdrCredit) return 'manual'; if (isSdr(a.ref)) return 'auto'; return 'queue'; }
+  function norm(c) { return String(c || '').toLowerCase().replace(/[,.]/g, ' ').replace(/\b(inc|llc|ltd|corp|corporation|co|company|the|group|plc|lp|llp)\b/g, ' ').replace(/[^a-z0-9]+/g, ' ').trim(); }
+  function acctKeys(o) {
+    var ks = {};
+    (o.attendees || []).forEach(function (a) {
+      var k = norm(a.company);
+      if (!k) { var d = String(a.email || '').split('@')[1] || ''; if (d && FREE.indexOf(d.toLowerCase()) < 0) k = 'domain:' + d.toLowerCase(); }
+      if (k) ks[k] = a.company || k;
+    });
+    return ks;
+  }
+  function when(o) { return o.created || o.paidAt || o.invoicedAt || ''; }
+  function ago(iso) { var m = Math.round((Date.now() - Date.parse(iso)) / 60000); if (!(m >= 0)) return ''; if (m < 60) return m + 'm ago'; var h = Math.round(m / 60); if (h < 48) return h + 'h ago'; return Math.round(h / 24) + 'd ago'; }
+  function fmt(iso) { return iso ? new Date(iso).toLocaleString('en-US', { month: 'short', day: 'numeric', hour: 'numeric', minute: '2-digit', timeZone: 'America/Denver' }) + ' MT' : '—'; }
+
+  function compute() {
+    var orders = (data && data.orders) || [];
+    var per = {}; SDRS.forEach(function (s) { per[s[0]] = { id: s[0], name: s[1], tix: 0, acc: {} }; });
+    var team = { tix: 0, acc: {} }, wins = [], queue = 0;
+    orders.forEach(function (o) {
+      var s = sdrOf(o), n = (o.attendees || []).length, ks = acctKeys(o);
+      if (how(o) === 'queue') queue++;
+      if (!s) return;
+      per[s].tix += n; team.tix += n;
+      Object.keys(ks).forEach(function (k) { per[s].acc[k] = 1; team.acc[k] = 1; });
+      wins.push({ o: o, s: s, n: n, co: Object.values(ks)[0] || ((o.attendees[o.buyer || 0] || {}).last || '') });
+    });
+    var board = Object.values(per).map(function (p) { return { id: p.id, name: p.name, tix: p.tix, acc: Object.keys(p.acc).length }; })
+      .sort(function (a, b) { return b.acc - a.acc || b.tix - a.tix || a.name.localeCompare(b.name); });
+    wins.sort(function (a, b) { return String(when(b.o)).localeCompare(String(when(a.o))); });
+    return { board: board, acc: Object.keys(team.acc).length, tix: team.tix, wins: wins, queue: queue };
+  }
+
+  function renderTV() {
+    var c = compute(), acc = c.acc;
+    $('acc').innerHTML = acc + '<small> / ' + GOAL + '</small>';
+    $('tix').textContent = c.tix;
+    var next = LADDER.find(function (r) { return acc < r[0]; });
+    $('togo').textContent = next ? next[0] - acc : '🎉';
+    $('togol').textContent = next ? (next[0] - acc === 1 ? 'Account' : 'Accounts') + ' to: ' + next[1].split(' · ')[0] : 'Grand prize unlocked';
+    $('fill').style.width = Math.min(100, acc / GOAL * 100) + '%';
+    var bar = $('bar'); [].slice.call(bar.querySelectorAll('.tick')).forEach(function (t) { t.remove(); });
+    LADDER.forEach(function (r) { var t = document.createElement('div'); t.className = 'tick' + (acc >= r[0] ? ' on' : ''); t.style.left = (r[0] / GOAL * 100) + '%'; t.innerHTML = '<span>' + r[0] + '</span>'; if (r[0] === GOAL) t.style.left = 'calc(100% - 2px)'; bar.appendChild(t); });
+    $('ladder').innerHTML = LADDER.map(function (r, i) {
+      var done = acc >= r[0], isNext = next && next[0] === r[0];
+      return '<div class="rung' + (done ? ' done' : isNext ? ' next' : '') + (i === LADDER.length - 1 ? ' grand' : '') + '"><span class="at">' + r[0] + ' ACCOUNTS</span><span class="what">' + esc(r[1]) + '</span><span class="st">' + (done ? 'UNLOCKED ✓' : isNext ? (r[0] - acc) + ' TO GO' : 'LOCKED') + '</span></div>';
+    }).join('');
+    var max = Math.max(1, c.board[0] ? c.board[0].acc : 1);
+    $('lb').innerHTML = c.board.map(function (p, i) {
+      return '<div class="row' + (i === 0 && p.acc ? ' first' : '') + (!p.acc && !p.tix ? ' zero' : '') + '"><div class="barbg" style="width:' + (p.acc / max * 100) + '%"></div><span class="rk">' + (i + 1) + '</span><span class="nm">' + esc(p.name) + '</span><span class="num">' + p.acc + '<small>ACCOUNTS</small></span><span class="num" style="color:var(--g6)">' + p.tix + '<small>TICKETS</small></span></div>';
+    }).join('');
+    $('feed').innerHTML = c.wins.slice(0, 6).map(function (w) { return '<span><b>' + esc(w.co) + '</b> · ' + w.n + (w.n === 1 ? ' ticket' : ' tickets') + ' · ' + esc(sdrName(w.s)) + ' · ' + ago(when(w.o)) + '</span>'; }).join('') || '<span>First SDR win shows up here.</span>';
+    $('revn').textContent = c.queue ? c.queue + (c.queue === 1 ? ' order' : ' orders') + ' waiting for review' : '';
+    if (lastAcc !== null) { var crossed = LADDER.filter(function (r) { return lastAcc < r[0] && acc >= r[0]; }).pop(); if (crossed) boom(crossed); }
+    lastAcc = acc;
+  }
+  function boom(r) {
+    var d = document.createElement('div'); d.className = 'boom'; d.innerHTML = '<b>&gt; ' + r[0] + ' ACCOUNTS · UNLOCKED</b><h2>' + esc(r[1]) + '</h2><b style="color:#fff">Every SDR gets it.</b>';
+    document.body.appendChild(d); setTimeout(function () { d.remove(); }, 12000); d.onclick = function () { d.remove(); };
+  }
+
+  function tiers(o) { var m = {}; (o.attendees || []).forEach(function (a) { var t = { ga: 'GA', preferred: 'Preferred', vip: 'VIP', black: 'Black' }[a.tier] || a.tier; m[t] = (m[t] || 0) + 1; }); return Object.keys(m).map(function (k) { return m[k] + ' × ' + k; }).join(', '); }
+  function cameIn(o) {
+    var a = o.attr || {}, bits = [];
+    if (a.ref) bits.push((a.refSource === 'dropdown' ? 'Picked ' : 'Link from ') + (sdrName(a.ref) || AES[a.ref] || a.ref) + (AES[a.ref] ? ' (AE)' : isSdr(a.ref) ? ' (SDR)' : ''));
+    if (o.source === 'advisory') bits.push('Advisory page');
+    if (o.code) bits.push('Code ' + o.code);
+    if (a.utm_source) bits.push('utm ' + a.utm_source + (a.utm_campaign ? ' / ' + a.utm_campaign : ''));
+    return bits.join(' · ') || 'Direct, no rep';
+  }
+  function renderReview() {
+    var orders = ((data && data.orders) || []).slice().sort(function (a, b) { return String(when(b)).localeCompare(String(when(a))); });
+    var groups = { queue: [], manual: [], auto: [], none: [] };
+    orders.forEach(function (o) { groups[how(o)].push(o); });
+    var labels = [['queue', 'NEEDS REVIEW'], ['manual', 'CREDITED BY MANAGER'], ['auto', 'CREDITED AUTOMATICALLY'], ['none', 'MARKED NOT SDR']];
+    $('tabs').innerHTML = labels.map(function (l) { return '<button data-t="' + l[0] + '" class="' + (tab === l[0] ? 'on' : '') + '">' + l[1] + ' · ' + groups[l[0]].length + '</button>'; }).join('');
+    var qq = q.trim().toLowerCase();
+    var list = groups[tab].filter(function (o) { return !qq || JSON.stringify([o.id, o.attendees.map(function (a) { return [a.first, a.last, a.email, a.company]; })]).toLowerCase().indexOf(qq) >= 0; });
+    var opts = '<option value="">Pick an SDR…</option>' + SDRS.map(function (s) { return '<option value="' + s[0] + '">' + esc(s[1]) + '</option>'; }).join('');
+    $('rows').innerHTML = list.map(function (o) {
+      var b = o.attendees[o.buyer || 0] || o.attendees[0] || {}, ks = acctKeys(o), cur = sdrOf(o), h = how(o);
+      var others = o.attendees.filter(function (a, i) { return i !== (o.buyer || 0); }).map(function (a) { return esc(((a.first || '') + ' ' + (a.last || '')).trim() || a.email); }).join(', ');
+      var credit = h === 'auto' ? '<span class="tag j">' + esc(sdrName(cur)) + '</span><div class="s">From their link or dropdown</div>' : h === 'manual' ? '<span class="tag j">' + esc(sdrName(cur)) + '</span>' + (o.attr.sdrNote ? '<div class="s">' + esc(o.attr.sdrNote) + '</div>' : '') : h === 'none' ? '<span class="tag">NOT SDR</span>' : '<span class="tag y">UNCREDITED</span>';
+      var act = h === 'queue' || h === 'auto' ? '<select data-sel="' + o.id + '">' + opts + '</select><input data-note="' + o.id + '" placeholder="Proof (optional)" style="background:var(--g1);border:1px solid var(--g3);color:#fff;padding:8px;font-size:13px;width:150px"><button class="btn sm" data-credit="' + o.id + '">' + (h === 'auto' ? 'Change' : 'Credit') + '</button>' + (h === 'queue' ? '<button class="btn red sm" data-none="' + o.id + '">Not SDR</button>' : '')
+        : '<button class="btn ghost sm" data-undo="' + o.id + '">Undo</button>';
+      return '<tr><td style="white-space:nowrap;font-family:var(--mono);font-size:12px;color:var(--g6)">' + fmt(when(o)) + '<div class="s">' + o.id + ' · ' + (o.status === 'invoiced' ? 'INVOICED' : 'PAID') + '</div></td>' +
+        '<td><b>' + esc(((b.first || '') + ' ' + (b.last || '')).trim() || '—') + '</b><div class="s">' + esc(b.email || '') + '</div>' + (b.title ? '<div class="s">' + esc(b.title) + '</div>' : '') + (others ? '<div class="s">+ ' + others + '</div>' : '') + '</td>' +
+        '<td>' + (Object.values(ks).map(esc).join('<br>') || '<span class="s">No company</span>') + '</td>' +
+        '<td style="font-family:var(--mono);font-weight:700">' + o.attendees.length + '<div class="s" style="font-family:var(--sans);font-weight:400">' + esc(tiers(o)) + '</div></td>' +
+        '<td style="font-size:13px;color:var(--g6)">' + esc(cameIn(o)) + '<div class="s">Knows us: ' + esc(b.know || '—') + '</div></td>' +
+        '<td>' + credit + '</td><td><div class="acts">' + act + '</div></td></tr>';
+    }).join('');
+    $('empty').hidden = !!list.length;
+    window._rvList = list;
+  }
+  async function credit(id, sdr, note) {
+    $('rverr').textContent = '';
+    if (demo) { var o = data.orders.find(function (x) { return x.id === id; }); o.attr = o.attr || {}; if (sdr) { o.attr.sdrCredit = sdr; o.attr.sdrNote = note || ''; } else { delete o.attr.sdrCredit; delete o.attr.sdrNote; } return renderReview(); }
+    try {
+      var r = await fetch(API + '/admin/credit', { method: 'POST', headers: { 'Content-Type': 'application/json', 'X-Admin-Key': key }, body: JSON.stringify({ id: id, sdr: sdr, note: note || '' }) });
+      var j = await r.json(); if (!r.ok) throw new Error(j.error || 'Save failed');
+      await load();
+    } catch (e) { $('rverr').textContent = '> ' + e.message + '. If this keeps happening, the checkout worker may need the latest deploy.'; }
+  }
+  document.addEventListener('click', function (e) {
+    var t = e.target;
+    if (t.dataset.t) { tab = t.dataset.t; renderReview(); }
+    if (t.dataset.credit) { var id = t.dataset.credit, s = document.querySelector('[data-sel="' + id + '"]').value, n = document.querySelector('[data-note="' + id + '"]').value; if (!s) { $('rverr').textContent = '> Pick an SDR first.'; return; } credit(id, s, n); }
+    if (t.dataset.none) credit(t.dataset.none, 'none');
+    if (t.dataset.undo) credit(t.dataset.undo, '');
+  });
+  $('q').addEventListener('input', function (e) { q = e.target.value; renderReview(); });
+  $('csv').addEventListener('click', function () {
+    var rows = [['ordered', 'order', 'status', 'buyer', 'buyer_email', 'accounts', 'tickets', 'came_in', 'sdr_credit', 'credit_type', 'proof']];
+    ((data && data.orders) || []).forEach(function (o) { var b = o.attendees[o.buyer || 0] || {}; rows.push([when(o), o.id, o.status, ((b.first || '') + ' ' + (b.last || '')).trim(), b.email, Object.values(acctKeys(o)).join(' | '), o.attendees.length, cameIn(o), sdrName(sdrOf(o)), how(o), (o.attr || {}).sdrNote || '']); });
+    var csv = rows.map(function (r) { return r.map(function (v) { return '"' + String(v == null ? '' : v).replace(/"/g, '""') + '"'; }).join(','); }).join('\n');
+    var a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([csv], { type: 'text/csv' })); a.download = 'paramijam-sdr-credit.csv'; a.click();
+  });
+
+  async function load() {
+    if (demo) { data = data || demoData(); return draw(); }
+    try {
+      var r = await fetch(API + '/admin/orders', { headers: { 'X-Admin-Key': key }, cache: 'no-store' });
+      if (r.status === 403) { try { localStorage.removeItem(KEY); } catch (e) {} key = ''; $('err').textContent = "That key didn't work."; return show(); }
+      if (!r.ok) throw 0;
+      data = await r.json(); $('upd').textContent = 'LIVE · ' + new Date().toLocaleTimeString([], { hour: 'numeric', minute: '2-digit' }); draw();
+    } catch (e) { $('upd').textContent = 'RECONNECTING…'; }
+  }
+  function draw() { if (review) renderReview(); else renderTV(); }
+  function show() {
+    var authed = demo || !!key;
+    $('signin').hidden = authed; $('tv').hidden = !authed || review; $('rv').hidden = !authed || !review;
+  }
+  $('f').addEventListener('submit', function (e) { e.preventDefault(); var k = $('k').value.trim(); if (!k) return; key = k; try { localStorage.setItem(KEY, k); } catch (x) {} show(); load(); });
+  setInterval(function () { $('clock').textContent = new Date().toLocaleString('en-US', { weekday: 'short', hour: 'numeric', minute: '2-digit' }); }, 1000);
+  show(); if (demo || key) load();
+  setInterval(function () { if ((demo || key) && !review) load(); }, 30000);
+
+  function demoData() {
+    var p = function (f, l, co, t) { return { first: f, last: l, email: f.toLowerCase() + '@' + co.toLowerCase().replace(/\W/g, '') + '.com', company: co, title: 'ISSO', tier: t || 'preferred', know: 'Evaluating Paramify' }; };
+    var o = function (i, ref, src, at, h, extra) { return Object.assign({ id: 'PJ-DEMO0000' + String(i).padStart(2, '0').slice(-2), status: i % 4 ? 'paid' : 'invoiced', source: src || 'drop1', buyer: 0, created: new Date(Date.now() - h * 36e5).toISOString(), attr: ref ? { ref: ref, refSource: 'link' } : {}, attendees: at }, extra || {}); };
+    var cos = ['Okta', 'Axon', 'Genesys', 'Trellix', 'Zscaler', 'Datadog', 'Geotab', 'Filevine', 'Armada', 'Hesedome', 'Northwind Gov', 'Acme Federal', 'Blue Harbor', 'Granite Labs', 'Skyline Data', 'Ridgeway', 'Polar Cloud', 'Copperline', 'Aster Systems', 'Juniper Fed', 'Kestrel AI', 'Lumen Ridge', 'Mesa Secure', 'Nimbus Gov'];
+    var refs = ['mwall', 'mwall', 'bhancock', 'cfrandsen', 'cfrandsen', 'cfrandsen', 'cdean', 'dturner', 'mhammond', 'tporter', 'mwall', 'bhancock', 'cfrandsen', 'dturner', 'tporter', 'mwall', 'nwilkinson', '', '', 'xmartin', '', 'abrady', '', ''];
+    return { orders: cos.map(function (c, i) { return o(i + 1, refs[i], refs[i] === '' && i === 22 ? 'advisory' : 'drop1', [p(['Avery', 'Jordan', 'Sam', 'Riley', 'Casey', 'Drew'][i % 6], ['Lin', 'Lee', 'Ortiz', 'Chen', 'Ford', 'Park'][i % 6], c, ['ga', 'preferred', 'vip'][i % 3])].concat(i % 3 === 0 ? [p('Taylor', 'Kim', c)] : []), i * 7 + 1, i === 23 ? { code: 'Schellman4free' } : null); }) };
+  }
+})();
+</script>
+</body>
+</html>

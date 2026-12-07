@@ -31,7 +31,7 @@ section[id]{scroll-margin-top:72px}
   <div style="max-width:1440px;margin:0 auto;padding:14px clamp(16px,3vw,40px);display:flex;align-items:center;justify-content:space-between;gap:12px 24px;flex-wrap:wrap;font-family:'IBM Plex Mono',monospace;font-weight:700;font-size:12px;letter-spacing:.06em">
     <div style="display:flex;align-items:center;gap:10px 22px;flex-wrap:wrap">
       <span style="display:flex;align-items:center;gap:10px"><span style="width:8px;height:8px;background:#20FC8F"></span>PARAMIJAM 2027 · ADMIN</span>
-      <sc-if value="{{ authed }}"><nav style="display:flex;gap:16px;flex-wrap:wrap"><a href="#overview" style="color:#BFBFBF;text-decoration:none" style-hover="color:#20FC8F">OVERVIEW</a><a href="#reps" style="color:#BFBFBF;text-decoration:none" style-hover="color:#20FC8F">AE + SDR INVITES</a><a href="#customers" style="color:#BFBFBF;text-decoration:none" style-hover="color:#20FC8F">CUSTOMERS (CS)</a><a href="#attendees" style="color:#BFBFBF;text-decoration:none" style-hover="color:#20FC8F">ATTENDEES</a></nav></sc-if>
+      <sc-if value="{{ authed }}"><nav style="display:flex;gap:16px;flex-wrap:wrap"><a href="#overview" style="color:#BFBFBF;text-decoration:none" style-hover="color:#20FC8F">OVERVIEW</a><a href="#by-day" style="color:#BFBFBF;text-decoration:none" style-hover="color:#20FC8F">BY DAY + GIFTS</a><a href="#reps" style="color:#BFBFBF;text-decoration:none" style-hover="color:#20FC8F">AE + SDR INVITES</a><a href="/admin/sdr/" style="color:#20FC8F;text-decoration:none" style-hover="color:#FFFFFF">SDR SPIFF TV ↗</a><a href="#customers" style="color:#BFBFBF;text-decoration:none" style-hover="color:#20FC8F">CUSTOMERS (CS)</a><a href="#attendees" style="color:#BFBFBF;text-decoration:none" style-hover="color:#20FC8F">ATTENDEES</a></nav></sc-if>
     </div>
     <div style="display:flex;align-items:center;gap:16px;flex-wrap:wrap;color:#8C8C8C">
       <span>{{ statusLine }}</span>
@@ -87,6 +87,63 @@ section[id]{scroll-margin-top:72px}
       </section>
     </sc-for>
   </div>
+  </section>
+
+  <!-- ================= BY DAY + GIFTS ================= -->
+  <section id="by-day" data-screen-label="03b By day" style="display:flex;flex-direction:column;gap:16px">
+    <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:flex-end;gap:12px 20px">
+      <div style="display:flex;flex-direction:column;gap:8px"><span style="font-family:'IBM Plex Mono',monospace;font-weight:700;font-size:12px;letter-spacing:.06em;color:#20FC8F">&gt; ORDERS BY DAY · GIFTS + INCENTIVES</span><h2 style="margin:0;font-weight:700;font-size:clamp(28px,3vw,44px);letter-spacing:-.035em;line-height:1">Who bought on which day.</h2><span style="font-size:14px;color:#8C8C8C;max-width:90ch">Days run 6 AM ET to 6 AM ET, the same window as the 12 Days gifts. Every ticket on an order gets that day’s gift. Invoiced orders qualify once they’re paid. Click a day to see everyone on it.</span></div>
+      <div style="display:flex;gap:10px;flex-wrap:wrap;align-items:center">
+        <sc-for list="{{ dayChips }}" as="c"><button onClick="{{ c.onClick }}" style="cursor:pointer;background:{{ c.bg }};color:{{ c.fg }};border:1px solid {{ c.border }};padding:8px 12px;font-family:'IBM Plex Mono',monospace;font-weight:700;font-size:11px;letter-spacing:.06em">{{ c.label }}</button></sc-for>
+        <button onClick="{{ downloadDays }}" style="cursor:pointer;background:transparent;border:1px solid #343434;color:#FFFFFF;padding:8px 12px;font-family:'IBM Plex Mono',monospace;font-weight:700;font-size:11px;letter-spacing:.06em" style-hover="border-color:#20FC8F;color:#20FC8F">↓ {{ dayCsvLabel }}</button>
+      </div>
+    </div>
+    <div style="overflow-x:auto;border:1px solid #2A2A2A">
+      <table style="width:100%;min-width:1000px;border-collapse:collapse;font-size:14px;line-height:1.35">
+        <thead><tr style="text-align:left;font-family:'IBM Plex Mono',monospace;font-size:11px;letter-spacing:.06em;color:#8C8C8C;background:#000000">
+          <th style="padding:12px 14px;font-weight:700">DAY</th><th style="padding:12px 14px;font-weight:700">DROP</th><th style="padding:12px 14px;font-weight:700">GIFT / INCENTIVE</th><th style="padding:12px 14px;font-weight:700;text-align:right">ORDERS</th><th style="padding:12px 14px;font-weight:700;text-align:right">TICKETS</th><th style="padding:12px 14px;font-weight:700;text-align:right">PAID · INVOICED</th><th style="padding:12px 14px;font-weight:700">GIFT ANSWERS</th>
+        </tr></thead>
+        <tbody>
+          <sc-for list="{{ dayRows }}" as="r">
+            <tr onClick="{{ r.onClick }}" style="border-top:1px solid #1F1F1F;vertical-align:top;cursor:pointer;background:{{ r.bg }}" style-hover="background:#141414">
+              <td style="padding:12px 14px;font-family:'IBM Plex Mono',monospace;font-weight:700;font-size:13px;white-space:nowrap">{{ r.label }}</td>
+              <td style="padding:12px 14px;font-family:'IBM Plex Mono',monospace;font-size:11px;letter-spacing:.06em;color:#BFBFBF;white-space:nowrap">{{ r.drop }}</td>
+              <td style="padding:12px 14px"><div style="font-weight:700;color:{{ r.giftColor }}">{{ r.gift }}</div><div style="font-size:12px;color:#8C8C8C">{{ r.giftSub }}</div></td>
+              <td style="padding:12px 14px;text-align:right;font-family:'IBM Plex Mono',monospace;font-weight:700">{{ r.orders }}</td>
+              <td style="padding:12px 14px;text-align:right;font-family:'IBM Plex Mono',monospace;font-weight:700;font-size:18px;color:#20FC8F">{{ r.tickets }}</td>
+              <td style="padding:12px 14px;text-align:right;font-family:'IBM Plex Mono',monospace;font-size:12px;color:#BFBFBF">{{ r.paidInv }}</td>
+              <td style="padding:12px 14px;font-size:12px;color:#E9E9E9">{{ r.answers }}</td>
+            </tr>
+          </sc-for>
+        </tbody>
+      </table>
+    </div>
+    <sc-if value="{{ noDays }}"><span style="font-size:14px;color:#8C8C8C">No orders in this view yet.</span></sc-if>
+      <div style="display:{{ dayDisplay }};flex-direction:column;gap:10px;border:1px solid #20FC8F;padding:clamp(14px,2vw,22px)">
+        <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:baseline;gap:8px 20px"><h3 style="margin:0;font-weight:700;font-size:clamp(20px,2vw,28px);letter-spacing:-.03em">{{ dayTitle }}</h3><button onClick="{{ clearDay }}" style="cursor:pointer;background:transparent;border:0;color:#8C8C8C;font-family:'IBM Plex Mono',monospace;font-weight:700;font-size:11px;letter-spacing:.06em" style-hover="color:#FFFFFF">CLOSE ✕</button></div>
+        <div style="overflow-x:auto">
+          <table style="width:100%;min-width:1100px;border-collapse:collapse;font-size:14px;line-height:1.35">
+            <thead><tr style="text-align:left;font-family:'IBM Plex Mono',monospace;font-size:11px;letter-spacing:.06em;color:#8C8C8C">
+              <th style="padding:12px 14px;font-weight:700">NAME</th><th style="padding:12px 14px;font-weight:700">COMPANY · TITLE</th><th style="padding:12px 14px;font-weight:700">TIER</th><th style="padding:12px 14px;font-weight:700">GIFT</th><th style="padding:12px 14px;font-weight:700">GIFT ANSWER</th><th style="padding:12px 14px;font-weight:700">STATUS</th><th style="padding:12px 14px;font-weight:700">BOUGHT BY</th><th style="padding:12px 14px;font-weight:700">TIME (ET)</th><th style="padding:12px 14px;font-weight:700">ORDER</th>
+            </tr></thead>
+            <tbody>
+              <sc-for list="{{ dayPeople }}" as="pp">
+                <tr style="border-top:1px solid #1F1F1F;vertical-align:top">
+                  <td style="padding:10px 14px"><div style="font-weight:700">{{ pp.name }}</div><div style="color:#8C8C8C;font-size:13px">{{ pp.email }}</div></td>
+                  <td style="padding:10px 14px;color:#E9E9E9">{{ pp.company }}</td>
+                  <td style="padding:10px 14px;font-family:'IBM Plex Mono',monospace;font-weight:700;font-size:12px;color:{{ pp.tierColor }}">{{ pp.tier }}</td>
+                  <td style="padding:10px 14px">{{ pp.gift }}</td>
+                  <td style="padding:10px 14px;font-weight:700">{{ pp.answer }}</td>
+                  <td style="padding:10px 14px;font-family:'IBM Plex Mono',monospace;font-weight:700;font-size:11px;letter-spacing:.06em;color:{{ pp.statusColor }}">{{ pp.status }}</td>
+                  <td style="padding:10px 14px;color:#BFBFBF;font-size:13px">{{ pp.buyer }}</td>
+                  <td style="padding:10px 14px;font-family:'IBM Plex Mono',monospace;font-size:12px;color:#BFBFBF;white-space:nowrap">{{ pp.time }}</td>
+                  <td style="padding:10px 14px;font-family:'IBM Plex Mono',monospace;font-size:12px;color:#8C8C8C">{{ pp.order }}</td>
+                </tr>
+              </sc-for>
+            </tbody>
+          </table>
+        </div>
+      </div>
   </section>
 
   <!-- ================= AE + SDR INVITES ================= -->
@@ -285,6 +342,16 @@ const fmtDate = d => d ? new Date(d).toLocaleDateString('en-US', { month: 'short
 const oAmount = o => o.status === 'invoiced' ? (o.amountDue ?? o.total ?? 0) : (o.paidTotal ?? o.total ?? 0);
 const pname = a => ((a.first || '') + ' ' + (a.last || '')).trim();
 const isCustomer = (a, o) => CUSTOMER_KNOW.includes(a.know) || o.source === 'advisory';
+/* 12 Days of Paramijam: [day, date, gift, sponsor, drawing?]. Each runs 6 AM ET on its date to 6 AM ET the next day. */
+const G12 = [[1, '2026-12-03', 'Lola Blanket', 'Lunarline'], [2, '2026-12-04', 'LEGO Millennium Falcon drawing', 'Lunarline', true], [3, '2026-12-07', 'Open bar pass at Paramijam', 'Insight Assurance'], [4, '2026-12-08', 'GTA VI + GTA hoodie', 'Lunarline'], [5, '2026-12-09', 'LEGO Darth Vader set', 'CSP-AB'], [6, '2026-12-10', 'VIP ride from SLC airport', 'Insight Assurance'], [7, '2026-12-11', 'LEGO Dune set', 'GRC Engineering Club'], [8, '2026-12-14', 'Private concert VIP section', 'Insight Assurance'], [9, '2026-12-15', 'Bottle of whisky or wine', 'Coalfire'], [10, '2026-12-16', 'Nomatic backpack', 'Carahsoft'], [11, '2026-12-17', 'Custom Dune collab hoodie', ''], [12, '2026-12-18', 'Paramijam Luxe crewneck', '']];
+const giftAt = ms => { for (const g of G12) { const a = Date.parse(g[1] + 'T11:00:00Z'); if (ms >= a && ms < a + 864e5) return g; } return null; };
+const oCreated = o => Date.parse(o.created || o.paidAt || o.invoicedAt || '') || 0;
+const dayKey = ms => new Date(ms - 6 * 36e5).toLocaleDateString('en-CA', { timeZone: 'America/New_York' }); /* 6 AM ET day */
+const dayLabel = k => new Date(k + 'T12:00:00Z').toLocaleDateString('en-US', { weekday: 'short', month: 'short', day: 'numeric', timeZone: 'UTC' });
+const etTime = ms => new Date(ms).toLocaleString('en-US', { timeZone: 'America/New_York', month: 'short', day: 'numeric', hour: 'numeric', minute: '2-digit' });
+const dropFor = ms => ms < Date.parse('2026-11-14T07:00:00Z') ? 'DROP 1' : ms < Date.parse('2026-12-03T11:00:00Z') ? 'DROP 2' : ms <= Date.parse('2027-01-05T06:59:59Z') ? 'DROP 3' : 'FULL PRICE';
+const perkFor = ms => ms >= Date.parse('2026-11-18T07:00:00Z') && ms <= Date.parse('2026-11-21T06:59:59Z') ? '$100 GTA VI gift card' : '';
+const giftOf = o => { if (o.gift12 && o.gift12.day) return G12.find(g => g[0] === o.gift12.day) || null; return o.created ? giftAt(Date.parse(o.created)) : null; };
 const relOf = (a, o) => a.know && CUSTOMER_KNOW.includes(a.know) ? a.know : o.source === 'advisory' ? 'Advisory page' + (a.know ? ' · ' + a.know : '') : (a.know || '—');
 function downloadCsv(name, rows) {
   const csv = rows.map(r => r.map(v => '"' + String(v ?? '').replace(/"/g, '""') + '"').join(',')).join('\n');
@@ -293,20 +360,20 @@ function downloadCsv(name, rows) {
 }
 
 function demoData() {
-  const mk = (id, src, fill, total, at, ref, status, how) => ({ id, source: src, fill, status: status || 'paid', attr: { ref: ref || '', refSource: ref ? (how || 'link') : '' }, buyer: 0, total, paidTotal: total, amountDue: total, paidAt: '2026-11-1' + (id.slice(-1)) + 'T15:00:00Z', finishUrl: fill === 'later' ? 'https://www.paramijam.com/checkout?order=' + id + '&finish=1' : '', attendees: at });
+  const mk = (id, src, fill, total, at, ref, status, how) => ({ id, source: src, fill, status: status || 'paid', attr: { ref: ref || '', refSource: ref ? (how || 'link') : '' }, buyer: 0, total, paidTotal: total, amountDue: total, paidAt: '2026-11-1' + (id.slice(-1)) + 'T15:00:00Z', created: ['2026-11-19T16:00:00Z', '2026-12-03T15:30:00Z', '2026-12-03T22:10:00Z', '2026-12-08T14:00:00Z', '2026-12-09T03:00:00Z', '2026-12-15T17:20:00Z'][+id.slice(-1) - 1], finishUrl: fill === 'later' ? 'https://www.paramijam.com/checkout?order=' + id + '&finish=1' : '', attendees: at });
   const p = (first, last, tier, extra) => ({ first, last, tier, email: first.toLowerCase() + '@example.com', company: 'Acme Federal', title: 'ISSO', fit: 'mens', size: 'L', know: 'Evaluating Paramify', ws: ['rev5', 'gap'], wType: 'ski', sport: 'ski', lesson: 'no', equip: 'yes', ...extra });
   return { drop: 'drop2', sold: 38, cap: 100, left: 62, orders: [
     mk('PJ-DEMO00001', 'drop1', 'all', 199.5, [p('Avery', 'Lin', 'ga', { wType: 'none', ws: ['na'], know: 'Current Customer', company: 'Okta' })], 'nwilkinson'),
     mk('PJ-DEMO00002', 'drop1', 'later', 898.5, [p('Jordan', 'Lee', 'preferred', { company: 'Northwind Gov' }), p('Sam', 'Ortiz', 'preferred', { wType: '', ws: [], company: 'Northwind Gov', know: '' }), p('Riley', 'Chen', 'vip', { wType: '', ws: [], company: 'Northwind Gov', know: '' })], 'xmartin', 'invoiced'),
     mk('PJ-DEMO00003', 'advisory', 'all', 0, [p('Morgan', 'Shaw', 'preferred', { know: 'Partner (Club 7739 Member)', company: 'Coalfire', wType: 'other', tue: 'Bobsled', wed: 'Lodge', ws: ['class-a', 'automate'] })], 'abrady'),
-    mk('PJ-DEMO00004', 'drop1', 'all', 1199, [p('Casey', 'Ford', 'black', { ws: ['evidence'], company: 'Wiz', know: 'Previous Customer' })], 'mwall', 'paid', 'dropdown'),
+    mk('PJ-DEMO00004', 'drop1', 'all', 1199, [p('Casey', 'Ford', 'black', { ws: ['evidence'], company: 'Wiz', know: 'Previous Customer', giftA: 'PS5', giftB: 'L' })], 'mwall', 'paid', 'dropdown'),
     mk('PJ-DEMO00005', 'advisory', 'all', 0, [p('Taylor', 'Kim', 'vip', { know: 'Current Customer', company: 'Axon' })], ''),
-    mk('PJ-DEMO00006', 'drop1', 'all', 299.5, [p('Drew', 'Park', 'preferred', { know: 'None. Paramify is new to me!', company: 'Second Front' })], '')
+    mk('PJ-DEMO00006', 'drop1', 'all', 299.5, [p('Drew', 'Park', 'preferred', { know: 'None. Paramify is new to me!', company: 'Second Front', giftA: 'Red wine' })], '')
   ] };
 }
 
 class Component extends DCLogic {
-  state = { key: '', keyIn: '', data: null, err: '', q: '', cq: '', updated: null, team: 'all', rep: null, rel: 'all' };
+  state = { key: '', keyIn: '', data: null, err: '', q: '', cq: '', updated: null, team: 'all', rep: null, rel: 'all', dview: 'gifts', day: null };
   componentDidMount() {
     let k = ''; try { k = localStorage.getItem(KEY) || ''; } catch (e) {}
     if (this.props.demo) this.setState({ data: demoData(), updated: new Date() });
@@ -425,6 +492,36 @@ class Component extends DCLogic {
     ];
     const downloadCustomers = () => downloadCsv('paramijam-customers.csv', [['first', 'last', 'email', 'company', 'title', 'phone', 'relationship', 'tier', 'page', 'status', 'rep', 'registered', 'order']].concat(custShown.map(a => { const r = custRow(a); return [a.first, a.last, a.email, a.company, a.title, a.phone, r.rel, tn(a.tier), r.page.toLowerCase(), r.status.toLowerCase(), r.rep, r.date, a.o.id]; })));
 
+    /* ---------- By day + gifts ---------- */
+    const dmap = {};
+    orders.forEach(o => { const ms = oCreated(o); if (!ms) return; const k = dayKey(ms); (dmap[k] = dmap[k] || { k, list: [] }).list.push(o); });
+    const dayInfo = dd => { const ms = oCreated(dd.list[0]); const g = dd.list.map(giftOf).find(Boolean) || giftAt(Date.parse(dd.k + 'T12:00:00Z')); const perk = perkFor(ms); return { g, perk, drop: dropFor(ms) }; };
+    let days = Object.values(dmap).sort((a, b) => b.k.localeCompare(a.k)).map(dd => ({ ...dd, ...dayInfo(dd) }));
+    const dayChips = [['gifts', '12 DAYS + INCENTIVE DAYS'], ['all', 'EVERY DAY']].map(([v, l]) => chip(st.dview === v, l, () => this.setState({ dview: v, day: null })));
+    if (st.dview === 'gifts') days = days.filter(dd => dd.g || dd.perk);
+    const ansOf = a => [a.giftA, a.giftB].filter(Boolean).join(' · ');
+    const dayRows = days.map(dd => {
+      const tix = dd.list.reduce((s, o) => s + o.attendees.length, 0);
+      const amap = {}; dd.list.forEach(o => o.attendees.forEach(a => { const x = ansOf(a); if (x) amap[x] = (amap[x] || 0) + 1; }));
+      return { label: dayLabel(dd.k), drop: dd.drop,
+        gift: dd.g ? 'Day ' + dd.g[0] + ': ' + dd.g[2] : dd.perk || '—', giftColor: dd.g || dd.perk ? '#20FC8F' : '#8C8C8C',
+        giftSub: dd.g ? (dd.g[3] ? 'Presented by ' + dd.g[3] : 'No sponsor') + (dd.g[4] ? ' · one entry per ticket' : ' · ' + tix + ' to send') : dd.perk ? tix + (tix === 1 ? ' gift card' : ' gift cards') : '',
+        orders: String(dd.list.length), tickets: String(tix),
+        paidInv: dd.list.filter(o => o.status !== 'invoiced').length + ' · ' + dd.list.filter(o => o.status === 'invoiced').length,
+        answers: Object.entries(amap).map(([k, v]) => v + ' × ' + k).join(', ') || '—',
+        bg: st.day === dd.k ? '#13261C' : 'transparent', onClick: () => this.setState({ day: st.day === dd.k ? null : dd.k }) };
+    });
+    const sel = days.find(dd => dd.k === st.day) || null;
+    const personRows = dd => dd.list.flatMap(o => { const b = o.attendees[o.buyer] || o.attendees[0] || {}; const g = giftOf(o); const ms = oCreated(o);
+      return o.attendees.map(a => ({ o, a, g, ms, b })); });
+    const dayPeople = sel ? personRows(sel).map(({ o, a, g, ms, b }) => ({ name: pname(a) || 'Name TBD', email: a.email || '', company: [a.company, a.title].filter(Boolean).join(' · ') || '—',
+      tier: tn(a.tier).toUpperCase(), tierColor: a.tier === 'ga' ? '#BFBFBF' : '#20FC8F', gift: g ? g[2] : perkFor(ms) || '—', answer: ansOf(a) || '—',
+      status: o.status === 'invoiced' ? 'INVOICED' : 'PAID', statusColor: o.status === 'invoiced' ? '#FFD23F' : '#20FC8F',
+      buyer: pname(b) && pname(b) !== pname(a) ? pname(b) + ' · ' + (b.email || '') : 'Self', time: etTime(ms), order: o.id })) : [];
+    const csvDays = sel ? [sel] : days;
+    const downloadDays = () => downloadCsv(sel ? 'paramijam-' + sel.k + '.csv' : 'paramijam-orders-by-day.csv', [['day', 'drop', 'gift_or_incentive', 'sponsor', 'first', 'last', 'email', 'company', 'title', 'phone', 'tier', 'gift_answer', 'status', 'buyer', 'buyer_email', 'ordered_et', 'order']]
+      .concat(csvDays.flatMap(dd => personRows(dd).map(({ o, a, g, ms, b }) => [dd.k, dd.drop, g ? 'Day ' + g[0] + ': ' + g[2] : perkFor(ms), g ? g[3] : '', a.first, a.last, a.email, a.company, a.title, a.phone, tn(a.tier), ansOf(a), o.status === 'invoiced' ? 'invoiced' : 'paid', pname(b), b.email, etTime(ms), o.id]))));
+
     /* ---------- Pending + all attendees ---------- */
     const pending = pendingAll.map(a => { const b = a.o.attendees[a.o.buyer] || {}; return { name: pname(a) || 'Ticket ' + (a.i + 1), detail: [tn(a.tier), a.email, 'Order ' + a.o.id, 'Buyer: ' + pname(b) + ' ' + (b.email || '')].filter(Boolean).join(' · '), link: a.o.finishUrl || '', hasLink: !!a.o.finishUrl }; });
     const q = st.q.trim().toLowerCase();
@@ -446,6 +543,7 @@ class Component extends DCLogic {
       teamChips, repStats, repRows, repOrders, noRepOrders: !repOrders.length, repOrdersCount: String(repOrders.length),
       repOrdersTitle: st.rep ? repName(st.rep) + "'s orders" : 'Rep-credited orders', hasRepFilter: !!st.rep, clearRep: () => this.setState({ rep: null }), downloadReps,
       custStats, custChips, custRows, noCust: !custRows.length, cq: st.cq, setCq: e => this.setState({ cq: e.target.value }), downloadCustomers,
+      dayChips, dayRows, dayPeople, noDays: !dayRows.length, hasDay: !!sel, dayDisplay: sel ? 'flex' : 'none', dayTitle: sel ? dayLabel(sel.k) + ' · ' + dayPeople.length + (dayPeople.length === 1 ? ' person' : ' people') + (sel.g ? ' · Day ' + sel.g[0] + ': ' + sel.g[2] : sel.perk ? ' · ' + sel.perk : '') : '', clearDay: () => this.setState({ day: null }), downloadDays, dayCsvLabel: sel ? 'THIS DAY CSV' : 'DOWNLOAD CSV',
       rows, attendeeCount: String(att.length), q: st.q, setQ: e => this.setState({ q: e.target.value })
     };
   }
