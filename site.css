@@ -287,3 +287,6 @@ a.pj-bf:hover,a.pj-bf:focus-visible{background:#000!important;color:#20FC8F!impo
 .pj-bf-12 .pj-bf-a{max-width:none;font-size:clamp(12px,1vw,14px)}
 .pj-bf-12 .pj-bf-b{font-size:clamp(16px,1.45vw,22px);line-height:1.02;letter-spacing:-.02em;max-width:12ch}
 @media (max-width:900px){.pj-bf.pj-bf-12{width:auto;padding:10px 14px;flex-wrap:wrap}.pj-bf-12 .pj-bf-b{font-family:'IBM Plex Mono',monospace;font-size:13px;letter-spacing:.04em;max-width:none}}
+
+.pj-bf-c{font-family:'IBM Plex Mono',monospace;font-size:clamp(9px,.75vw,11px);letter-spacing:.06em;line-height:1.2;max-width:16ch}
+@media (max-width:900px){.pj-bf-c{font-size:11px;max-width:none}.pj-bf-c::before{content:'· '}}
