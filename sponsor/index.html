@@ -805,9 +805,9 @@ h1,h2,h3{letter-spacing:-.012em}
       <div style="display:grid;gap:8px">
         <p>Stage time is based on your total sponsorship spend, not on buying one specific package. Combine packages to get there:</p>
         <ul class="incl">
-          <li><b>30 seconds:</b> $30K VIP Experience Lounge + $15K coffee cart + $15K Thursday breakfast + lunch = $60K</li>
-          <li><b>1 minute:</b> $30K VIP Experience Lounge + $15K coffee cart + $30K for 3 days of 12 Days of Paramijam = $75K</li>
-          <li><b>2 minutes:</b> $30K VIP Experience Lounge + $30K for 3 days of 12 Days of Paramijam + $15K coffee cart + $15K Thursday breakfast + lunch + $15K icebreakers = $105K</li>
+          <li><b>30 seconds:</b> $50K or more in total sponsorship</li>
+          <li><b>1 minute:</b> $75K or more in total sponsorship</li>
+          <li><b>2 minutes:</b> $100K or more in total sponsorship</li>
         </ul>
       </div>
     </div>
@@ -863,7 +863,7 @@ h1,h2,h3{letter-spacing:-.012em}
         </tbody>
       </table>
     </div>
-    <p class="tier-foot">Every package counts toward your total. <b>Minimum sponsorship is $15K.</b> Wi-Fi naming is an add-on, bought on top of another package. Diamond and Spotlight sponsors each get one winter activity; we’ll confirm which one with you. <a href="#steps">Build your sponsorship ↓</a></p>
+    <p class="tier-foot">Every package counts toward your total. <b>Minimum sponsorship is $15K.</b> Diamond and Spotlight sponsors each get one winter activity; we’ll confirm which one with you. <a href="#steps">Build your sponsorship ↓</a></p>
   </div>
 </section>
 
@@ -887,7 +887,7 @@ h1,h2,h3{letter-spacing:-.012em}
     <div class="twelve">
       <div class="twelve-head">
         <div style="display:grid;gap:6px"><h3>12 Days of Paramijam, presented by you</h3><p>One presenting sponsor per day. Open to anyone. Days are held in the order requests come in.</p></div>
-        <div class="twelve-price"><span class="price">$10,000<small>per day · 3-day minimum ($30K) · 7 of 12 days sold</small></span><span class="chip open" id="twelve-chip">12 days · Available</span></div>
+        <div class="twelve-price"><span class="price">$10,000<small>per day · 10 of 12 days sold · Dec 17 + Dec 18 left</small></span><span class="chip open" id="twelve-chip">12 days · Available</span></div>
       </div>
       <div class="reach">
         <div><b>40K+</b><span>users and leads in our database</span></div>
@@ -1042,7 +1042,7 @@ const GROUPS = [
     { id:"apres-tue", name:"Tuesday breakfast + après lunch", price:15000, status:"gone", desc:"Day 1 breakfast and lunch at the Pendry." },
     { id:"apres-wed", name:"Wednesday breakfast + après lunch", price:15000, status:"gone", desc:"Day 2 breakfast and lunch at the Pendry." },
     { id:"wed-dinner", name:"Wednesday dinner for all attendees", price:12000, status:"gone", desc:"Dinner for every attendee on Wednesday night before the concert." },
-    { id:"day3-meals", name:"Thursday breakfast + lunch", price:15000, status:"open", desc:"Day 3 breakfast and lunch during the hands-on workshops." }
+    { id:"day3-meals", name:"Thursday breakfast + lunch", price:15000, status:"gone", desc:"Day 3 breakfast and lunch during the hands-on workshops." }
   ]},
   { id:"dinners", name:"Tuesday Main Street dinners", desc:"We book a Park City venue for your dinner, promote it to fill seats, and cover signage and transportation.", alert:"All 6 dinners sold out", note:"Sold out · $25K each", items:[
     { id:"dinner1", name:"Park City Main Street Dinner #1", label:"Park City Main Street Dinner", num:1, price:25000, status:"gone", desc:"" },
@@ -1053,7 +1053,7 @@ const GROUPS = [
     { id:"dinner6", name:"Park City Main Street Dinner #6", label:"Park City Main Street Dinner", num:6, price:25000, status:"gone", desc:"" }
   ]},
   { id:"exps", name:"Sponsorable experiences", note:"One sponsor each", items:[
-    { id:"coffee", name:"Custom coffee cart", price:15000, status:"open", desc:"All three days, Tuesday–Thursday. Your brand on the cart and your choice of coffee art on every cup." },
+    { id:"coffee", name:"Custom coffee cart", price:15000, status:"gone", desc:"All three days, Tuesday–Thursday. Your brand on the cart and your choice of coffee art on every cup." },
     { id:"viproom", name:"VIP Experience Lounge", price:30000, status:"open", desc:"Your brand on the VIP Experience Lounge, Days 1 and 2." },
     { id:"latenight", name:"Late-night lounge", price:25000, status:"gone", desc:"Tuesday and Wednesday nights at the hotel: gaming, drinks and late-night pizza." },
     { id:"headshots", name:"Headshots", price:8000, status:"gone", desc:"Your brand on the headshot station, where attendees get a professional headshot." },
@@ -1061,10 +1061,10 @@ const GROUPS = [
     { id:"happyhour", name:"Main Street happy hour", price:20000, status:"gone", desc:"Tuesday at High West Park City, after the Main Street dinners." },
     { id:"cpe", name:"CPE Credit Sponsor", price:50000, status:"gone", desc:"The premier sponsor of all CPE credits for eligible keynotes, breakouts and trainings." },
     { id:"gift", name:"Pendry arrival welcome gift", price:12000, addon:true, status:"gone", desc:"The gift waiting in every attendee's room." },
-    { id:"wifi", name:"Wi-Fi naming", price:8000, addon:true, status:"open", desc:"Add-on. Your brand on the network everyone logs into. Bought on top of another package." }
+    { id:"wifi", name:"Wi-Fi naming", price:8000, addon:true, status:"gone", desc:"Add-on. Your brand on the network everyone logs into. Bought on top of another package." }
   ]},
-  { id:"drops", name:"12 Days of Paramijam", alert:"7 of 12 days sold out", note:"$10K per day · 3-day minimum · 5 of 12 days left", items:[
-    { id:"twelve", name:"Present ticket-drop days", price:10000, perDay:true, status:"open", desc:"Your brand on daily ticket drops during the 12 Days of Christmas, Dec 3–18. 7 days are sold; pick 3 to 5 of the remaining days. Details above.", wide:true }
+  { id:"drops", name:"12 Days of Paramijam", alert:"10 of 12 days sold out", note:"$10K per day · 2 of 12 days left", items:[
+    { id:"twelve", name:"Present ticket-drop days", price:10000, perDay:true, status:"open", desc:"Your brand on daily ticket drops during the 12 Days of Christmas, Dec 3–18. 10 days are sold. Day 11 (Thu, Dec 17) and Day 12 (Fri, Dec 18) are still open: sponsor one or both. Details above.", wide:true }
   ]}
 ];
 /* Tiers by total spend — from the sponsorship deck */
@@ -1078,7 +1078,7 @@ const TIERS = [
 const MIN_SPEND = 15000;
 const tierFor = t => [...TIERS].reverse().find(x=>t>=x.at) || null;
 const TWELVE = { status:"open" };
-const MAX_DAYS = 5; /* 7 of the 12 days are sold */
+const MAX_DAYS = 2, MIN_DAYS = 1; /* 10 of the 12 days are sold; no minimum */
 /* ====================================================== */
 
 const LABEL = {open:"Available",low:"Limited",held:"On hold",gone:"Sold out"};
@@ -1086,7 +1086,7 @@ const esc = s => String(s).replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":
 const money = n => "$" + n.toLocaleString("en-US");
 const short = n => n>=1000 ? "$"+(n/1000)+"K" : money(n);
 const ITEMS = GROUPS.flatMap(g=>g.items);
-const sel = new Set(); let days = 3;
+const sel = new Set(); let days = 1;
 
 document.getElementById("menu").innerHTML = GROUPS.map(g=>`
   <div class="grp"><div class="grp-h"><h3>${esc(g.name)}</h3><span>${esc(g.note)}</span></div>${g.alert?`<p class="grp-alert">${esc(g.alert)}</p>`:""}${g.desc?`<p class="grp-d">${esc(g.desc)}</p>`:""}
@@ -1097,12 +1097,12 @@ document.getElementById("menu").innerHTML = GROUPS.map(g=>`
       <span class="ip">${it.status==="gone" ? "Sold out" : it.quote ? "Price on request" : it.perDay? short(it.price)+" / day" : short(it.price)}</span>
       ${it.addon?`<span class="tag addon">Add-on</span>`:""}${it.status!=="open"&&it.status!=="gone"?`<span class="tag">${LABEL[it.status]}</span>`:""}
       ${it.desc?`<p>${esc(it.desc)}</p>`:""}
-      ${it.perDay?`<div class="daypick"><button type="button" data-d="-1" aria-label="Fewer days">−</button><output id="dayOut">3 days</output><button type="button" data-d="1" aria-label="More days">+</button></div>`:""}
+      ${it.perDay?`<div class="daypick"><button type="button" data-d="-1" aria-label="Fewer days">−</button><output id="dayOut">1 day</output><button type="button" data-d="1" aria-label="More days">+</button></div>`:""}
     </label>`).join("")}</div></div>`).join("");
 
 function lineItems(){
   const raw = ITEMS.filter(it=>sel.has(it.id)).map(it=>({
-    id:it.id, freeAt:it.freeAt, addon:!!it.addon, quote:!!it.quote, name: it.perDay ? `12 Days of Paramijam (${days} days)` : it.name,
+    id:it.id, freeAt:it.freeAt, addon:!!it.addon, quote:!!it.quote, name: it.perDay ? `12 Days of Paramijam (${days} ${days === 1 ? "day" : "days"})` : it.name,
     price: it.perDay ? it.price*days : it.price }));
   const paidOther = raw.filter(i=>!i.freeAt).reduce((a,b)=>a+b.price,0);
   return raw.map(i => i.freeAt && paidOther>=i.freeAt ? {...i, price:0, free:true} : i);
@@ -1117,8 +1117,8 @@ function render(){
     : (li.length ? `<b>${short(MIN_SPEND-total)} to Silver</b><span>Minimum sponsorship is $15K</span>` : `<b>Pick a package</b><span>Minimum sponsorship is $15K</span>`);
   document.getElementById("cartItems").innerHTML = li.map(i=>`<li><span>${esc(i.name)}</span><span>${i.free?"Included":i.quote?"Quote":short(i.price)}</span></li>`).join("");
   document.getElementById("ladder").innerHTML = TIERS.map((t,i)=>`<li class="${tier&&total>=t.at?"on":""} ${next===t?"next":""}"><div class="lh"><b>${esc(t.name)}</b><span>${short(t.at)}${i<TIERS.length-1?"–"+short(TIERS[i+1].at-1000):"+"}</span></div><ul>${t.adds.map(a=>`<li>${esc(a)}</li>`).join("")}</ul></li>`).join("");
-  const out = document.getElementById("dayOut"); if(out) out.textContent = days + " days";
-  document.querySelectorAll('.daypick button').forEach(bt=>{ const d=+bt.dataset.d; bt.disabled = (d<0&&days<=3)||(d>0&&days>=MAX_DAYS); });
+  const out = document.getElementById("dayOut"); if(out) out.textContent = days + (days === 1 ? " day" : " days");
+  document.querySelectorAll('.daypick button').forEach(bt=>{ const d=+bt.dataset.d; bt.disabled = (d<0&&days<=MIN_DAYS)||(d>0&&days>=MAX_DAYS); });
   const picks = document.getElementById("leadPicks");
   if(picks){ picks.hidden = !li.length; picks.innerHTML = li.length ? `<b>Your sponsorship${tier?" · "+esc(tier.name):""}</b>${li.map(i=>esc(i.name)).join(", ")} · ${money(total)}` : ""; }
 }
@@ -1132,11 +1132,11 @@ document.getElementById("menu").addEventListener("change", e=>{
 });
 document.getElementById("menu").addEventListener("click", e=>{
   const bt = e.target.closest(".daypick button"); if(!bt) return;
-  e.preventDefault(); days = Math.min(MAX_DAYS, Math.max(3, days + (+bt.dataset.d)));
+  e.preventDefault(); days = Math.min(MAX_DAYS, Math.max(MIN_DAYS, days + (+bt.dataset.d)));
   sel.add("twelve"); const cb=document.querySelector('input[value="twelve"]'); if(cb) cb.checked=true; render();
 });
 render();
-const tw = document.getElementById("twelve-chip"); if(tw){ tw.className = "chip "+TWELVE.status; tw.textContent = TWELVE.status==="gone"?"All days sold out":"5 of 12 days left"; }
+const tw = document.getElementById("twelve-chip"); if(tw){ tw.className = "chip "+TWELVE.status; tw.textContent = TWELVE.status==="gone"?"All days sold out":"2 of 12 days left"; }
 
 /* lead form: Step 2 -> confirm dialog -> HubSpot form (+ this page's private database inside Claude) */
 const NOTIFY_EMAIL = "paramijam@paramify.com";
