@@ -887,7 +887,7 @@ h1,h2,h3{letter-spacing:-.012em}
     <div class="twelve">
       <div class="twelve-head">
         <div style="display:grid;gap:6px"><h3>12 Days of Paramijam, presented by you</h3><p>One presenting sponsor per day. Open to anyone. Days are held in the order requests come in.</p></div>
-        <div class="twelve-price"><span class="price">$10,000<small>per day · 10 of 12 days sold · Dec 17 + Dec 18 left</small></span><span class="chip open" id="twelve-chip">12 days · Available</span></div>
+        <div class="twelve-price"><span class="price">$10,000<small>per day · all 12 days sold</small></span><span class="chip open" id="twelve-chip">12 days · Available</span></div>
       </div>
       <div class="reach">
         <div><b>40K+</b><span>users and leads in our database</span></div>
@@ -1063,8 +1063,8 @@ const GROUPS = [
     { id:"gift", name:"Pendry arrival welcome gift", price:12000, addon:true, status:"gone", desc:"The gift waiting in every attendee's room." },
     { id:"wifi", name:"Wi-Fi naming", price:8000, addon:true, status:"gone", desc:"Add-on. Your brand on the network everyone logs into. Bought on top of another package." }
   ]},
-  { id:"drops", name:"12 Days of Paramijam", alert:"10 of 12 days sold out", note:"$10K per day · 2 of 12 days left", items:[
-    { id:"twelve", name:"Present ticket-drop days", price:10000, perDay:true, status:"open", desc:"Your brand on daily ticket drops during the 12 Days of Christmas, Dec 3–18. 10 days are sold. Day 11 (Thu, Dec 17) and Day 12 (Fri, Dec 18) are still open: sponsor one or both. Details above.", wide:true }
+  { id:"drops", name:"12 Days of Paramijam", alert:"All 12 days sold out", note:"Sold out · $10K per day", items:[
+    { id:"twelve", name:"Present ticket-drop days", price:10000, perDay:true, status:"gone", desc:"Your brand on daily ticket drops during the 12 Days of Christmas, Dec 3–18. All 12 days are sold. Thank you to our 12 Days sponsors. Details above.", wide:true }
   ]}
 ];
 /* Tiers by total spend — from the sponsorship deck */
@@ -1077,7 +1077,7 @@ const TIERS = [
 ];
 const MIN_SPEND = 15000;
 const tierFor = t => [...TIERS].reverse().find(x=>t>=x.at) || null;
-const TWELVE = { status:"open" };
+const TWELVE = { status:"gone" };
 const MAX_DAYS = 2, MIN_DAYS = 1; /* 10 of the 12 days are sold; no minimum */
 /* ====================================================== */
 
