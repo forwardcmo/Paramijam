@@ -288,12 +288,13 @@ section[id]{scroll-margin-top:72px}
   <section id="attendees" style="display:flex;flex-direction:column;gap:14px">
     <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:12px 20px">
       <h2 style="margin:0;font-weight:700;font-size:clamp(24px,2.4vw,34px);letter-spacing:-.03em">All attendees <span style="color:#8C8C8C">{{ attendeeCount }}</span></h2>
+      <span style="flex:1 1 100%;order:3;display:{{ editMsgDisplay }};font-family:'IBM Plex Mono',monospace;font-size:12px;line-height:1.5;color:#20FC8F;border:1px solid #1E5C3E;background:#0D1F16;padding:10px 12px;word-break:break-all">{{ editMsg }}</span>
       <input value="{{ q }}" onChange="{{ setQ }}" placeholder="Search name, email, company, order…" style="flex:0 1 360px;min-width:0;background:#141414;border:1px solid #343434;border-radius:0;padding:12px 14px;color:#FFFFFF;font-family:'IBM Plex Mono',monospace;font-size:14px;outline:none" style-focus="border-color:#20FC8F">
     </div>
     <div style="overflow-x:auto;border:1px solid #2A2A2A">
       <table style="width:100%;min-width:1100px;border-collapse:collapse;font-size:14px;line-height:1.35">
         <thead><tr style="text-align:left;font-family:'IBM Plex Mono',monospace;font-size:11px;letter-spacing:.06em;color:#8C8C8C;background:#000000">
-          <th style="padding:12px 14px;font-weight:700">NAME</th><th style="padding:12px 14px;font-weight:700">TIER</th><th style="padding:12px 14px;font-weight:700">COMPANY · TITLE</th><th style="padding:12px 14px;font-weight:700">WINTER</th><th style="padding:12px 14px;font-weight:700">WORKSHOPS</th><th style="padding:12px 14px;font-weight:700">SHIRT</th><th style="padding:12px 14px;font-weight:700">KNOWS US</th><th style="padding:12px 14px;font-weight:700">REP</th><th style="padding:12px 14px;font-weight:700">ORDER</th>
+          <th style="padding:12px 14px;font-weight:700">NAME</th><th style="padding:12px 14px;font-weight:700">TIER</th><th style="padding:12px 14px;font-weight:700">COMPANY · TITLE</th><th style="padding:12px 14px;font-weight:700">WINTER</th><th style="padding:12px 14px;font-weight:700">WORKSHOPS</th><th style="padding:12px 14px;font-weight:700">SHIRT</th><th style="padding:12px 14px;font-weight:700">KNOWS US</th><th style="padding:12px 14px;font-weight:700">REP</th><th style="padding:12px 14px;font-weight:700">ORDER</th><th style="padding:12px 14px;font-weight:700"></th>
         </tr></thead>
         <tbody>
           <sc-for list="{{ rows }}" as="r">
@@ -307,6 +308,7 @@ section[id]{scroll-margin-top:72px}
               <td style="padding:12px 14px;color:#BFBFBF">{{ r.know }}</td>
               <td style="padding:12px 14px;color:#BFBFBF">{{ r.rep }}</td>
               <td style="padding:12px 14px;font-family:'IBM Plex Mono',monospace;font-size:12px;color:#BFBFBF">{{ r.order }}</td>
+              <td style="padding:12px 14px"><button onClick="{{ r.editLink }}" style="cursor:pointer;background:transparent;border:1px solid #343434;color:#FFFFFF;padding:6px 10px;font-family:'IBM Plex Mono',monospace;font-weight:700;font-size:10.5px;letter-spacing:.06em;white-space:nowrap" style-hover="border-color:#20FC8F;color:#20FC8F">EDIT LINK</button></td>
             </tr>
           </sc-for>
         </tbody>
@@ -389,6 +391,17 @@ class Component extends DCLogic {
       if (!r.ok) throw 0;
       this.setState({ data: await r.json(), err: '', updated: new Date() });
     } catch (e) { this.setState({ err: "Couldn't reach the checkout server. This dashboard only works on paramijam.com." }); }
+  }
+  async editLink(o) {
+    if (this.props.demo) return this.setState({ editMsg: 'Sample data: edit links only work on paramijam.com.' });
+    this.setState({ editMsg: 'Making the edit link for ' + o.id + '…' });
+    try {
+      const r = await fetch(this.api() + '/admin/edit-link', { method: 'POST', headers: { 'Content-Type': 'application/json', 'X-Admin-Key': this.state.key }, body: JSON.stringify({ id: o.id }) });
+      const j = await r.json(); if (!r.ok || !j.url) throw new Error(j.error || 'failed');
+      let copied = false; try { await navigator.clipboard.writeText(j.url); copied = true; } catch (e) {}
+      const b = o.attendees[o.buyer] || o.attendees[0] || {};
+      this.setState({ editMsg: (copied ? 'COPIED. ' : '') + 'Send this to ' + (pname(b) || 'the buyer') + ' (' + (b.email || '') + '). It edits every ticket on order ' + o.id + ', so only send it to the buyer: ' + j.url });
+    } catch (e) { this.setState({ editMsg: "Couldn't make the link (" + e.message + '). The checkout worker may need the latest deploy.' }); }
   }
   renderVals() {
     const st = this.state, demo = !!this.props.demo, d = st.data;
@@ -528,7 +541,7 @@ class Component extends DCLogic {
     const rows = att.filter(a => !q || [a.first, a.last, a.email, a.company, a.o.id].join(' ').toLowerCase().includes(q)).map(a => ({
       name: pname(a) || '—', email: a.email || '', tier: tn(a.tier).toUpperCase() + (a.o.source === 'advisory' ? ' · ADV' : ''), tierColor: a.tier === 'ga' ? '#BFBFBF' : '#20FC8F',
       company: [a.company, a.title].filter(Boolean).join(' · ') || '—', winter: winterText(a), workshops: (a.ws || []).filter(x => x !== 'na').map(x => WS[x] || x).join(', ') || (a.ws && a.ws.includes('na') ? 'N/A' : 'Pending'),
-      shirt: a.size || '—', know: a.know || '—', rep: repOf(a.o) ? repName(repOf(a.o)) : '—', order: a.o.id
+      shirt: a.size || '—', know: a.know || '—', rep: repOf(a.o) ? repName(repOf(a.o)) : '—', order: a.o.id, editLink: () => this.editLink(a.o)
     }));
     const upd = st.updated ? st.updated.toLocaleTimeString([], { hour: 'numeric', minute: '2-digit', second: '2-digit' }) : '';
     return {
@@ -544,7 +557,7 @@ class Component extends DCLogic {
       repOrdersTitle: st.rep ? repName(st.rep) + "'s orders" : 'Rep-credited orders', hasRepFilter: !!st.rep, clearRep: () => this.setState({ rep: null }), downloadReps,
       custStats, custChips, custRows, noCust: !custRows.length, cq: st.cq, setCq: e => this.setState({ cq: e.target.value }), downloadCustomers,
       dayChips, dayRows, dayPeople, noDays: !dayRows.length, hasDay: !!sel, dayDisplay: sel ? 'flex' : 'none', dayTitle: sel ? dayLabel(sel.k) + ' · ' + dayPeople.length + (dayPeople.length === 1 ? ' person' : ' people') + (sel.g ? ' · Day ' + sel.g[0] + ': ' + sel.g[2] : sel.perk ? ' · ' + sel.perk : '') : '', clearDay: () => this.setState({ day: null }), downloadDays, dayCsvLabel: sel ? 'THIS DAY CSV' : 'DOWNLOAD CSV',
-      rows, attendeeCount: String(att.length), q: st.q, setQ: e => this.setState({ q: e.target.value })
+      rows, editMsg: st.editMsg || '', editMsgDisplay: st.editMsg ? 'block' : 'none', attendeeCount: String(att.length), q: st.q, setQ: e => this.setState({ q: e.target.value })
     };
   }
 }

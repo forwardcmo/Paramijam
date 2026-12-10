@@ -364,7 +364,8 @@ class Component extends DCLogic {
     if (s.advisory && t === 'ga') t = 'preferred';
     if (!oid && tierOf(t) && !(s.att && s.att.length)) { s.qty = { ga: 0, preferred: 0, vip: 0, black: 0, [t]: 1 }; s.att = [blank(t)]; s.pos = 0; }
     if (q.get('code')) s.codeIn = q.get('code');
-    this.setState(s, () => { if (oid) this.loadOrder(oid, q.get('finish') === '1', 0); });
+    this.editTok = q.get('edit') || ''; if (this.editTok) s.edit = true;
+    this.setState(s, () => { if (oid) this.loadOrder(oid, q.get('finish') === '1' || !!this.editTok, 0); });
     this.pollLeft(); this.pl = setInterval(() => this.pollLeft(), 30000);
   }
   componentWillUnmount() { clearInterval(this.pl); clearTimeout(this.ot); }
@@ -392,7 +393,7 @@ class Component extends DCLogic {
     const { att, fill, buyer, finish } = this.state, n = att.length;
     if (finish) {
       const s = [];
-      att.forEach((a, i) => { if (i === buyer) return; s.push({ k: 'info', i }); if (a.tier !== 'ga' || a.addW) s.push({ k: 'winter', i }); if (a.tier !== 'ga' || a.addK) s.push({ k: 'workshops', i }); });
+      att.forEach((a, i) => { if (i === buyer && !this.state.edit) return; s.push({ k: 'info', i }); if (a.tier !== 'ga' || a.addW) s.push({ k: 'winter', i }); if (a.tier !== 'ga' || a.addK) s.push({ k: 'workshops', i }); });
       return s.length ? s : [{ k: 'info', i: buyer }];
     }
     const s = [{ k: 'tickets' }];
@@ -516,8 +517,8 @@ class Component extends DCLogic {
     const api = this.api();
     if (api) {
       this.setState({ busy: true });
-      try { const r = await fetch(api + '/order/' + encodeURIComponent(this.state.order.id) + '/attendees', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ attendees: this.state.att }) }); if (!r.ok) throw 0; }
-      catch (e) { return this.setState({ busy: false, err: "Couldn't save. Try again." }); }
+      try { const r = await fetch(api + '/order/' + encodeURIComponent(this.state.order.id) + '/attendees', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ attendees: this.state.att, edit: this.editTok || undefined }) }); if (!r.ok) { let m = ''; try { m = (await r.json()).error || ''; } catch (x) {} throw new Error(m); } }
+      catch (e) { return this.setState({ busy: false, err: e.message || "Couldn't save. Try again." }); }
     }
     this.setState({ busy: false, finished: true, finish: false, err: '' }); window.scrollTo(0, 0);
   }
@@ -544,7 +545,7 @@ class Component extends DCLogic {
     const gift = this.gift();
     if (sc.k === 'tickets') { eyebrow = st.advisory ? 'TICKETS · ADVISORY + PARTNERS' : dropOn(false) ? 'TICKETS · DROP 3 · 12 DAYS OF CHRISTMAS · 50% OFF GA, PREFERRED + VIP' : 'TICKETS'; title = 'Very smart move! Which tier, and how many?'; sub = 'Buy for yourself or your whole team. Mix tiers in one order.'; }
     if (sc.k === 'mode') { eyebrow = "WHO'S COMING"; title = 'Do you have everyone’s info?'; sub = "You're buying " + n + " tickets. Pick how you want to handle everyone's details."; }
-    if (sc.k === 'info') { eyebrow = 'TICKET ' + (sc.i + 1) + ' OF ' + n + ' · ' + tierUpper; title = st.finish ? 'Finish ' + (a.first || 'their') + '’s details.' : you ? 'Tell us about you.' : 'Who’s on ticket ' + (sc.i + 1) + '?'; sub = 'We use this for badges, check-in and event updates.'; }
+    if (sc.k === 'info') { eyebrow = 'TICKET ' + (sc.i + 1) + ' OF ' + n + ' · ' + tierUpper; title = st.finish && st.edit ? 'Update ticket ' + (sc.i + 1) + '.' : st.finish ? 'Finish ' + (a.first || 'their') + '’s details.' : you ? 'Tell us about you.' : 'Who’s on ticket ' + (sc.i + 1) + '?'; sub = st.finish && st.edit ? 'Change anything here, including who’s attending. We use this for badges, check-in and event updates.' : 'We use this for badges, check-in and event updates.'; }
     if (sc.k === 'winter') {
       eyebrow = 'TICKET ' + (sc.i + 1) + ' OF ' + n + ' · WINTER ACTIVITIES'; title = you ? 'Pick your winter activities.' : 'Winter activities for ' + who + '.';
       sub = 'Ski or snowboard covers both Tue and Wed. Pick something else to choose one activity per day.';
