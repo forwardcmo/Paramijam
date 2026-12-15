@@ -392,15 +392,17 @@ class Component extends DCLogic {
       this.setState({ data: await r.json(), err: '', updated: new Date() });
     } catch (e) { this.setState({ err: "Couldn't reach the checkout server. This dashboard only works on paramijam.com." }); }
   }
-  async editLink(o) {
+  async editLink(o, i) {
     if (this.props.demo) return this.setState({ editMsg: 'Sample data: edit links only work on paramijam.com.' });
-    this.setState({ editMsg: 'Making the edit link for ' + o.id + '…' });
+    const who = i != null ? o.attendees[i] || {} : null;
+    this.setState({ editMsg: 'Making the edit link for ' + (who ? pname(who) || 'ticket ' + (i + 1) : o.id) + '…' });
     try {
       const r = await fetch(this.api() + '/admin/edit-link', { method: 'POST', headers: { 'Content-Type': 'application/json', 'X-Admin-Key': this.state.key }, body: JSON.stringify({ id: o.id }) });
       const j = await r.json(); if (!r.ok || !j.url) throw new Error(j.error || 'failed');
-      let copied = false; try { await navigator.clipboard.writeText(j.url); copied = true; } catch (e) {}
+      const url = j.url + (who ? '&t=' + (i + 1) : '');
+      let copied = false; try { await navigator.clipboard.writeText(url); copied = true; } catch (e) {}
       const b = o.attendees[o.buyer] || o.attendees[0] || {};
-      this.setState({ editMsg: (copied ? 'COPIED. ' : '') + 'Send this to ' + (pname(b) || 'the buyer') + ' (' + (b.email || '') + '). It edits every ticket on order ' + o.id + ', so only send it to the buyer: ' + j.url });
+      this.setState({ editMsg: who ? (copied ? 'COPIED. ' : '') + 'Send this to ' + (pname(who) || 'ticket ' + (i + 1)) + (who.email ? ' (' + who.email + ')' : '') + '. It opens straight to their ticket on order ' + o.id + ' (others on the order can still be reached with the Jump to ticket buttons): ' + url : (copied ? 'COPIED. ' : '') + 'Send this to ' + (pname(b) || 'the buyer') + ' (' + (b.email || '') + '). It edits every ticket on order ' + o.id + ': ' + url });
     } catch (e) { this.setState({ editMsg: "Couldn't make the link (" + e.message + '). The checkout worker may need the latest deploy.' }); }
   }
   renderVals() {
@@ -541,7 +543,7 @@ class Component extends DCLogic {
     const rows = att.filter(a => !q || [a.first, a.last, a.email, a.company, a.o.id].join(' ').toLowerCase().includes(q)).map(a => ({
       name: pname(a) || '—', email: a.email || '', tier: tn(a.tier).toUpperCase() + (a.o.source === 'advisory' ? ' · ADV' : ''), tierColor: a.tier === 'ga' ? '#BFBFBF' : '#20FC8F',
       company: [a.company, a.title].filter(Boolean).join(' · ') || '—', winter: winterText(a), workshops: (a.ws || []).filter(x => x !== 'na').map(x => WS[x] || x).join(', ') || (a.ws && a.ws.includes('na') ? 'N/A' : 'Pending'),
-      shirt: a.size || '—', know: a.know || '—', rep: repOf(a.o) ? repName(repOf(a.o)) : '—', order: a.o.id, editLink: () => this.editLink(a.o)
+      shirt: a.size || '—', know: a.know || '—', rep: repOf(a.o) ? repName(repOf(a.o)) : '—', order: a.o.id, editLink: () => this.editLink(a.o, a.i)
     }));
     const upd = st.updated ? st.updated.toLocaleTimeString([], { hour: 'numeric', minute: '2-digit', second: '2-digit' }) : '';
     return {
