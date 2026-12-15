@@ -120,6 +120,12 @@ input::placeholder{color:#595959}
     </div>
   </sc-if>
 
+  <sc-if value="{{ showJump }}">
+    <div style="display:flex;flex-direction:column;gap:10px;padding:16px 18px;border:1px dashed #343434">
+      <span style="font-family:'IBM Plex Mono',monospace;font-weight:700;font-size:12px;letter-spacing:.08em;color:#BFBFBF">JUMP TO TICKET</span>
+      <div style="display:flex;flex-wrap:wrap;gap:8px"><sc-for list="{{ jumpOpts }}" as="o"><button onClick="{{ o.pick }}" style="cursor:pointer;padding:10px 14px;font-family:'IBM Plex Mono',monospace;font-weight:700;font-size:12px;letter-spacing:.04em;border:1px solid {{ o.bd }};background:{{ o.bg }};color:{{ o.fg }}">{{ o.label }}</button></sc-for></div>
+    </div>
+  </sc-if>
   <sc-if value="{{ isMode }}">
     <div style="display:flex;flex-direction:column;gap:24px">
       <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:14px">
@@ -364,7 +370,8 @@ class Component extends DCLogic {
     if (s.advisory && t === 'ga') t = 'preferred';
     if (!oid && tierOf(t) && !(s.att && s.att.length)) { s.qty = { ga: 0, preferred: 0, vip: 0, black: 0, [t]: 1 }; s.att = [blank(t)]; s.pos = 0; }
     if (q.get('code')) s.codeIn = q.get('code');
-    this.setState(s, () => { if (oid) this.loadOrder(oid, q.get('finish') === '1', 0); });
+    this.editTok = q.get('edit') || ''; if (this.editTok) { s.edit = true; const tt = parseInt(q.get('t'), 10); if (tt >= 1) s.only = tt - 1; }
+    this.setState(s, () => { if (oid) this.loadOrder(oid, q.get('finish') === '1' || !!this.editTok, 0); });
     this.pollLeft(); this.pl = setInterval(() => this.pollLeft(), 30000);
   }
   componentWillUnmount() { clearInterval(this.pl); clearTimeout(this.ot); }
@@ -383,7 +390,7 @@ class Component extends DCLogic {
       const r = await fetch(a + '/order/' + encodeURIComponent(id)); if (!r.ok) throw 0;
       const o = await r.json();
       try { localStorage.removeItem(KEY); } catch (e) {}
-      this.setState({ order: o, att: o.attendees, qty: o.qty, fill: o.fill, buyer: o.buyer, finish: !!finish && (o.status === 'paid' || o.status === 'invoiced'), pos: 0, err: '' });
+      this.setState({ order: o, att: o.attendees, qty: o.qty, fill: o.fill, buyer: o.buyer, finish: !!finish && (o.status === 'paid' || o.status === 'invoiced'), pos: 0, err: '', only: this.state.only != null && this.state.only < o.attendees.length ? this.state.only : null });
       if (o.status !== 'paid' && o.status !== 'invoiced' && tries < 12) this.ot = setTimeout(() => this.loadOrder(id, finish, tries + 1), 5000);
     } catch (e) { this.setState({ err: "We couldn't find that order. Check the link in your confirmation email." }); }
   }
@@ -392,7 +399,8 @@ class Component extends DCLogic {
     const { att, fill, buyer, finish } = this.state, n = att.length;
     if (finish) {
       const s = [];
-      att.forEach((a, i) => { if (i === buyer) return; s.push({ k: 'info', i }); if (a.tier !== 'ga' || a.addW) s.push({ k: 'winter', i }); if (a.tier !== 'ga' || a.addK) s.push({ k: 'workshops', i }); });
+      const only = this.state.edit ? this.state.only : null;
+      att.forEach((a, i) => { if (only != null && i !== only) return; if (i === buyer && !this.state.edit) return; s.push({ k: 'info', i }); if (a.tier !== 'ga' || a.addW) s.push({ k: 'winter', i }); if (a.tier !== 'ga' || a.addK) s.push({ k: 'workshops', i }); });
       return s.length ? s : [{ k: 'info', i: buyer }];
     }
     const s = [{ k: 'tickets' }];
@@ -473,6 +481,7 @@ class Component extends DCLogic {
     if (scr[pos + 1] && scr[pos + 1].k === 'review' && this.state.disc && !this.state.disc.rule) this.applyCode();
   }
   back() { this.setState(st => ({ pos: Math.max(0, st.pos - 1), err: '' })); window.scrollTo(0, 0); }
+  pickTicket(i) { this.setState({ only: i, pos: 0, err: '' }); window.scrollTo(0, 0); }
   jump(pred) { const ix = this.screens().findIndex(pred); if (ix >= 0) { this.setState({ pos: ix, err: '' }); window.scrollTo(0, 0); } }
 
   attr() { try { return (window.pjAttr && window.pjAttr()) || {}; } catch (e) { return {}; } }
@@ -516,8 +525,8 @@ class Component extends DCLogic {
     const api = this.api();
     if (api) {
       this.setState({ busy: true });
-      try { const r = await fetch(api + '/order/' + encodeURIComponent(this.state.order.id) + '/attendees', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ attendees: this.state.att }) }); if (!r.ok) throw 0; }
-      catch (e) { return this.setState({ busy: false, err: "Couldn't save. Try again." }); }
+      try { const r = await fetch(api + '/order/' + encodeURIComponent(this.state.order.id) + '/attendees', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ attendees: this.state.att, edit: this.editTok || undefined }) }); if (!r.ok) { let m = ''; try { m = (await r.json()).error || ''; } catch (x) {} throw new Error(m); } }
+      catch (e) { return this.setState({ busy: false, err: e.message || "Couldn't save. Try again." }); }
     }
     this.setState({ busy: false, finished: true, finish: false, err: '' }); window.scrollTo(0, 0);
   }
@@ -544,7 +553,7 @@ class Component extends DCLogic {
     const gift = this.gift();
     if (sc.k === 'tickets') { eyebrow = st.advisory ? 'TICKETS · ADVISORY + PARTNERS' : dropOn(false) ? 'TICKETS · DROP 3 · 12 DAYS OF CHRISTMAS · 50% OFF GA, PREFERRED + VIP' : 'TICKETS'; title = 'Very smart move! Which tier, and how many?'; sub = 'Buy for yourself or your whole team. Mix tiers in one order.'; }
     if (sc.k === 'mode') { eyebrow = "WHO'S COMING"; title = 'Do you have everyone’s info?'; sub = "You're buying " + n + " tickets. Pick how you want to handle everyone's details."; }
-    if (sc.k === 'info') { eyebrow = 'TICKET ' + (sc.i + 1) + ' OF ' + n + ' · ' + tierUpper; title = st.finish ? 'Finish ' + (a.first || 'their') + '’s details.' : you ? 'Tell us about you.' : 'Who’s on ticket ' + (sc.i + 1) + '?'; sub = 'We use this for badges, check-in and event updates.'; }
+    if (sc.k === 'info') { eyebrow = 'TICKET ' + (sc.i + 1) + ' OF ' + n + ' · ' + tierUpper; title = st.finish && st.edit ? 'Update ticket ' + (sc.i + 1) + '.' : st.finish ? 'Finish ' + (a.first || 'their') + '’s details.' : you ? 'Tell us about you.' : 'Who’s on ticket ' + (sc.i + 1) + '?'; sub = st.finish && st.edit ? 'Change anything here, including who’s attending. We use this for badges, check-in and event updates.' : 'We use this for badges, check-in and event updates.'; }
     if (sc.k === 'winter') {
       eyebrow = 'TICKET ' + (sc.i + 1) + ' OF ' + n + ' · WINTER ACTIVITIES'; title = you ? 'Pick your winter activities.' : 'Winter activities for ' + who + '.';
       sub = 'Ski or snowboard covers both Tue and Wed. Pick something else to choose one activity per day.';
@@ -632,6 +641,8 @@ class Component extends DCLogic {
     const total = scr.length + 1;
     const meter = Array.from({ length: total }, (_, i) => ({ bg: done || fin || i < pos ? '#20FC8F' : i === pos ? '#FFFFFF' : '#343434' }));
     const isLastFinish = st.finish && pos === scr.length - 1;
+    const showJump = !!(st.finish && st.edit && !done && !fin && n > 1);
+    const jumpOpts = showJump ? [chip(st.only == null, 'ALL TICKETS', () => this.pickTicket(null))].concat(st.att.map((x, i) => chip(st.only === i, ((i + 1) + ' · ' + ([x.first, x.last].filter(Boolean).join(' ') || 'Ticket ' + (i + 1))).toUpperCase(), () => this.pickTicket(i)))) : [];
 
     return {
       backHref, meter, stepLabel: done || fin ? 'CONFIRMED' : 'STEP ' + (pos + 1) + ' / ' + scr.length,
@@ -640,7 +651,7 @@ class Component extends DCLogic {
       advisory: st.advisory,
       showInvite: sc.k === 'review' && !this.attr().ref, inviteOpts: SDRS.map(([id, nm]) => chip(st.invitedBy === id, nm.toUpperCase(), () => this.setState({ invitedBy: id }))).concat([chip(st.invitedBy === 'none', 'OTHER', () => this.setState({ invitedBy: 'none' }))]),
       tiers: TIERS.map(t => { const q = st.qty[t.id]; const locked = st.advisory && t.id === 'ga'; return { showCaveat: t.id === 'ga' && !locked, locked, op: locked ? '0.4' : '1', pe: locked ? 'none' : 'auto', nameUpper: t.name.toUpperCase() + (t.pop ? ' · MOST POPULAR' : ''), tag: t.tag, bullets: t.bullets, priceLabel: money(dropOn(st.advisory) && DROP.tiers.includes(t.id) ? t.price * (100 - DROP.pct) / 100 : t.price), hasWas: dropOn(st.advisory) && DROP.tiers.includes(t.id), wasLabel: money(t.price), priceColor: dropOn(st.advisory) && DROP.tiers.includes(t.id) ? '#20FC8F' : '#FFFFFF', qty: String(q), qtyColor: q ? '#20FC8F' : '#8C8C8C', nameColor: t.pop ? '#20FC8F' : '#BFBFBF', bd: q ? '#20FC8F' : '#343434', bg: q ? 'rgba(32,252,143,.06)' : '#0B0A0A', inc: () => this.setQty(t.id, 1), dec: () => this.setQty(t.id, -1) }; }),
-      modeOpts, showBuyerPick, buyerOpts, fields, infoGroups, showFwOther: sc.k === 'info' && (a.fw || []).includes('Other'), fwOther: a ? a.fwOther || '' : '', setFwOther: e => this.setAtt(sc.i, 'fwOther', e.target.value), wOpts, qRows, hasRows: qRows.length > 0, wsOpts, guests, reviewRows, nextSteps,
+      showJump, jumpOpts, modeOpts, showBuyerPick, buyerOpts, fields, infoGroups, showFwOther: sc.k === 'info' && (a.fw || []).includes('Other'), fwOther: a ? a.fwOther || '' : '', setFwOther: e => this.setAtt(sc.i, 'fwOther', e.target.value), wOpts, qRows, hasRows: qRows.length > 0, wsOpts, guests, reviewRows, nextSteps,
       showPay: sc.k === 'review' && c.total > 0 && Date.now() <= PAY_LATER_UNTIL,
       payOpts: [['now', 'A / PAY NOW', 'Pay by card', 'Pay securely on Stripe and get your receipt right away.'], ['later', 'B / BUY NOW, PAY LATER', 'Pay later by invoice', 'Your seats are held now. We email an invoice you can pay online. Due in full by ' + INVOICE_DUE + '.']].map(([id, tag, l, sb]) => { const on = st.pay === id; return { tag, label: l, sub: sb, bg: on ? '#20FC8F' : '#0B0A0A', fg: on ? '#000000' : '#FFFFFF', subColor: on ? '#000000' : '#BFBFBF', bd: on ? '#20FC8F' : '#343434', pick: () => this.setState({ pay: id, err: '' }) }; }),
       codeIn: st.codeIn, setCode: e => this.setState({ codeIn: e.target.value }), applyCode: e => this.applyCode(e),
