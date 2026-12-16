@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Monday Dinner RSVPs · Paramijam Admin</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;700&display=swap" rel="stylesheet">
+<style>
+:root{--ink:#0B0A0A;--jam:#20FC8F;--red:#FF273B;--g1:#141414;--g2:#2A2A2A;--g3:#343434;--g5:#8C8C8C;--g6:#BFBFBF;--mono:'IBM Plex Mono',ui-monospace,monospace;--sans:'Helvetica Neue',Helvetica,Arial,sans-serif}
+*{box-sizing:border-box}html,body{margin:0;background:var(--ink);color:#fff;font-family:var(--sans)}
+button,input{font:inherit}[hidden]{display:none!important}
+.mono{font-family:var(--mono);font-weight:700;letter-spacing:.06em;text-transform:uppercase}
+.wrap{max-width:1280px;margin:0 auto;padding:32px clamp(16px,3vw,40px) 80px}
+.top{display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap;font-size:12px;color:var(--g6)}
+.top a{color:var(--jam);text-decoration:none}
+h1{font-size:clamp(36px,5vw,64px);letter-spacing:-.045em;line-height:.95;margin:28px 0 8px}h1 em{font-style:normal;color:var(--jam)}
+.sub{color:var(--g6);font-size:16px;margin:0 0 28px}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:1px;background:var(--g2);border:1px solid var(--g2);margin-bottom:28px}
+.stat{background:var(--ink);padding:20px}.stat span{font-size:11px;color:var(--g6)}.stat b{display:block;font-family:var(--mono);font-size:44px;letter-spacing:-.04em;margin-top:8px}.stat.hi b{color:var(--jam)}.stat i{font-style:normal;font-size:13px;color:var(--g5)}
+.bar{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin-bottom:14px}
+.bar input{flex:1;min-width:220px;background:var(--g1);border:1px solid var(--g3);color:#fff;padding:12px;font-family:var(--mono);outline:none}.bar input:focus{border-color:var(--jam)}
+.btn{cursor:pointer;background:var(--jam);color:#000;border:0;padding:12px 16px;font-family:var(--mono);font-weight:700;font-size:12px;letter-spacing:.06em;text-transform:uppercase}
+.btn.ghost{background:transparent;color:#fff;border:1px solid var(--g3)}.btn.ghost:hover{border-color:var(--jam);color:var(--jam)}
+.tw{overflow-x:auto;border:1px solid var(--g2)}
+table{width:100%;border-collapse:collapse;font-size:14px}
+th{text-align:left;font-family:var(--mono);font-size:11px;letter-spacing:.06em;color:var(--g6);padding:12px 14px;border-bottom:1px solid var(--g3);white-space:nowrap;background:#000}
+td{padding:12px 14px;border-bottom:1px solid var(--g2);vertical-align:top}
+td.n{max-width:320px;color:var(--g6)}td small{display:block;color:var(--g5);font-size:12px;margin-top:2px}
+.tag{font-family:var(--mono);font-weight:700;font-size:11px;padding:3px 7px;border:1px solid var(--jam);color:var(--jam);white-space:nowrap}
+.diet{color:#FFD23F}
+.empty{padding:40px;text-align:center;color:var(--g5)}
+.signin{max-width:520px;margin:12vh auto;padding:0 20px;display:flex;flex-direction:column;gap:18px}
+.signin h1{margin:0;font-size:44px}.signin input{background:var(--g1);border:1px solid var(--g3);color:#fff;padding:14px;font-family:var(--mono);outline:none}
+.err{color:var(--red);font-family:var(--mono);font-size:13px}
+</style>
+</head>
+<body>
+<form class="signin" id="si" hidden>
+  <span class="mono" style="font-size:12px;color:var(--jam)">&gt; PARAMIJAM ADMIN</span>
+  <h1>Monday dinner RSVPs</h1>
+  <input id="k" type="password" placeholder="Admin key" autocomplete="current-password">
+  <button class="btn" type="submit">Sign in</button>
+  <span class="err" id="err"></span>
+</form>
+<div class="wrap" id="app" hidden>
+  <div class="top mono"><span>&gt; PARAMIJAM ADMIN · MONDAY WELCOME DINNER</span><span><a href="/admin/">← ALL ORDERS</a> &nbsp;·&nbsp; <a href="/welcome-rsvp/" target="_blank" rel="noopener">RSVP PAGE ↗</a></span></div>
+  <h1>Monday dinner, <em>7 PM.</em></h1>
+  <p class="sub">Mon, Jan 25, 2027 · Park City. Venue depends on headcount.</p>
+  <div class="stats" id="stats"></div>
+  <div class="bar"><input id="q" placeholder="Search name, company, email, notes"><button class="btn ghost" id="rf" type="button">Refresh</button><button class="btn" id="csv" type="button">Download CSV</button></div>
+  <div class="tw"><table><thead><tr><th>#</th><th>NAME</th><th>COMPANY</th><th>EMAIL</th><th>PLUS ONE</th><th>DIETARY</th><th>NOTES</th><th>RSVP'D</th></tr></thead><tbody id="rows"></tbody></table></div>
+</div>
+<script>
+(function () {
+  var API = 'https://paramijam-checkout.pages.dev', KEY = 'pj-admin-key';
+  var $ = function (id) { return document.getElementById(id); };
+  var esc = function (s) { return String(s == null ? '' : s).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); };
+  var key = ''; try { key = localStorage.getItem(KEY) || ''; } catch (e) {}
+  var list = [], q = '';
+  function show() { $('si').hidden = !!key; $('app').hidden = !key; }
+  function when(t) { if (!t) return ''; var d = new Date(t); return d.toLocaleDateString('en-US', { month: 'short', day: 'numeric' }) + ' · ' + d.toLocaleTimeString('en-US', { hour: 'numeric', minute: '2-digit' }); }
+  function render() {
+    var plus = list.filter(function (r) { return r.plusOne; }).length, diets = list.filter(function (r) { return r.diet; }).length + list.filter(function (r) { return r.plusOne && r.plusDiet; }).length;
+    var cos = new Set(list.map(function (r) { return (r.company || '').trim().toLowerCase(); }).filter(Boolean)).size;
+    $('stats').innerHTML = [['hi', 'TOTAL HEADCOUNT', list.length + plus, 'RSVPs + plus ones'], ['', 'RSVPS', list.length, ''], ['', 'PLUS ONES', plus, ''], ['', 'DIETARY NEEDS', diets, 'Guests with a note'], ['', 'COMPANIES', cos, '']]
+      .map(function (s) { return '<div class="stat ' + s[0] + '"><span class="mono">' + s[1] + '</span><b>' + s[2] + '</b><i>' + s[3] + '</i></div>'; }).join('');
+    var t = q.toLowerCase(), rows = list.filter(function (r) { return !t || [r.first, r.last, r.company, r.email, r.notes, r.diet, r.plusName].join(' ').toLowerCase().indexOf(t) >= 0; });
+    $('rows').innerHTML = rows.length ? rows.map(function (r, i) {
+      return '<tr><td class="mono" style="color:var(--g5)">' + (i + 1) + '</td><td><b>' + esc(r.first + ' ' + r.last) + '</b></td><td>' + esc(r.company) + '</td><td><a style="color:#fff" href="mailto:' + esc(r.email) + '">' + esc(r.email) + '</a></td>' +
+        '<td>' + (r.plusOne ? '<span class="tag">+1</span> ' + esc(r.plusName || '') : '<span style="color:var(--g5)">—</span>') + '</td>' +
+        '<td>' + (r.diet ? '<span class="diet">' + esc(r.diet) + '</span>' : '<span style="color:var(--g5)">—</span>') + (r.plusOne && r.plusDiet ? '<small>+1: ' + esc(r.plusDiet) + '</small>' : '') + '</td>' +
+        '<td class="n">' + (esc(r.notes) || '<span style="color:var(--g5)">—</span>') + '</td><td style="white-space:nowrap;color:var(--g6)">' + when(r.created) + (r.updated && r.updated !== r.created ? '<small>Updated ' + when(r.updated) + '</small>' : '') + '</td></tr>';
+    }).join('') : '<tr><td colspan="8" class="empty">' + (list.length ? 'No matches.' : 'No RSVPs yet.') + '</td></tr>';
+  }
+  async function load() {
+    try {
+      var r = await fetch(API + '/admin/rsvps', { headers: { 'X-Admin-Key': key }, cache: 'no-store' });
+      if (r.status === 403) { try { localStorage.removeItem(KEY); } catch (e) {} key = ''; $('err').textContent = "That key didn't work."; return show(); }
+      if (!r.ok) throw 0; list = (await r.json()).rsvps || []; render();
+    } catch (e) { $('rows').innerHTML = '<tr><td colspan="8" class="empty">Couldn’t load RSVPs. The checkout worker may need the latest deploy.</td></tr>'; }
+  }
+  function csv() {
+    var c = function (v) { v = String(v == null ? '' : v); return /[",\n]/.test(v) ? '"' + v.replace(/"/g, '""') + '"' : v; };
+    var lines = [['First', 'Last', 'Email', 'Company', 'Dietary', 'Plus one', 'Plus one name', 'Plus one dietary', 'Notes', 'RSVPd', 'Updated']].concat(list.map(function (r) { return [r.first, r.last, r.email, r.company, r.diet, r.plusOne ? 'Yes' : 'No', r.plusName, r.plusDiet, r.notes, r.created, r.updated]; }));
+    var a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([lines.map(function (l) { return l.map(c).join(','); }).join('\n')], { type: 'text/csv' })); a.download = 'paramijam-monday-dinner-rsvps.csv'; a.click();
+  }
+  $('si').addEventListener('submit', function (e) { e.preventDefault(); var k = $('k').value.trim(); if (!k) return; key = k; try { localStorage.setItem(KEY, k); } catch (x) {} show(); load(); });
+  $('q').addEventListener('input', function (e) { q = e.target.value; render(); });
+  $('rf').addEventListener('click', load); $('csv').addEventListener('click', csv);
+  show(); if (key) load();
+})();
+</script>
+</body>
+</html>
