@@ -22,6 +22,19 @@ a:hover{color:#FFFFFF}
 button,input{font:inherit}
 input::placeholder{color:#595959}
 section[id]{scroll-margin-top:72px}
+.adm-nav{border-top:1px solid #1F1F1F;background:rgba(0,0,0,.35)}
+.adm-in{max-width:1440px;margin:0 auto;padding:10px clamp(16px,3vw,40px);display:flex;justify-content:space-between;align-items:center;gap:10px 28px;flex-wrap:wrap;font-family:'IBM Plex Mono',monospace;font-weight:700;font-size:11.5px;letter-spacing:.05em;text-transform:uppercase}
+.adm-grp{display:flex;align-items:center;gap:6px;flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;max-width:100%}
+.adm-grp::-webkit-scrollbar{display:none}
+.adm-lbl{color:#595959;font-size:10.5px;letter-spacing:.1em;margin-right:6px;white-space:nowrap}
+.adm-sec{display:inline-flex;align-items:center;gap:7px;padding:7px 11px;border:1px solid #2A2A2A;color:#E9E9E9;text-decoration:none;white-space:nowrap}
+.adm-sec i{font-style:normal;color:#20FC8F}
+.adm-sec:hover{border-color:#20FC8F;color:#20FC8F}
+.adm-tool{display:inline-flex;align-items:center;gap:8px;padding:7px 12px;background:#0E1A12;border:1px solid #1E5C3C;color:#20FC8F;text-decoration:none;white-space:nowrap}
+.adm-tool b{width:18px;height:18px;display:grid;place-items:center;background:#20FC8F;color:#000;font-size:11px}
+.adm-tool span{color:#5FAF85}
+.adm-tool:hover{background:#20FC8F;color:#000;border-color:#20FC8F}.adm-tool:hover b{background:#000;color:#20FC8F}.adm-tool:hover span{color:#000}
+#overview,#by-day,#reps,#customers,#attendees{scroll-margin-top:140px}
 </style>
 </helmet>
 
@@ -31,7 +44,7 @@ section[id]{scroll-margin-top:72px}
   <div style="max-width:1440px;margin:0 auto;padding:14px clamp(16px,3vw,40px);display:flex;align-items:center;justify-content:space-between;gap:12px 24px;flex-wrap:wrap;font-family:'IBM Plex Mono',monospace;font-weight:700;font-size:12px;letter-spacing:.06em">
     <div style="display:flex;align-items:center;gap:10px 22px;flex-wrap:wrap">
       <span style="display:flex;align-items:center;gap:10px"><span style="width:8px;height:8px;background:#20FC8F"></span>PARAMIJAM 2027 · ADMIN</span>
-      <sc-if value="{{ authed }}"><nav style="display:flex;gap:16px;flex-wrap:wrap"><a href="#overview" style="color:#BFBFBF;text-decoration:none" style-hover="color:#20FC8F">OVERVIEW</a><a href="#by-day" style="color:#BFBFBF;text-decoration:none" style-hover="color:#20FC8F">BY DAY + GIFTS</a><a href="#reps" style="color:#BFBFBF;text-decoration:none" style-hover="color:#20FC8F">AE + SDR INVITES</a><a href="/admin/sdr/" style="color:#20FC8F;text-decoration:none" style-hover="color:#FFFFFF">SDR SPIFF TV ↗</a><a href="/admin/dinner/" style="color:#20FC8F;text-decoration:none" style-hover="color:#FFFFFF">MONDAY DINNER RSVPS ↗</a><a href="/admin/codes/" style="color:#20FC8F;text-decoration:none" style-hover="color:#FFFFFF">DISCOUNT CODES ↗</a><a href="#customers" style="color:#BFBFBF;text-decoration:none" style-hover="color:#20FC8F">CUSTOMERS (CS)</a><a href="#attendees" style="color:#BFBFBF;text-decoration:none" style-hover="color:#20FC8F">ATTENDEES</a></nav></sc-if>
+      
     </div>
     <div style="display:flex;align-items:center;gap:16px;flex-wrap:wrap;color:#8C8C8C">
       <span>{{ statusLine }}</span>
@@ -40,6 +53,7 @@ section[id]{scroll-margin-top:72px}
       <sc-if value="{{ canSignOut }}"><button onClick="{{ signOut }}" style="cursor:pointer;background:transparent;border:0;color:#8C8C8C;font-family:'IBM Plex Mono',monospace;font-weight:700;font-size:11px;letter-spacing:.06em" style-hover="color:#FF273B">SIGN OUT</button></sc-if>
     </div>
   </div>
+<sc-if value="{{ authed }}"><nav class="adm-nav" aria-label="Admin"><div class="adm-in"><div class="adm-grp"><span class="adm-lbl">ON THIS PAGE</span><a class="adm-sec" href="#overview"><i>01</i>Overview</a><a class="adm-sec" href="#by-day"><i>02</i>By day + gifts</a><a class="adm-sec" href="#reps"><i>03</i>AE + SDR invites</a><a class="adm-sec" href="#customers"><i>04</i>Customers (CS)</a><a class="adm-sec" href="#attendees"><i>05</i>Attendees</a></div><div class="adm-grp"><span class="adm-lbl">TOOLS</span><a class="adm-tool" href="/admin/sdr/"><b>▣</b>SDR spiff TV <span>↗</span></a><a class="adm-tool" href="/admin/dinner/"><b>◉</b>Dinner RSVPs <span>↗</span></a><a class="adm-tool" href="/admin/reconcile/"><b>✓</b>Reconciliation <span>↗</span></a><a class="adm-tool" href="/admin/codes/"><b>%</b>Discount codes <span>↗</span></a><a class="adm-tool" href="/kit/"><b>✦</b>Media kit <span>↗</span></a></div></div></nav></sc-if>
 </header>
 
 <sc-if value="{{ needKey }}" hint-placeholder-val="{{ false }}">
@@ -193,10 +207,11 @@ section[id]{scroll-margin-top:72px}
         <h3 style="margin:0;font-weight:700;font-size:22px;letter-spacing:-.02em">{{ repOrdersTitle }} <span style="color:#8C8C8C">{{ repOrdersCount }}</span></h3>
         <div style="display:flex;gap:10px;flex-wrap:wrap">
           <sc-if value="{{ hasRepFilter }}"><button onClick="{{ clearRep }}" style="cursor:pointer;background:transparent;border:1px solid #343434;color:#FFFFFF;padding:8px 12px;font-family:'IBM Plex Mono',monospace;font-weight:700;font-size:11px;letter-spacing:.06em" style-hover="border-color:#20FC8F;color:#20FC8F">SHOW ALL REPS</button></sc-if>
+          <button onClick="{{ toggleRepList }}" style="cursor:pointer;background:transparent;border:1px solid #343434;color:#FFFFFF;padding:8px 12px;font-family:'IBM Plex Mono',monospace;font-weight:700;font-size:11px;letter-spacing:.06em" style-hover="border-color:#20FC8F;color:#20FC8F">{{ repListLabel }}</button>
           <button onClick="{{ downloadReps }}" style="cursor:pointer;background:transparent;border:1px solid #343434;color:#FFFFFF;padding:8px 12px;font-family:'IBM Plex Mono',monospace;font-weight:700;font-size:11px;letter-spacing:.06em" style-hover="border-color:#20FC8F;color:#20FC8F">↓ DOWNLOAD CSV</button>
         </div>
       </div>
-      <div style="overflow-x:auto;border:1px solid #2A2A2A">
+      <div style="overflow-x:auto;border:1px solid #2A2A2A;display:{{ repListDisplay }}">
         <table style="width:100%;min-width:1100px;border-collapse:collapse;font-size:14px;line-height:1.35">
           <thead><tr style="text-align:left;font-family:'IBM Plex Mono',monospace;font-size:11px;letter-spacing:.06em;color:#8C8C8C;background:#000000">
             <th style="padding:12px 14px;font-weight:700">DATE</th><th style="padding:12px 14px;font-weight:700">REP</th><th style="padding:12px 14px;font-weight:700">BUYER</th><th style="padding:12px 14px;font-weight:700">COMPANY</th><th style="padding:12px 14px;font-weight:700">TICKETS</th><th style="padding:12px 14px;font-weight:700">AMOUNT</th><th style="padding:12px 14px;font-weight:700">STATUS</th><th style="padding:12px 14px;font-weight:700">PAGE</th><th style="padding:12px 14px;font-weight:700">VIA</th><th style="padding:12px 14px;font-weight:700">ORDER</th>
@@ -336,7 +351,9 @@ const WS = { 'class-a': 'Class A ready submission package', evidence: 'GRC evide
 const money = n => '$' + Math.round(n || 0).toLocaleString('en-US');
 const hasPicks = a => !!a.wType && Array.isArray(a.ws) && a.ws.length > 0;
 const winterText = a => !a.wType ? 'Pending' : a.wType === 'none' ? 'None' : a.wType === 'ski' ? (a.sport === 'board' ? 'Snowboard' : 'Ski') + (a.lesson === 'yes' ? ' + lesson' : '') + (a.equip === 'yes' ? ' + gear' : '') : 'Tue ' + a.tue + ' / Wed ' + a.wed;
-const repOf = o => (o.attr && o.attr.ref) || '';
+/* Same credit rules as the SDR Spiff page: a manager's manual credit wins; 'none' clears SDR credit (an AE referral still counts). */
+const isSdr = id => REPS.some(r => r[0] === id && r[2] === 'SDR');
+const repOf = o => { const a = o.attr || {}, ref = a.ref || ''; if (a.sdrCredit === 'none') return isSdr(ref) ? '' : ref; if (a.sdrCredit) return a.sdrCredit; return ref; };
 const repName = id => id ? ((REPS.find(r => r[0] === id) || [, id])[1]) : 'No rep';
 const repTeam = id => id ? ((REPS.find(r => r[0] === id) || [, , 'Other'])[2]) : '—';
 const oDate = o => o.paidAt || o.invoicedAt || o.created || '';
@@ -375,7 +392,7 @@ function demoData() {
 }
 
 class Component extends DCLogic {
-  state = { key: '', keyIn: '', data: null, err: '', q: '', cq: '', updated: null, team: 'all', rep: null, rel: 'all', dview: 'gifts', day: null };
+  state = { key: '', keyIn: '', data: null, err: '', q: '', cq: '', updated: null, team: 'all', rep: null, repOpen: false, rel: 'all', dview: 'gifts', day: null };
   componentDidMount() {
     let k = ''; try { k = localStorage.getItem(KEY) || ''; } catch (e) {}
     if (this.props.demo) this.setState({ data: demoData(), updated: new Date() });
@@ -482,7 +499,7 @@ class Component extends DCLogic {
     const orderRow = o => { const b = o.attendees[o.buyer] || o.attendees[0] || {}; return {
       date: fmtDate(oDate(o)), rep: repName(repOf(o)), buyer: pname(b) || '—', email: b.email || '', company: b.company || '—',
       tickets: tierSummary(o), amount: money(oAmount(o)), status: o.status === 'invoiced' ? 'INVOICED' : 'PAID', statusColor: o.status === 'invoiced' ? '#FFD23F' : '#20FC8F',
-      page: o.source === 'advisory' ? 'ADVISORY' : 'PUBLIC', via: o.attr && o.attr.refSource === 'dropdown' ? 'DROPDOWN' : o.attr && o.attr.refSource === 'link' ? 'LINK' : '—', order: o.id }; };
+      page: o.source === 'advisory' ? 'ADVISORY' : 'PUBLIC', via: o.attr && o.attr.sdrCredit && o.attr.sdrCredit !== 'none' ? 'MANAGER' : o.attr && o.attr.refSource === 'dropdown' ? 'DROPDOWN' : o.attr && o.attr.refSource === 'link' ? 'LINK' : '—', order: o.id }; };
     const repOrders = shownOrders.map(orderRow);
     const downloadReps = () => downloadCsv('paramijam-rep-orders.csv', [['date', 'rep', 'team', 'buyer', 'buyer_email', 'company', 'tickets', 'ticket_count', 'amount', 'status', 'page', 'credited_via', 'order']].concat(shownOrders.map(o => { const r = orderRow(o); return [r.date, r.rep, repTeam(repOf(o)), r.buyer, r.email, r.company, r.tickets, o.attendees.length, oAmount(o), r.status.toLowerCase(), r.page.toLowerCase(), r.via.toLowerCase(), r.order]; })));
 
@@ -556,7 +573,8 @@ class Component extends DCLogic {
       csvHref: this.api() + '/export.csv?key=' + encodeURIComponent(st.key),
       hasErr: !!st.err, err: st.err, stats, panels, pending, noPending: !pending.length, pendingLabel: pending.length + (pending.length === 1 ? ' PERSON' : ' PEOPLE'),
       teamChips, repStats, repRows, repOrders, noRepOrders: !repOrders.length, repOrdersCount: String(repOrders.length),
-      repOrdersTitle: st.rep ? repName(st.rep) + "'s orders" : 'Rep-credited orders', hasRepFilter: !!st.rep, clearRep: () => this.setState({ rep: null }), downloadReps,
+      repOrdersTitle: st.rep ? repName(st.rep) + "'s orders" : 'Rep-credited orders', hasRepFilter: !!st.rep, clearRep: () => this.setState({ rep: null }),
+      repListDisplay: (st.repOpen || st.rep) ? 'block' : 'none', repListLabel: (st.repOpen || st.rep) ? '▾ HIDE LIST' : '▸ SHOW LIST', toggleRepList: () => this.setState({ repOpen: !(st.repOpen || st.rep), rep: (st.repOpen || st.rep) ? null : st.rep }), downloadReps,
       custStats, custChips, custRows, noCust: !custRows.length, cq: st.cq, setCq: e => this.setState({ cq: e.target.value }), downloadCustomers,
       dayChips, dayRows, dayPeople, noDays: !dayRows.length, hasDay: !!sel, dayDisplay: sel ? 'flex' : 'none', dayTitle: sel ? dayLabel(sel.k) + ' · ' + dayPeople.length + (dayPeople.length === 1 ? ' person' : ' people') + (sel.g ? ' · Day ' + sel.g[0] + ': ' + sel.g[2] : sel.perk ? ' · ' + sel.perk : '') : '', clearDay: () => this.setState({ day: null }), downloadDays, dayCsvLabel: sel ? 'THIS DAY CSV' : 'DOWNLOAD CSV',
       rows, editMsg: st.editMsg || '', editMsgDisplay: st.editMsg ? 'block' : 'none', attendeeCount: String(att.length), q: st.q, setQ: e => this.setState({ q: e.target.value })
