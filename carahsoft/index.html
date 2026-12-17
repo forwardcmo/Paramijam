@@ -1,0 +1,756 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta name="robots" content="noindex, follow">
+<script>/* Carahsoft landing page: tag visits for attribution unless the link already has UTMs */
+(function(){try{var u=new URL(location.href);if(!u.searchParams.get('utm_source')&&!u.searchParams.get('ref')){u.searchParams.set('utm_source','carahsoft');u.searchParams.set('utm_medium','email');u.searchParams.set('utm_campaign','paramijam_carahsoft');history.replaceState(null,'',u.pathname+u.search+u.hash);}}catch(e){}})();</script>
+<!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-1VGJ039RC0"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-1VGJ039RC0');
+</script>
+<script>
+(function () {
+  var realFetch = window.fetch;
+  window.fetch = function (input) {
+    var url = typeof input === "string" ? input : (input && input.url) || "";
+    var p = realFetch.apply(this, arguments);
+    if (url.indexOf("api.hsforms.com/submissions/v3/integration/submit/") > -1) {
+      p.then(function (res) {
+        if (!res.ok) return;
+        try { if (window.gtag) window.gtag("event", "sign_up", { method: "paramijam_drop1_waitlist" }); } catch (e) {}
+      });
+    }
+    return p;
+  };
+})();
+</script>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Paramijam 2027 · Sponsored by Carahsoft · Park City, UT · Jan 26–28</title>
+<meta name="description" content="Paramijam 2027, sponsored by Carahsoft. Guests of Carahsoft get 75% off any ticket with code CARAHSOFT75. Park City, Utah, January 26–28, 2027.">
+<link rel="canonical" href="https://www.paramijam.com/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Paramijam 2027">
+<meta property="og:url" content="https://www.paramijam.com/">
+<meta property="og:title" content="Paramijam 2027 · Park City, UT · Jan 26–28">
+<meta property="og:description" content="The GRC engineering event for federal ATOs, hosted by Paramify. Keynotes, panels, breakouts, 8–13 CPE credit hours, and a Jimmy Eat World concert at the Pendry Park City.">
+<meta property="og:image" content="https://www.paramijam.com/assets/og-paramijam.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Skiing in Park City, Utah">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Paramijam 2027 · Park City, UT · Jan 26–28">
+<meta name="twitter:description" content="The GRC engineering event for federal ATOs, hosted by Paramify. Keynotes, panels, breakouts, 8–13 CPE credit hours, and a Jimmy Eat World concert.">
+<meta name="twitter:image" content="https://www.paramijam.com/assets/og-paramijam.png">
+<link rel="icon" href="/favicon.ico" sizes="32x32">
+<link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
+<link rel="stylesheet" href="/site.css">
+<script src="/site.js"></script>
+<script src="/support.js"></script>
+<style>
+.cs-by{display:flex;align-items:center;gap:clamp(14px,1.6vw,22px);flex-wrap:wrap;animation:fadeUp .9s ease-out 1.55s both}
+.cs-by span{font-family:'IBM Plex Mono',monospace;font-weight:700;font-size:clamp(12px,1vw,15px);letter-spacing:.08em;text-transform:uppercase;color:#20FC8F}
+.cs-by img{height:clamp(26px,2.6vw,40px);width:auto;display:block}
+.cs-by i{width:1px;align-self:stretch;background:rgba(255,255,255,.3)}
+.cs-band{border-top:1px solid #2A2A2A;border-bottom:1px solid #2A2A2A;background:#0E0E0E;margin:clamp(48px,7vw,112px) 0 clamp(16px,2vw,32px)}
+.cs-band-in{max-width:1600px;margin:0 auto;padding:clamp(32px,4.5vw,56px) clamp(16px,3.4vw,56px);display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:clamp(20px,3vw,48px);align-items:center}
+@media (max-width:860px){.cs-band-in{grid-template-columns:1fr}}
+.cs-band img{height:clamp(30px,3vw,44px);width:auto;display:block}
+.cs-band p{margin:0;font-size:clamp(16px,1.4vw,20px);line-height:1.45;color:rgba(255,255,255,.85);max-width:70ch}
+.cs-band b{color:#fff}
+</style>
+</head>
+<body>
+<x-dc>
+<helmet>
+<script src="/pj-attr.js"></script>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Paramijam 2027 · Park City, UT · Jan 26–28</title>
+<link rel="stylesheet" href="/_ds/paramify-design-system-019ddfc0-a4ec-7a1a-b8c4-ad5c4b97b94a/colors_and_type.css">
+<script src="/_ds/paramify-design-system-019ddfc0-a4ec-7a1a-b8c4-ad5c4b97b94a/_ds_bundle.js"></script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600;700&display=swap">
+<script src="/image-slot.js"></script>
+<style>
+html,body{margin:0;padding:0;background:#0B0A0A;scroll-behavior:smooth}
+*{box-sizing:border-box}
+a{color:#20FC8F;text-decoration-thickness:2px;text-underline-offset:4px}a:hover{color:#FFFFFF}
+input::placeholder{color:#777777}
+summary{list-style:none;cursor:pointer}summary::-webkit-details-marker{display:none}
+details[open] .pj-plus{transform:rotate(45deg)}
+@media (max-width:860px){.pj-learn-media{position:relative!important;top:auto!important;max-width:100%!important}.pj-learn-img{aspect-ratio:4/3!important;background-size:cover!important;background-position:center 18%!important}.pj-learn-img>div:first-child{background:linear-gradient(180deg,rgba(11,10,10,0) 35%,rgba(11,10,10,.85) 80%,#0B0A0A 100%)!important}}
+@keyframes crtOn{0%{transform:scale(1,.003);filter:brightness(10);opacity:0}5%{opacity:1}30%{transform:scale(1,.003);filter:brightness(10)}55%{transform:scale(1,1);filter:brightness(2.4)}100%{transform:scale(1,1);filter:brightness(1)}}
+@keyframes blink{0%,49%{opacity:1}50%,100%{opacity:0}}
+@keyframes flicker{0%{opacity:.9}7%{opacity:.7}10%{opacity:.95}31%{opacity:.82}33%{opacity:.97}61%{opacity:.8}63%{opacity:.93}82%{opacity:.75}100%{opacity:.9}}
+@keyframes scan{0%{transform:translateY(-30vh)}100%{transform:translateY(130vh)}}
+@keyframes fadeUp{from{opacity:0;transform:translateY(22px)}to{opacity:1;transform:none}}
+@keyframes lineUp{from{transform:translateY(110%)}to{transform:none}}
+@keyframes rgb{0%,86%,100%{text-shadow:-2px 0 rgba(255,39,59,.7),2px 0 rgba(100,210,255,.7)}88%{text-shadow:-7px 0 rgba(255,39,59,.85),6px 0 rgba(100,210,255,.85)}90%{text-shadow:4px 0 rgba(255,39,59,.85),-5px 0 rgba(100,210,255,.85)}}
+@keyframes jitter{0%,93%,100%{transform:translate(0,0)}94%{transform:translate(-3px,1px)}95%{transform:translate(3px,-1px)}96%{transform:translate(0,0)}}
+@keyframes roam{0%,14%{left:31.7%;top:56.8%}22%,36%{left:61.5%;top:48%}44%,58%{left:86%;top:60%}66%,80%{left:4%;top:52%}88%,100%{left:31.7%;top:56.8%}}
+@keyframes ring{0%,40%,100%{transform:rotate(0)}2%,6%,10%,14%,18%,22%{transform:rotate(-4deg)}4%,8%,12%,16%,20%,24%{transform:rotate(4deg)}26%{transform:rotate(0)}}
+@keyframes bob{0%,100%{transform:translateY(0)}50%{transform:translateY(6px)}}
+@keyframes nudgeX{0%,100%{transform:translateX(0)}50%{transform:translateX(6px)}}
+</style>
+</helmet>
+
+<div style="position:relative;background:#0B0A0A;color:#FFFFFF;font-family:'Helvetica Neue',Helvetica,Arial,sans-serif;overflow-x:clip">
+
+<!-- 01 SITE NAV -->
+<div class="pj-chrome pj-site" data-screen-label="Site nav">
+<a class="pj-promo" href="#tickets"><b>GUEST OF CARAHSOFT</b>75% off any ticket with code CARAHSOFT75 · Book ASAP before tickets are gone →</a>
+<nav class="pj-nav" aria-label="Main">
+  <div class="pj-wrap">
+    <a class="pj-logo" href="/" aria-label="Paramijam home"><img src="/assets/paramijam-wordmark-text.svg" alt="paramijam"><span>JAN 26–28 · PARK CITY</span></a>
+    <div class="pj-links"><a href="/agenda">Agenda</a><a href="/what-you-get">What you get</a><a href="/stay">Hotel</a><a href="/faq">FAQ</a><a href="/sponsor">Sponsor</a><a class="pj-btn sm" href="#tickets"><span class="pj-car">&gt;</span><span>Buy tickets</span></a></div>
+    <div class="pj-nav-right">
+      <a class="pj-btn sm pj-nav-cta" href="#tickets"><span>&gt;</span><span>Tickets</span></a>
+      <details class="pj-menu"><summary aria-label="Open menu">MENU ≡</summary><div class="pj-menu-panel"><a href="/">Home</a><a href="#tickets">Tickets</a><a href="/agenda">Agenda</a><a href="/what-you-get">What you get</a><a href="/stay">Hotel</a><a href="/faq">FAQ</a><a href="/sponsor">Sponsor</a><a class="pj-btn" href="#tickets"><span>&gt;</span><span>Buy tickets</span></a></div></details>
+    </div>
+  </div>
+</nav>
+</div>
+
+<!-- 02 HERO -->
+<section id="top" data-screen-label="02 Hero" style="position:relative;min-height:calc(100svh - 56px);display:flex;animation:crtOn 1.4s cubic-bezier(.2,.7,.2,1) both">
+  <div style="position:absolute;inset:0;background:url(/assets/pj-dan-cart.jpg) 54% 45%/cover no-repeat;filter:saturate(.8) contrast(1.05)"></div>
+  <div style="position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,0,.45) 0%,rgba(0,0,0,.4) 30%,rgba(0,0,0,.7) 60%,rgba(0,0,0,.75) 100%)"></div>
+  <div style="position:absolute;inset:0;background:linear-gradient(180deg,rgba(11,10,10,0) 55%,#0B0A0A 100%)"></div>
+  <div style="position:relative;z-index:2;width:100%;max-width:1600px;margin:0 auto;padding:clamp(88px,calc(6vh + 72px),180px) clamp(16px,3.4vw,56px) clamp(56px,10vh,140px);display:flex;flex-direction:column;justify-content:center;gap:clamp(28px,4.5vh,56px)">
+    <div style="position:absolute;left:clamp(16px,3.4vw,56px);right:clamp(16px,3.4vw,56px);top:clamp(32px,6vh,72px);display:flex;justify-content:space-between;gap:12px 32px;flex-wrap:wrap;font-family:'IBM Plex Mono',monospace;font-weight:700;font-size:13px;letter-spacing:.06em;text-transform:uppercase;animation:fadeUp .8s ease-out 1.2s both">
+      <span style="color:#20FC8F">&gt; Sponsored by Carahsoft · Guests of Carahsoft get 75% off with code CARAHSOFT75</span>
+      <span>Park City, UT · Jan 26 – 28, 2027</span>
+    </div>
+
+    <a class="pj-bf pj-bf-12" href="#tickets" aria-label="Guest of Carahsoft: 75% off any ticket with code CARAHSOFT75"><span class="pj-bf-dot" aria-hidden="true"></span><span class="pj-bf-a">Guest of Carahsoft</span><span class="pj-bf-b">75% OFF ANY TICKET!</span><span class="pj-bf-c">Code CARAHSOFT75</span></a>
+    <div style="display:flex;flex-direction:column;gap:clamp(16px,4vh,48px)">
+      <div style="position:relative;width:min(100%,1000px,85vh);aspect-ratio:518/100;animation:fadeUp .9s ease-out 1.4s both">
+        <img src="/assets/paramijam-wordmark-text.svg" alt="paramijam" style="position:absolute;inset:0;width:100%;height:100%">
+        <img src="/assets/paramijam-cursor.svg" alt="" style="position:absolute;left:31.7%;top:56.8%;width:5.21%;height:auto;animation:roam 12s steps(1) infinite 3s">
+      </div>
+      <div class="cs-by"><span>Sponsored by</span><img src="/assets/logos/carahsoft.png" alt="Carahsoft" width="818" height="160"></div>
+      <div style="display:flex;flex-direction:column;gap:clamp(14px,2vh,22px)">
+        <h1 style="margin:0;font-weight:700;font-size:clamp(34px,min(4.8vw,7.4vh),84px);line-height:1;letter-spacing:-.04em;max-width:19ch;text-wrap:balance">
+          <span style="display:block;overflow:hidden;padding-bottom:.06em"><span style="display:block;animation:lineUp 1s cubic-bezier(.2,.8,.2,1) 1.7s both">{{ heroLine1 }}</span></span>
+          <span style="display:block;overflow:hidden;padding-bottom:.06em"><span style="display:block;color:#20FC8F;animation:lineUp 1s cubic-bezier(.2,.8,.2,1) 1.9s both">{{ heroLine2 }}</span></span>
+        </h1>
+          <p style="margin:0;font-weight:700;font-size:clamp(17px,1.5vw,22px);line-height:1.35;color:rgba(255,255,255,.82);max-width:54ch;text-wrap:pretty;animation:fadeUp 1s ease-out 2.1s both">Three days in Park City, UT, January 26–28. The GRC industry’s sharpest minds, a better way to earn and keep federal ATOs, and <span style="color:#20FC8F">the most fun you’ll have in compliance this decade.</span></p>
+      </div>
+    </div>
+
+    <div style="display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:24px 48px;animation:fadeUp 1s ease-out 2.3s both">
+      <sc-if value="{{ live }}" hint-placeholder-val="{{ true }}">
+        <div style="display:flex;gap:12px;flex-wrap:wrap">
+          <a href="#tickets" style="flex:none;white-space:nowrap;display:flex;align-items:center;gap:12px;background:#20FC8F;color:#000000;text-decoration:none;padding:18px 26px;font-family:'IBM Plex Mono',monospace;font-weight:700;font-size:16px;letter-spacing:.04em" style-hover="background:#FFFFFF;color:#000000"><span style="animation:nudgeX 1.1s ease-in-out infinite">&gt;</span><span>CLAIM YOUR SEAT</span></a>
+          <a href="#take-home" style="flex:none;white-space:nowrap;display:flex;align-items:center;padding:18px 22px;border:1px solid rgba(255,255,255,.4);color:#FFFFFF;text-decoration:none;font-family:'IBM Plex Mono',monospace;font-weight:700;font-size:14px;letter-spacing:.04em" style-hover="border-color:#20FC8F;color:#20FC8F">↓ WHAT IS PARAMIJAM?</a>
+        </div>
+      </sc-if>
+          </div>
+  </div>
+</section>
+<!-- CARAHSOFT CO-BRAND BAND -->
+<div class="pj-site cs-band" style="color:#fff;font-family:'Helvetica Neue',Helvetica,Arial,sans-serif"><div class="cs-band-in">
+<img src="/assets/logos/carahsoft.png" alt="Carahsoft" width="818" height="160">
+<p><b>You’re a guest of Carahsoft: take 75% off any Paramijam ticket with code <span style="color:#20FC8F;font-family:'IBM Plex Mono',monospace;letter-spacing:.04em">CARAHSOFT75</span>.</b> Book ASAP before tickets are gone. Carahsoft is also Paramijam’s official CPE credit sponsor, so eligible keynotes, breakouts and hands-on workshops count toward your CPE credits.</p>
+<div style="display:flex;gap:10px;flex-wrap:wrap"><a class="pj-btn" href="#tickets"><span class="pj-car">&gt;</span> CLAIM 75% OFF</a><a class="pj-btn ghost" href="/cpe">CPE DETAILS</a></div>
+</div></div>
+
+
+<!-- 02E SNEAK PEEK -->
+<div class="pj-site" style="background:#0B0A0A;color:#fff;font-family:'Helvetica Neue',Helvetica,Arial,sans-serif">
+<section class="pj-sec" id="whos-coming" data-screen-label="02e Sneak peek"><div class="pj-wrap"><div class="pj-sec-head"><div><span class="pj-eyebrow">&gt; A sneak peek at the room</span><h2 class="pj-h2">Anyone who’s anyone <em>in GRC.</em></h2></div><p class="pj-p">CISOs, GRC engineers, assessors and federal leaders from many of the companies below are ready for Park City.<span style="display:block;margin-top:.9em">You miiiiiight want to be in the room.</span></p></div>
+<div class="pj-logos"><span><img src="/assets/logos/okta.png" alt="Okta" style="height:40px;width:auto;max-width:82%"></span><span><img src="/assets/logos/axon.png" alt="Axon" style="height:32px;width:auto;max-width:82%"></span><span><img src="/assets/logos/salesforce.png" alt="Salesforce" style="height:52px;width:auto;max-width:82%"></span><span><img src="/assets/logos/aws.png" alt="AWS" style="height:52px;width:auto;max-width:82%"></span><span><img src="/assets/logos/amazon.png" alt="Amazon" style="height:38px;width:auto;max-width:82%"></span><span><img src="/assets/logos/google.png" alt="Google" style="height:40px;width:auto;max-width:82%"></span><span><img src="/assets/logos/filevine.png" alt="Filevine" style="height:34px;width:auto;max-width:82%"></span><span><img src="/assets/logos/netskope.png" alt="Netskope" style="height:28px;width:auto;max-width:82%"></span><span><img src="/assets/logos/cdw.png" alt="CDW" style="height:49px;width:auto;max-width:82%"></span><span><img src="/assets/logos/wiz.png" alt="Wiz" style="height:46px;width:auto;max-width:82%"></span><span><img src="/assets/logos/coalfire.png" alt="Coalfire" style="height:25px;width:auto;max-width:82%"></span><span><img src="/assets/logos/carahsoft.png" alt="Carahsoft" style="height:31px;width:auto;max-width:82%"></span><span><img src="/assets/logos/a-lign.png" alt="A-LIGN" style="height:42px;width:auto;max-width:82%"></span><span><img src="/assets/logos/360-advanced.png" alt="360 Advanced" style="height:23px;width:auto;max-width:82%"></span><span><img src="/assets/logos/insight-assurance.png" alt="Insight Assurance" style="height:32px;width:auto;max-width:82%"></span><span><img src="/assets/logos/second-front.png" alt="Second Front" style="height:51px;width:auto;max-width:82%"></span><span><img src="/assets/logos/spacex.png" alt="SpaceX" style="height:31px;width:auto;max-width:82%"></span></div>
+<div class="pj-speakers pj-rotate" style="margin-top:clamp(28px,3vw,44px);grid-template-columns:repeat(auto-fit,minmax(min(100%,190px),1fr))"><div class="pj-spk"><div class="pj-spk-img"><img src="/assets/speakers/pete-waterman.jpg" alt="Pete Waterman" loading="lazy"></div><div class="pj-spk-body"><span class="pj-spk-name">Pete Waterman</span><span class="pj-spk-title">Director</span><span class="pj-spk-co">FedRAMP</span></div></div><div class="pj-spk"><div class="pj-spk-img"><img src="/assets/speakers/rob-gil-v2.jpg" alt="Rob Gil" loading="lazy"></div><div class="pj-spk-body"><span class="pj-spk-name">Rob Gil</span><span class="pj-spk-title">Senior Director, Federal Architecture</span><span class="pj-spk-co">Okta</span></div></div><div class="pj-spk"><div class="pj-spk-img"><img src="/assets/speakers/emu-crow.jpg" alt="Emu (Elisha) Crow" loading="lazy"></div><div class="pj-spk-body"><span class="pj-spk-name">Emu (Elisha) Crow</span><span class="pj-spk-title">Head of Compliance · Former Lead of Assessment, FedRAMP</span><span class="pj-spk-co">ASI</span></div></div><div class="pj-spk"><div class="pj-spk-img"><img src="/assets/speakers/paul-keastead-v2.jpg" alt="Paul Keastead" loading="lazy"></div><div class="pj-spk-body"><span class="pj-spk-name">Paul Keastead</span><span class="pj-spk-title">Manager, Security Engineering</span><span class="pj-spk-co">AWS</span></div></div><div class="pj-spk"><div class="pj-spk-img"><img src="/assets/speakers/tyler-sweatt-v2.jpg" alt="Tyler Sweatt" loading="lazy"></div><div class="pj-spk-body"><span class="pj-spk-name">Tyler Sweatt</span><span class="pj-spk-title">Chief Executive Officer</span><span class="pj-spk-co">Second Front</span></div></div><div class="pj-spk"><div class="pj-spk-img"><img src="/assets/speakers/aj-yawn.jpg" alt="AJ Yawn" loading="lazy"></div><div class="pj-spk-body"><span class="pj-spk-name">AJ Yawn</span><span class="pj-spk-title">Executive Chairman and Founder</span><span class="pj-spk-co">GRC Engineering Club</span></div></div></div>
+
+<p style="margin:clamp(24px,2.6vw,36px) 0 0;font-family:'IBM Plex Mono',monospace;font-weight:700;font-size:clamp(15px,1.3vw,19px);letter-spacing:.02em;color:#BFBFBF">&gt; …and that’s juuuuust page one of the Rolodex. <span style="color:#20FC8F">;)</span><span aria-hidden="true" style="display:inline-block;width:.6em;height:1.05em;margin-left:6px;vertical-align:-.15em;background:#20FC8F;animation:blink 1.1s steps(1) infinite"></span></p>
+<div class="pj-cta-row"><a class="pj-btn lg" href="/agenda#speakers"><span class="pj-car">&gt;</span><span>See everyone who’s already confirmed</span></a></div></div></section>
+</div>
+
+<!-- 02C THE CALL (hidden for now)
+<section data-screen-label="02c The call" style="border-top:1px solid #2A2A2A;background:#000000">
+  <div style="max-width:1600px;margin:0 auto;padding:clamp(80px,12vw,200px) clamp(16px,3.4vw,56px) clamp(56px,7vw,112px);display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,420px),1fr));gap:clamp(40px,6vw,112px);align-items:center">
+    <div style="display:flex;justify-content:center"><img src="/assets/pj-phone.png" alt="Beige wall phone, handset off the hook" style="width:min(100%,340px);height:auto;transform-origin:50% 30%;animation:ring 3.2s ease-in-out infinite"></div>
+    <div style="display:flex;flex-direction:column;gap:clamp(20px,2.4vw,32px)">
+      <span style="font-family:'IBM Plex Mono',monospace;font-weight:700;font-size:clamp(16px,1.4vw,22px);letter-spacing:.08em;color:#20FC8F;animation:blink 1.6s steps(1) infinite">*RING RING*</span>
+      <h2 style="margin:0;font-weight:700;font-size:clamp(44px,6vw,112px);line-height:.95;letter-spacing:-.05em">It's for you.</h2>
+      <p style="margin:0;font-weight:700;font-size:clamp(22px,2.2vw,34px);line-height:1.15;letter-spacing:-.02em;color:rgba(255,255,255,.7);max-width:24ch;text-wrap:pretty">Just a quick call to remind you that lame conferences suck.</p>
+    </div>
+  </div>
+  <div style="max-width:1600px;margin:0 auto;padding:0 clamp(16px,3.4vw,56px) clamp(64px,8vw,120px);display:flex;flex-direction:column;align-items:center;gap:clamp(24px,3vw,40px);text-align:center">
+    <p style="margin:0;font-weight:700;font-size:clamp(28px,3.4vw,56px);line-height:1.05;letter-spacing:-.04em;text-wrap:balance">Good thing this <span style="text-decoration:underline;text-decoration-color:#20FC8F;text-decoration-thickness:.08em;text-underline-offset:.12em">isn't</span> one of those.</p>
+    <a href="#mornings" aria-label="Scroll to next section" style="display:flex;align-items:center;justify-content:center;width:56px;height:56px;border:1px solid rgba(255,255,255,.4);color:#20FC8F;text-decoration:none;font-family:'IBM Plex Mono',monospace;font-weight:700;font-size:24px;animation:bob 1.6s ease-in-out infinite" style-hover="border-color:#20FC8F">↓</a>
+  </div>
+</section>
+
+-->
+
+<!-- 02G WALK AWAY WITH -->
+<section id="take-home" data-screen-label="02g Walk away with" style="max-width:1600px;margin:0 auto;padding:clamp(56px,8vw,140px) clamp(16px,3.4vw,56px) clamp(120px,16vw,280px);display:flex;flex-direction:column;gap:clamp(32px,4vw,56px)">
+  <div style="display:flex;flex-direction:column;gap:20px">
+    <h2 style="margin:0;font-weight:700;font-size:clamp(40px,5.6vw,104px);line-height:.95;letter-spacing:-.05em;max-width:18ch;text-wrap:balance">Paramijam is 3 days built to send you home with <span style="color:#20FC8F">REAL</span> work done.</h2>
+    <span style="font-family:'IBM Plex Mono',monospace;font-weight:700;font-size:clamp(14px,1.2vw,18px);letter-spacing:.06em;color:#BFBFBF">&gt; KEYNOTES, PANELS, AND WORKSHOPS, SO YOU CAN WALK AWAY WITH:</span>
+  </div>
+  <div style="display:flex;flex-wrap:wrap;gap:2px;background:#2A2A2A;border:2px solid #2A2A2A">
+    <div style="background:#0B0A0A;padding:clamp(20px,2.2vw,32px);display:flex;flex-direction:column;gap:clamp(24px,4vw,56px);justify-content:space-between;min-height:180px;flex:1 1 280px;min-width:0"><span style="font-family:'IBM Plex Mono',monospace;font-weight:700;font-size:13px;letter-spacing:.06em;color:#20FC8F">[✓] 01</span><span style="font-weight:700;font-size:clamp(22px,2vw,32px);line-height:1.05;letter-spacing:-.03em;text-wrap:balance">FedRAMP Class A submission-ready package</span></div>
+    <div style="background:#0B0A0A;padding:clamp(20px,2.2vw,32px);display:flex;flex-direction:column;gap:clamp(24px,4vw,56px);justify-content:space-between;min-height:180px;flex:1 1 280px;min-width:0"><span style="font-family:'IBM Plex Mono',monospace;font-weight:700;font-size:13px;letter-spacing:.06em;color:#20FC8F">[✓] 02</span><span style="font-weight:700;font-size:clamp(22px,2vw,32px);line-height:1.05;letter-spacing:-.03em;text-wrap:balance">Working evidence scripts</span></div>
+    <div style="background:#0B0A0A;padding:clamp(20px,2.2vw,32px);display:flex;flex-direction:column;gap:clamp(24px,4vw,56px);justify-content:space-between;min-height:180px;flex:1 1 280px;min-width:0"><span style="font-family:'IBM Plex Mono',monospace;font-weight:700;font-size:13px;letter-spacing:.06em;color:#20FC8F">[✓] 03</span><span style="font-weight:700;font-size:clamp(22px,2vw,32px);line-height:1.05;letter-spacing:-.03em;text-wrap:balance">A plan for your next ATO</span></div>
+    <div style="background:#0B0A0A;padding:clamp(20px,2.2vw,32px);display:flex;flex-direction:column;gap:clamp(24px,4vw,56px);justify-content:space-between;min-height:180px;flex:1 1 280px;min-width:0"><span style="font-family:'IBM Plex Mono',monospace;font-weight:700;font-size:13px;letter-spacing:.06em;color:#20FC8F">[✓] 04</span><span style="font-weight:700;font-size:clamp(22px,2vw,32px);line-height:1.05;letter-spacing:-.03em;text-wrap:balance">GRC engineering education</span></div>
+    <div style="background:#0B0A0A;padding:clamp(20px,2.2vw,32px);display:flex;flex-direction:column;gap:clamp(24px,4vw,56px);justify-content:space-between;min-height:180px;flex:1 1 280px;min-width:0"><span style="font-family:'IBM Plex Mono',monospace;font-weight:700;font-size:13px;letter-spacing:.06em;color:#20FC8F">[✓] 05</span><span style="font-weight:700;font-size:clamp(22px,2vw,32px);line-height:1.05;letter-spacing:-.03em;text-wrap:balance">Actionable gap assessments</span></div>
+    <div style="background:#0B0A0A;padding:clamp(20px,2.2vw,32px);display:flex;flex-direction:column;gap:clamp(24px,4vw,56px);justify-content:space-between;min-height:180px;flex:1 1 280px;min-width:0"><span style="font-family:'IBM Plex Mono',monospace;font-weight:700;font-size:13px;letter-spacing:.06em;color:#20FC8F">[✓] 06</span><span style="font-weight:700;font-size:clamp(22px,2vw,32px);line-height:1.05;letter-spacing:-.03em;text-wrap:balance">8–13 CPE credit hours</span></div>
+    <div style="background:#0B0A0A;padding:clamp(20px,2.2vw,32px);display:flex;flex-direction:column;gap:clamp(24px,4vw,56px);justify-content:space-between;min-height:180px;flex:1 1 280px;min-width:0"><span style="font-family:'IBM Plex Mono',monospace;font-weight:700;font-size:13px;letter-spacing:.06em;color:#20FC8F">[✓] 07</span><span style="font-weight:700;font-size:clamp(22px,2vw,32px);line-height:1.05;letter-spacing:-.03em;text-wrap:balance">New best friends</span></div>
+    <div style="background:#20FC8F;color:#000000;padding:clamp(20px,2.2vw,32px);display:flex;flex-direction:column;gap:clamp(24px,4vw,56px);justify-content:space-between;min-height:180px;flex:1 1 280px;min-width:0"><span style="font-family:'IBM Plex Mono',monospace;font-weight:700;font-size:13px;letter-spacing:.06em">[+] 08</span><span style="font-weight:700;font-size:clamp(22px,2vw,32px);line-height:1.05;letter-spacing:-.03em">And plenty more...</span></div>
+  </div>
+  <div style="display:flex;flex-wrap:wrap;align-items:center;gap:14px 24px"><a href="#tickets" style="flex:none;white-space:nowrap;display:flex;align-items:center;gap:12px;background:#20FC8F;color:#000000;text-decoration:none;padding:18px 26px;font-family:'IBM Plex Mono',monospace;font-weight:700;font-size:15px;letter-spacing:.04em" style-hover="background:#FFFFFF;color:#000000"><span style="animation:nudgeX 1.1s ease-in-out infinite">&gt;</span><span>WOW. SO, ARE TICKETS $3K?</span></a><span style="font-family:'IBM Plex Mono',monospace;font-weight:700;font-size:12px;letter-spacing:.06em;color:#BFBFBF;white-space:nowrap"><span style="color:#20FC8F">{{ seatsLabel }}</span> · 75% OFF WITH CARAHSOFT75</span></div>
+</section>
+
+<!-- 02D MORNINGS / AFTERNOONS / NIGHTS -->
+<section id="mornings" data-screen-label="02d Mornings" style="position:relative;min-height:100vh;display:flex;align-items:flex-end;overflow:hidden">
+  <div style="position:absolute;inset:0;background:url(/assets/pj-ski.jpg) 70% center/cover no-repeat"></div>
+  <div style="position:absolute;inset:0;background:linear-gradient(180deg,rgba(11,10,10,.15) 0%,rgba(11,10,10,0) 40%,rgba(11,10,10,.85) 100%)"></div>
+  <div style="position:relative;width:100%;max-width:1600px;margin:0 auto;padding:0 clamp(16px,3.4vw,56px) clamp(40px,7vh,96px);display:flex;flex-direction:column;gap:16px">
+    <span style="font-family:'IBM Plex Mono',monospace;font-weight:700;font-size:13px;letter-spacing:.06em;color:#20FC8F">AM · ON THE MOUNTAIN</span>
+    <h2 style="margin:0;font-weight:700;font-size:clamp(48px,9vw,168px);line-height:.92;letter-spacing:-.05em;max-width:12ch;text-wrap:balance">Mornings on the mountain.</h2>
+    <a href="#tickets" style="align-self:flex-start;display:flex;align-items:center;gap:10px;font-family:'IBM Plex Mono',monospace;font-weight:700;font-size:15px;letter-spacing:.04em;color:#FFFFFF;text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:6px;text-decoration-color:#20FC8F" style-hover="color:#20FC8F"><span>FIRST CHAIR'S CALLING</span><span>↓</span></a>
+  </div>
+</section>
+<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,420px),1fr));gap:2px;background:#0B0A0A">
+  <div style="position:relative;aspect-ratio:3/2;background:url(/assets/pj-bobsled.jpg) center/cover"><span style="position:absolute;left:16px;bottom:14px;font-family:'IBM Plex Mono',monospace;font-weight:700;font-size:12px;letter-spacing:.06em;color:#FFFFFF;background:rgba(0,0,0,.7);padding:6px 10px;white-space:nowrap">BOBSLEDDING</span></div>
+  <div style="position:relative;aspect-ratio:3/2;background:url(/assets/pj-snowmobile.jpg) center/cover"><span style="position:absolute;left:16px;bottom:14px;font-family:'IBM Plex Mono',monospace;font-weight:700;font-size:12px;letter-spacing:.06em;color:#FFFFFF;background:rgba(0,0,0,.7);padding:6px 10px;white-space:nowrap">SNOWMOBILING · BLACK TICKETS</span></div>
+</div>
+<section data-screen-label="02e Afternoons" style="position:relative;min-height:100vh;display:flex;align-items:flex-end;overflow:hidden">
+  <div style="position:absolute;inset:0;overflow:hidden;container-type:size">
+    <div style="position:absolute;left:50%;top:50%;width:max(100cqw,calc(100cqh * 1608 / 900));aspect-ratio:1608/900;transform:translate(-50%,-50%);background:url(/assets/pj-meeting.jpg) center/100% 100% no-repeat">
+      <div style="position:absolute;left:50.25%;top:41%;width:16%;height:22%;transform:translate(-50%,-50%);background:radial-gradient(ellipse at center,rgba(255,214,170,.28) 0%,rgba(255,214,170,.1) 40%,rgba(255,214,170,0) 70%);mix-blend-mode:screen;pointer-events:none"></div>
+      <img src="/assets/logo-black-cropped.png" alt="Paramify" style="position:absolute;left:50.25%;top:41%;width:9.2%;height:auto;transform:translate(-50%,-50%);filter:brightness(0) drop-shadow(0 0 1px rgba(255,240,220,.95)) drop-shadow(0 0 5px rgba(255,220,180,.8)) drop-shadow(0 0 16px rgba(255,205,150,.5));opacity:.92">
+    </div>
+  </div>
+  <div style="position:absolute;inset:0;background:linear-gradient(180deg,rgba(11,10,10,.15) 0%,rgba(11,10,10,0) 40%,rgba(11,10,10,.85) 100%)"></div>
+  <div style="position:relative;width:100%;max-width:1600px;margin:0 auto;padding:0 clamp(16px,3.4vw,56px) clamp(40px,7vh,96px);display:flex;flex-direction:column;gap:16px">
+    <span style="font-family:'IBM Plex Mono',monospace;font-weight:700;font-size:13px;letter-spacing:.06em;color:#20FC8F">PM · ON THE AGENDA</span>
+    <h2 style="margin:0;font-weight:700;font-size:clamp(48px,9vw,168px);line-height:.92;letter-spacing:-.05em;max-width:12ch;text-wrap:balance">Afternoons on the agenda.</h2>
+    <a href="#tickets" style="align-self:flex-start;display:flex;align-items:center;gap:10px;font-family:'IBM Plex Mono',monospace;font-weight:700;font-size:15px;letter-spacing:.04em;color:#FFFFFF;text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:6px;text-decoration-color:#20FC8F" style-hover="color:#20FC8F"><span>SAVE YOUR SEAT</span><span>↓</span></a>
+  </div>
+</section>
+<section data-screen-label="02f Nights" style="position:relative;min-height:100vh;display:flex;align-items:flex-end;overflow:hidden">
+  <div style="position:absolute;inset:0;background:url(/assets/pj-jew.jpg) center 40%/cover no-repeat"></div>
+  <div style="position:absolute;inset:0;background:linear-gradient(180deg,rgba(11,10,10,.15) 0%,rgba(11,10,10,0) 40%,rgba(11,10,10,.85) 100%)"></div>
+  <div style="position:relative;width:100%;max-width:1600px;margin:0 auto;padding:0 clamp(16px,3.4vw,56px) clamp(40px,7vh,96px);display:flex;flex-direction:column;gap:16px">
+    <span style="font-family:'IBM Plex Mono',monospace;font-weight:700;font-size:13px;letter-spacing:.06em;color:#20FC8F">AFTER DARK</span>
+    <h2 style="margin:0;font-weight:700;font-size:clamp(48px,9vw,168px);line-height:.92;letter-spacing:-.05em;max-width:12ch;text-wrap:balance">Jimmy in the middle.</h2>
+    <a href="#tickets" style="align-self:flex-start;display:flex;align-items:center;gap:10px;font-family:'IBM Plex Mono',monospace;font-weight:700;font-size:15px;letter-spacing:.04em;color:#FFFFFF;text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:6px;text-decoration-color:#20FC8F" style-hover="color:#20FC8F"><span>BE THERE OR BE SQUARE</span><span>↓</span></a>
+  </div>
+</section>
+
+<!-- 02H WHY -->
+<section id="why" data-screen-label="02h Why intro" style="border-top:1px solid #2A2A2A;background:#000000">
+  <div style="max-width:1600px;margin:0 auto;padding:clamp(80px,12vw,200px) clamp(16px,3.4vw,56px) 0;display:flex;flex-direction:column;gap:16px">
+    <span style="font-family:'IBM Plex Mono',monospace;font-weight:700;font-size:clamp(28px,4vw,72px);line-height:1;letter-spacing:-.04em;color:#20FC8F;animation:rgb 4s infinite 1s">So, why are we doing this??</span>
+  </div>
+</section>
+
+<section data-screen-label="03 Why" style="background:#000000">
+  <div style="max-width:1600px;margin:0 auto;padding:clamp(40px,5vw,80px) clamp(16px,3.4vw,56px) clamp(56px,7vw,112px);display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,480px),1fr));gap:clamp(48px,6vw,112px);align-items:center">
+    <div style="display:flex;flex-direction:column;gap:28px">
+      <span style="font-family:'IBM Plex Mono',monospace;font-weight:700;font-size:13px;letter-spacing:.06em;color:#20FC8F">&gt; WHY PARAMIJAM EXISTS</span>
+      <h2 style="margin:0;font-weight:700;font-size:clamp(40px,5.2vw,92px);line-height:1;letter-spacing:-.04em">Because this is GRC's Y2K moment.</h2>
+      <p style="margin:0;font-weight:700;font-size:clamp(19px,1.6vw,24px);line-height:1.25;letter-spacing:-.01em;color:rgba(255,255,255,.7);max-width:40ch;text-wrap:pretty">Today, earning certification or authorization under more than one federal framework still means rebuilding each package by hand. <span style="color:#FFFFFF">Much of that work repeats what you've already done.</span></p>
+      <p style="margin:0;font-weight:700;font-size:clamp(19px,1.6vw,24px);line-height:1.25;letter-spacing:-.01em;color:rgba(255,255,255,.7);max-width:40ch;text-wrap:pretty">Engineers solved Y2K at its source. Engineers will solve this too. <span style="color:#FFFFFF">Define your system once. Bring your evidence to each framework. Automate the deliverables, without duplicating work.</span></p>
+      <p style="margin:0;font-family:'IBM Plex Mono',monospace;font-weight:700;font-size:15px;letter-spacing:.04em;text-transform:uppercase">Party like it's 1999. <span style="color:#20FC8F">Authorize like it's 2027.</span></p>
+    </div>
+    <div style="position:relative;display:flex;justify-content:center;padding-bottom:clamp(24px,3vw,40px)">
+      <div style="position:relative;width:100%;max-width:620px;aspect-ratio:2340/1686;background:url(/assets/pj-y2k.png) center/cover"></div>
+      <div style="position:absolute;left:clamp(-8px,-2vw,-32px);bottom:0;width:min(92%,460px);background:#C0C0C0;color:#000000;border:2px solid;border-color:#FFFFFF #404040 #404040 #FFFFFF;box-shadow:4px 4px 0 rgba(0,0,0,.6);font-family:'IBM Plex Mono',monospace">
+        <div style="background:#000080;color:#FFFFFF;padding:6px 8px;display:flex;justify-content:space-between;align-items:center;font-weight:700;font-size:13px"><span>COMPLIANCE_1999.EXE</span><span style="width:18px;height:16px;background:#C0C0C0;color:#000000;border:1px solid;border-color:#FFFFFF #404040 #404040 #FFFFFF;display:flex;align-items:center;justify-content:center;font-size:11px;line-height:1">×</span></div>
+        <div style="padding:16px;display:flex;flex-direction:column;gap:10px;font-size:13px;line-height:1.45">
+          <div style="display:grid;grid-template-columns:auto minmax(0,1fr);gap:4px 14px"><span style="font-weight:700;color:#800000">✕</span><span>Static documents</span><span style="font-weight:700;color:#800000">✕</span><span>Annual snapshots</span><span style="font-weight:700;color:#800000">✕</span><span>Paperwork</span></div>
+          <div style="height:1px;background:#808080;box-shadow:0 1px 0 #FFFFFF"></div>
+          <span style="font-weight:700">UPGRADE AVAILABLE: DEFINE ONCE</span>
+          <div style="height:16px;background:#FFFFFF;border:1px solid;border-color:#404040 #FFFFFF #FFFFFF #404040;padding:2px;display:flex;gap:2px"><span style="flex:1;background:#000080"></span><span style="flex:1;background:#000080"></span><span style="flex:1;background:#000080"></span><span style="flex:1;background:#000080"></span><span style="flex:1;background:#000080"></span><span style="flex:1;background:#000080"></span><span style="flex:1;background:#000080"></span><span style="flex:1"></span><span style="flex:1"></span><span style="flex:1"></span></div>
+          <span>Continuous, engineered proof. Installing in Park City, Jan 26–28.</span>
+        </div>
+        <div style="display:flex;justify-content:flex-end;padding:0 16px 16px"><a href="#learn" style="color:#000000;text-decoration:none;padding:6px 18px;border:2px solid;border-color:#FFFFFF #404040 #404040 #FFFFFF;font-size:13px;font-weight:700" style-hover="color:#000080">Install now</a></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+
+<!-- 04 LEARN / BUILD / PLAY -->
+<section id="learn" data-screen-label="04 Learn Build Play" style="max-width:1600px;margin:0 auto;padding:clamp(40px,6vw,96px) clamp(16px,3.4vw,56px) clamp(80px,10vw,160px);display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,400px),1fr));gap:clamp(32px,4vw,64px);align-items:start">
+  <div class="pj-learn-media" style="position:sticky;top:88px;display:flex;flex-direction:column;max-width:560px;width:100%;justify-self:center">
+    <div class="pj-learn-img" style="position:relative;aspect-ratio:866/1250;background:#0B0A0A url(/assets/pj-chair.png) center top/100% auto no-repeat">
+      <div style="position:absolute;inset:0;background:linear-gradient(180deg,rgba(11,10,10,0) 0%,rgba(11,10,10,0) 70%,#0B0A0A 84.4%)"></div>
+      <div style="position:absolute;left:0;right:0;bottom:clamp(16px,2vw,28px);display:flex;flex-direction:column;align-items:center;gap:12px;text-align:center;padding:0 20px">
+        <span style="font-family:'IBM Plex Mono',monospace;font-weight:700;font-size:clamp(12px,1vw,14px);letter-spacing:.08em;white-space:nowrap"><span style="color:#20FC8F">01/26 –</span> PARK CITY, UTAH</span>
+        <span style="font-weight:700;font-size:clamp(22px,2.2vw,32px);line-height:1.05;letter-spacing:-.03em;max-width:18ch;text-wrap:balance">The most fun you've had since your boss went out of town.</span>
+      </div>
+    </div>
+  </div>
+  <div style="display:flex;flex-direction:column;gap:clamp(24px,3vw,40px);min-width:0">
+    <div style="display:flex;flex-direction:column;gap:16px">
+      <span style="font-family:'IBM Plex Mono',monospace;font-weight:700;font-size:13px;letter-spacing:.06em;color:#BFBFBF">LEARN · BUILD · PLAY</span>
+      <h2 style="margin:0;font-weight:700;font-size:clamp(36px,4.6vw,80px);line-height:1;letter-spacing:-.04em;max-width:14ch">How the three days work.</h2>
+    </div>
+    <div style="display:flex;flex-direction:column;gap:2px;background:#2A2A2A;border:2px solid #2A2A2A">
+    <div style="background:#0B0A0A;padding:clamp(24px,2.6vw,40px);display:flex;flex-direction:column;gap:20px">
+      <div style="display:flex;justify-content:space-between;font-family:'IBM Plex Mono',monospace;font-weight:700;font-size:13px;letter-spacing:.06em"><span style="color:#20FC8F">01 / LEARN</span><span style="color:#8C8C8C">TUE – WED</span></div>
+      <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:20px clamp(24px,3vw,48px);align-items:start">
+        <div style="display:flex;flex-direction:column;gap:14px"><h3 style="margin:0;font-weight:700;font-size:clamp(26px,2.4vw,38px);line-height:1;letter-spacing:-.04em">The people building the future of GRC engineering, on one stage.</h3><p style="margin:0;font-weight:700;font-size:17px;line-height:1.2;letter-spacing:-.01em;color:rgba(255,255,255,.7)">Define your system once and bring your evidence to each framework: Rev5, 20x, CR26, VDR, RMF and DoD impact levels.</p></div>
+        <ul style="margin:0;padding:0;list-style:none;display:flex;flex-direction:column;gap:10px;font-family:'IBM Plex Mono',monospace;font-size:14px;line-height:1.4;color:#E9E9E9">
+        <li>&gt; Industry-leader keynotes and panels</li><li>&gt; CR26, VDR, RMF and DoD IL breakouts</li><li>&gt; Breakouts</li><li>&gt; 8–13 CPE credit hours, all in one place</li>
+      </ul>
+      </div>
+    </div>
+    <div style="background:#0B0A0A;padding:clamp(24px,2.6vw,40px);display:flex;flex-direction:column;gap:20px">
+      <div style="display:flex;justify-content:space-between;font-family:'IBM Plex Mono',monospace;font-weight:700;font-size:13px;letter-spacing:.06em"><span style="color:#20FC8F">02 / BUILD</span><span style="color:#8C8C8C">THU</span></div>
+      <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:20px clamp(24px,3vw,48px);align-items:start">
+        <div style="display:flex;flex-direction:column;gap:14px"><h3 style="margin:0;font-weight:700;font-size:clamp(26px,2.4vw,38px);line-height:1;letter-spacing:-.04em">Bring your SOC 2. Leave submission-ready for FedRAMP Class A.</h3><p style="margin:0;font-weight:700;font-size:17px;line-height:1.2;letter-spacing:-.01em;color:rgba(255,255,255,.7)">A day of hands-on workshops, each with a deliverable you take home.</p></div>
+        <ul style="margin:0;padding:0;list-style:none;display:flex;flex-direction:column;gap:10px;font-family:'IBM Plex Mono',monospace;font-size:14px;line-height:1.4;color:#E9E9E9">
+        <li>&gt; A FedRAMP 20x Class A submission package</li><li>&gt; Working evidence scripts</li><li>&gt; Up to 90% instance automation</li><li>&gt; A multi-framework gap assessment</li>
+      </ul>
+      </div>
+    </div>
+    <div style="background:#0B0A0A;padding:clamp(24px,2.6vw,40px);display:flex;flex-direction:column;gap:20px">
+      <div style="display:flex;justify-content:space-between;font-family:'IBM Plex Mono',monospace;font-weight:700;font-size:13px;letter-spacing:.06em"><span style="color:#20FC8F">03 / PLAY</span><span style="color:#8C8C8C">EVERY MORNING · EVERY NIGHT</span></div>
+      <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:20px clamp(24px,3vw,48px);align-items:start">
+        <div style="display:flex;flex-direction:column;gap:14px"><h3 style="margin:0;font-weight:700;font-size:clamp(26px,2.4vw,38px);line-height:1;letter-spacing:-.04em">Mornings on the mountain. Afternoons on the agenda.</h3><p style="margin:0;font-weight:700;font-size:17px;line-height:1.2;letter-spacing:-.01em;color:rgba(255,255,255,.7)">And a room full of anyone who's anyone in GRC.</p></div>
+        <ul style="margin:0;padding:0;list-style:none;display:flex;flex-direction:column;gap:10px;font-family:'IBM Plex Mono',monospace;font-size:14px;line-height:1.4;color:#E9E9E9">
+        <li>&gt; Lift passes and rentals, Preferred and up</li><li>&gt; Bobsledding, plus snowmobiling with Black</li><li>&gt; Top-end dining and open bars</li><li>&gt; A private Jimmy Eat World concert</li>
+      </ul>
+      </div>
+    </div>
+    </div>
+    <div style="display:flex;flex-wrap:wrap;align-items:center;gap:14px 24px"><a href="#tickets" style="flex:none;white-space:nowrap;display:flex;align-items:center;gap:12px;background:#20FC8F;color:#000000;text-decoration:none;padding:18px 26px;font-family:'IBM Plex Mono',monospace;font-weight:700;font-size:15px;letter-spacing:.04em" style-hover="background:#FFFFFF;color:#000000"><span style="animation:nudgeX 1.1s ease-in-out infinite">&gt;</span><span>BOOYAH. I'M IN</span></a><span style="font-family:'IBM Plex Mono',monospace;font-weight:700;font-size:12px;letter-spacing:.06em;color:#BFBFBF;white-space:nowrap"><span style="color:#20FC8F">{{ seatsLabel }}</span> · 75% OFF WITH CARAHSOFT75</span></div>
+  </div>
+</section>
+
+<!-- 05 RUN OF SHOW -->
+<section id="agenda" data-screen-label="05 Run of show" style="border-top:1px solid #2A2A2A;background:#0F0E0E">
+  <div style="max-width:1600px;margin:0 auto;padding:clamp(80px,10vw,160px) clamp(16px,3.4vw,56px);display:flex;flex-direction:column;gap:clamp(32px,4vw,56px)">
+    <div style="display:flex;justify-content:space-between;align-items:flex-end;gap:20px 48px;flex-wrap:wrap">
+      <div style="display:flex;flex-direction:column;gap:20px"><span style="font-family:'IBM Plex Mono',monospace;font-weight:700;font-size:13px;letter-spacing:.06em;color:#20FC8F">&gt; RUN OF SHOW</span><h2 style="margin:0;font-weight:700;font-size:clamp(36px,4.6vw,80px);line-height:1;letter-spacing:-.04em">Agenda overview <span style="display:block;margin-top:.3em;font-size:.42em;letter-spacing:-.02em;color:#8C8C8C">(sorry, no Palm Pilot included... yet?)</span></h2></div>
+      <span style="font-family:'IBM Plex Mono',monospace;font-weight:700;font-size:13px;letter-spacing:.06em;color:#BFBFBF">JAN 26 – 28, 2027 · PARK CITY, UT</span>
+    </div>
+    <div style="display:flex;flex-wrap:wrap;gap:clamp(32px,4vw,64px);align-items:stretch">
+      <div style="flex:999 1 600px;min-width:0;display:flex;flex-direction:column;gap:clamp(24px,3vw,40px)">
+        <div style="display:flex;flex-direction:column;border-top:2px solid #FFFFFF">
+          <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr));gap:12px clamp(20px,3vw,48px);padding:clamp(22px,2.4vw,36px) 0;border-bottom:1px solid #2A2A2A;align-items:start">
+            <div style="display:flex;flex-direction:column;gap:6px"><span style="font-family:'IBM Plex Mono',monospace;font-weight:700;font-size:44px;line-height:1;letter-spacing:-.04em;color:#595959">MON</span><span style="font-family:'IBM Plex Mono',monospace;font-size:12px;letter-spacing:.06em;color:#8C8C8C">JAN 25</span></div>
+            <div style="font-weight:700;font-size:clamp(24px,2.2vw,34px);line-height:1;letter-spacing:-.04em;color:#8C8C8C">Advisory Boards</div>
+            <div style="font-family:'IBM Plex Mono',monospace;font-size:14px;line-height:1.5;color:#8C8C8C">INVITE ONLY</div>
+            <div></div>
+          </div>
+          <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr));gap:12px clamp(20px,3vw,48px);padding:clamp(22px,2.4vw,36px) 0;border-bottom:1px solid #2A2A2A;align-items:start">
+            <div style="display:flex;flex-direction:column;gap:6px"><span style="font-family:'IBM Plex Mono',monospace;font-weight:700;font-size:44px;line-height:1;letter-spacing:-.04em;color:#20FC8F">TUE</span><span style="font-family:'IBM Plex Mono',monospace;font-size:12px;letter-spacing:.06em;color:#BFBFBF">JAN 26</span></div>
+            <div style="font-weight:700;font-size:clamp(24px,2.2vw,34px);line-height:1;letter-spacing:-.04em">High Level Keynotes</div>
+            <div style="display:flex;flex-direction:column;gap:4px"><span style="font-family:'IBM Plex Mono',monospace;font-weight:700;font-size:11px;letter-spacing:.08em;color:#8C8C8C">AM · MOUNTAIN</span><span style="font-weight:700;font-size:16px;line-height:1.2;color:rgba(255,255,255,.7)">Skiing, snowboarding or bobsled</span></div>
+            <div style="display:flex;flex-direction:column;gap:4px"><span style="font-family:'IBM Plex Mono',monospace;font-weight:700;font-size:11px;letter-spacing:.08em;color:#8C8C8C">PM · AGENDA</span><span style="font-weight:700;font-size:16px;line-height:1.2;color:rgba(255,255,255,.7)">Keynotes and keynote panels on the mainstage</span></div>
+          </div>
+          <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr));gap:12px clamp(20px,3vw,48px);padding:clamp(22px,2.4vw,36px) 0;border-bottom:1px solid #2A2A2A;align-items:start">
+            <div style="display:flex;flex-direction:column;gap:6px"><span style="font-family:'IBM Plex Mono',monospace;font-weight:700;font-size:44px;line-height:1;letter-spacing:-.04em;color:#20FC8F">WED</span><span style="font-family:'IBM Plex Mono',monospace;font-size:12px;letter-spacing:.06em;color:#BFBFBF">JAN 27</span></div>
+            <div style="display:flex;flex-direction:column;gap:10px"><span style="font-weight:700;font-size:clamp(24px,2.2vw,34px);line-height:1;letter-spacing:-.04em">The Nitty Gritty</span><span style="align-self:flex-start;font-family:'IBM Plex Mono',monospace;font-weight:700;font-size:11px;letter-spacing:.06em;padding:5px 8px;background:#FF273B;color:#FFFFFF">+ JIMMY EAT WORLD</span></div>
+            <div style="display:flex;flex-direction:column;gap:4px"><span style="font-family:'IBM Plex Mono',monospace;font-weight:700;font-size:11px;letter-spacing:.08em;color:#8C8C8C">AM · MOUNTAIN</span><span style="font-weight:700;font-size:16px;line-height:1.2;color:rgba(255,255,255,.7)">Skiing, snowboarding or bobsled</span></div>
+            <div style="display:flex;flex-direction:column;gap:4px"><span style="font-family:'IBM Plex Mono',monospace;font-weight:700;font-size:11px;letter-spacing:.08em;color:#8C8C8C">PM · AGENDA</span><span style="font-weight:700;font-size:16px;line-height:1.2;color:rgba(255,255,255,.7)">Breakouts, then a private Jimmy Eat World concert</span></div>
+          </div>
+          <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr));gap:12px clamp(20px,3vw,48px);padding:clamp(22px,2.4vw,36px) 0;border-bottom:1px solid #2A2A2A;align-items:start">
+            <div style="display:flex;flex-direction:column;gap:6px"><span style="font-family:'IBM Plex Mono',monospace;font-weight:700;font-size:44px;line-height:1;letter-spacing:-.04em;color:#20FC8F">THU</span><span style="font-family:'IBM Plex Mono',monospace;font-size:12px;letter-spacing:.06em;color:#BFBFBF">JAN 28</span></div>
+            <div style="font-weight:700;font-size:clamp(24px,2.2vw,34px);line-height:1;letter-spacing:-.04em">Hands on Workshops</div>
+            <div style="display:flex;flex-direction:column;gap:4px"><span style="font-family:'IBM Plex Mono',monospace;font-weight:700;font-size:11px;letter-spacing:.08em;color:#8C8C8C">AM · WORKSHOPS</span><span style="font-weight:700;font-size:16px;line-height:1.2;color:rgba(255,255,255,.7)">Hands-on workshops</span></div>
+            <div style="display:flex;flex-direction:column;gap:4px"><span style="font-family:'IBM Plex Mono',monospace;font-weight:700;font-size:11px;letter-spacing:.08em;color:#8C8C8C">PM · WORKSHOPS + CLOSING</span><span style="font-weight:700;font-size:16px;line-height:1.2;color:rgba(255,255,255,.7)">Additional workshops and closing</span></div>
+          </div>
+        </div>
+        <div style="display:flex;flex-wrap:wrap;align-items:center;gap:12px 20px;padding:18px 22px;border:1px dashed #20FC8F;font-family:'IBM Plex Mono',monospace;font-weight:700;font-size:14px;line-height:1.4;letter-spacing:.02em">
+          <span style="color:#20FC8F;white-space:nowrap">&gt; SPEAKERS + SESSIONS ARE LIVE</span>
+          <span>See confirmed speakers, session topics and Thursday workshops on the full agenda.</span>
+        </div>
+      </div>
+      <div style="flex:1 1 300px;max-width:520px;min-height:420px;position:relative;background:url(/assets/pj-palm.png) center 40%/cover no-repeat"><span style="position:absolute;left:16px;bottom:14px;font-family:'IBM Plex Mono',monospace;font-weight:700;font-size:12px;letter-spacing:.06em;color:#FFFFFF;background:rgba(0,0,0,.7);padding:6px 10px;white-space:nowrap">AGENDA.PDB · SYNCING...</span></div>
+    </div>
+    <div style="display:flex;flex-wrap:wrap;align-items:center;gap:14px 24px"><a href="/agenda" style="flex:none;white-space:nowrap;display:flex;align-items:center;gap:12px;background:#20FC8F;color:#000000;text-decoration:none;padding:18px 26px;font-family:'IBM Plex Mono',monospace;font-weight:700;font-size:15px;letter-spacing:.04em" style-hover="background:#FFFFFF;color:#000000"><span style="animation:nudgeX 1.1s ease-in-out infinite">&gt;</span><span>SEE THE FULL AGENDA</span></a><span style="font-family:'IBM Plex Mono',monospace;font-weight:700;font-size:12px;letter-spacing:.06em;color:#BFBFBF;white-space:nowrap"><span style="color:#20FC8F">{{ seatsLabel }}</span> · 75% OFF WITH CARAHSOFT75</span></div>
+  </div>
+</section>
+
+<!-- 05B SPEAKERS + TOPICS -->
+<div class="pj-site" style="background:#0B0A0A;color:#fff;font-family:'Helvetica Neue',Helvetica,Arial,sans-serif">
+<section class="pj-sec" id="topics" data-screen-label="05c Topics"><div class="pj-wrap"><div class="pj-sec-head"><div><span class="pj-eyebrow">&gt; What we’ll cover</span><h2 class="pj-h2">Keynotes, panels, breakouts and workshops.</h2></div><p class="pj-p">Continuous ATOs, CR26 and VDR, RMF and DoD impact levels, AI-driven evidence, and building a GRC engineering team.</p></div>
+<div class="pj-grid" style="grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr))"><a class="pj-cell" href="/agenda#topics" style="text-decoration:none;color:#fff"><h3>Continuous ATO for Large Organizations</h3><p>Keeping many products continuously authorized while FedRAMP and DoW requirements keep moving.</p></a><a class="pj-cell" href="/agenda#topics" style="text-decoration:none;color:#fff"><h3>CCF Turns 10: The Framework Behind Modern GRC</h3><p>How Adobe’s open source framework shaped modern GRC.</p></a><a class="pj-cell" href="/agenda#topics" style="text-decoration:none;color:#fff"><h3>How Fast Software Delivery Saved Lives</h3><p>A war-time software update that reached a C-17 crew in time, and why fast, compliant delivery matters in combat.</p></a><a class="pj-cell" href="/agenda#topics" style="text-decoration:none;color:#fff"><h3>Navigating Software in the DoW</h3><p>The DoW isn’t one 800-pound gorilla. It’s 800 one-pound gorillas.</p></a><a class="pj-cell" href="/agenda#topics" style="text-decoration:none;color:#fff"><h3>Building a Culture of GRC Engineering: Navigating Immense Change (AI, Compliance Frameworks)</h3><p>For leaders moving their GRC teams off spreadsheets.</p></a><a class="pj-cell" href="/agenda#topics" style="text-decoration:none;color:#fff"><h3>ROI on Great Security</h3><p>A clear line from security and compliance work to revenue.</p></a></div>
+<div class="pj-cta-row"><a class="pj-btn" href="/agenda#topics"><span class="pj-car">&gt;</span><span>See every session</span></a><a class="pj-kicker-link" href="/agenda#workshops">Thursday workshops →</a></div></div></section>
+</div>
+
+<!-- 08 WHO'S IN THE ROOM -->
+<section data-screen-label="08 Who's in the room" style="max-width:1600px;margin:0 auto;padding:clamp(80px,10vw,160px) clamp(16px,3.4vw,56px);display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,480px),1fr));gap:clamp(40px,6vw,96px);align-items:center">
+  <div style="position:relative;aspect-ratio:3/2;background:url(/assets/pj-dan-grid.jpg) center/cover">
+    <div style="position:absolute;inset:0;background:repeating-linear-gradient(0deg,rgba(0,0,0,.25) 0 1px,transparent 1px 3px)"></div>
+    <span style="position:absolute;left:0;bottom:0;background:#0B0A0A;padding:10px 14px;font-family:'IBM Plex Mono',monospace;font-weight:700;font-size:12px;letter-spacing:.06em">PARAMIJAM DAN · HE QUITE LITERALLY WORKS HERE</span>
+  </div>
+  <div style="display:flex;flex-direction:column;gap:28px">
+    <span style="font-family:'IBM Plex Mono',monospace;font-weight:700;font-size:13px;letter-spacing:.06em;color:#20FC8F">&gt; WHO'S IN THE ROOM</span>
+    <h2 style="margin:0;font-weight:700;font-size:clamp(36px,4.6vw,80px);line-height:1;letter-spacing:-.04em">Built for the people doing the work.</h2>
+    <div style="display:flex;flex-direction:column;border-top:2px solid #FFFFFF">
+      <div style="display:flex;justify-content:space-between;gap:16px;padding:16px 0;border-bottom:1px solid #2A2A2A;font-weight:700;font-size:clamp(20px,1.8vw,26px);letter-spacing:-.02em"><span>Cloud service providers</span><span style="font-family:'IBM Plex Mono',monospace;font-size:13px;color:#8C8C8C">CSP</span></div>
+      <div style="display:flex;justify-content:space-between;gap:16px;padding:16px 0;border-bottom:1px solid #2A2A2A;font-weight:700;font-size:clamp(20px,1.8vw,26px);letter-spacing:-.02em"><span>CISOs and GRC leaders</span><span style="font-family:'IBM Plex Mono',monospace;font-size:13px;color:#8C8C8C">LEAD</span></div>
+      <div style="display:flex;justify-content:space-between;gap:16px;padding:16px 0;border-bottom:1px solid #2A2A2A;font-weight:700;font-size:clamp(20px,1.8vw,26px);letter-spacing:-.02em"><span>Third-party assessment organizations</span><span style="font-family:'IBM Plex Mono',monospace;font-size:13px;color:#8C8C8C">3PAO</span></div>
+      <div style="display:flex;justify-content:space-between;gap:16px;padding:16px 0;border-bottom:1px solid #2A2A2A;font-weight:700;font-size:clamp(20px,1.8vw,26px);letter-spacing:-.02em"><span>Agency and partner teams</span><span style="font-family:'IBM Plex Mono',monospace;font-size:13px;color:#8C8C8C">GOV</span></div>
+    </div>
+    <div style="display:flex;align-items:center;gap:12px;font-family:'IBM Plex Mono',monospace;font-weight:700;font-size:14px;letter-spacing:.04em"><span style="width:10px;height:18px;background:#20FC8F"></span>SPEAKERS FROM OKTA, SALESFORCE, AWS, COALFIRE AND MORE</div>
+    <div style="display:flex;flex-wrap:wrap;align-items:center;gap:14px 24px"><a href="#tickets" style="flex:none;white-space:nowrap;display:flex;align-items:center;gap:12px;background:#20FC8F;color:#000000;text-decoration:none;padding:18px 26px;font-family:'IBM Plex Mono',monospace;font-weight:700;font-size:15px;letter-spacing:.04em" style-hover="background:#FFFFFF;color:#000000"><span style="animation:nudgeX 1.1s ease-in-out infinite">&gt;</span><span>GET IN THE ROOM</span></a><span style="font-family:'IBM Plex Mono',monospace;font-weight:700;font-size:12px;letter-spacing:.06em;color:#BFBFBF;white-space:nowrap"><span style="color:#20FC8F">{{ seatsLabel }}</span> · 75% OFF WITH CARAHSOFT75</span></div>
+  </div>
+</section>
+
+<div data-screen-label="08b Venue collage" style="display:flex;flex-wrap:wrap;gap:2px;background:#0B0A0A">
+  <div style="flex:2 1 560px;position:relative;min-height:clamp(320px,44vw,640px);background:url(/assets/pj-pool.avif) center 60%/cover"><img src="/assets/pendry-logo.png" alt="Pendry Park City" style="position:absolute;top:clamp(20px,4%,48px);right:clamp(20px,5%,64px);width:min(30%,320px);height:auto;filter:brightness(0) invert(1) drop-shadow(0 2px 12px rgba(0,0,0,.35))"><span style="position:absolute;left:12px;bottom:12px;font-family:'IBM Plex Mono',monospace;font-weight:700;font-size:12px;letter-spacing:.06em;color:#FFFFFF;background:rgba(0,0,0,.7);padding:6px 10px;white-space:nowrap">ROOFTOP POOL</span></div>
+  <div style="flex:1 1 440px;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));grid-auto-rows:minmax(220px,1fr);gap:2px">
+    <div style="position:relative;min-height:220px;background:url(/assets/pj-fire.webp) center/cover"><span style="position:absolute;left:12px;bottom:12px;font-family:'IBM Plex Mono',monospace;font-weight:700;font-size:12px;letter-spacing:.06em;color:#FFFFFF;background:rgba(0,0,0,.7);padding:6px 10px;white-space:nowrap">FIRESIDE LOUNGE</span></div>
+    <div style="position:relative;min-height:220px;background:url(/assets/pj-bar.jpg) center/cover"><span style="position:absolute;left:12px;bottom:12px;font-family:'IBM Plex Mono',monospace;font-weight:700;font-size:12px;letter-spacing:.06em;color:#FFFFFF;background:rgba(0,0,0,.7);padding:6px 10px;white-space:nowrap">THE BAR</span></div>
+    <div style="position:relative;min-height:220px;background:url(/assets/pj-room.jpg) 60% center/cover"><span style="position:absolute;left:12px;bottom:12px;font-family:'IBM Plex Mono',monospace;font-weight:700;font-size:12px;letter-spacing:.06em;color:#FFFFFF;background:rgba(0,0,0,.7);padding:6px 10px;white-space:nowrap">YOUR ROOM</span></div>
+    <div style="position:relative;min-height:220px;background:url(/assets/pj-plaza.png) center/cover"><span style="position:absolute;left:12px;bottom:12px;font-family:'IBM Plex Mono',monospace;font-weight:700;font-size:12px;letter-spacing:.06em;color:#FFFFFF;background:rgba(0,0,0,.7);padding:6px 10px;white-space:nowrap">SLOPESIDE FIRE PIT</span></div>
+  </div>
+</div>
+
+<!-- 09 STAY + EXPLORE -->
+<div class="pj-site" style="background:#0B0A0A;color:#fff;font-family:'Helvetica Neue',Helvetica,Arial,sans-serif">
+<section class="pj-sec" style="padding:28px 0"><div class="pj-wrap" style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:16px"><span style="font-weight:700;font-size:clamp(20px,2vw,28px);letter-spacing:-.02em">Stay at the Pendry Park City. Everything happens on site.</span><a class="pj-btn" href="/stay"><span class="pj-car">&gt;</span><span>See the hotel</span></a></div></section>
+<section class="pj-sec" id="tickets" data-screen-label="09 Tickets"><div class="pj-wrap"><div class="pj-sec-head"><div><span class="pj-eyebrow">&gt; Tickets · Guest of Carahsoft</span><h2 class="pj-h2">Pick your level. <em>75% off</em> any ticket.</h2></div><p class="pj-p">As a guest of Carahsoft, use code <b style="color:#20FC8F;font-family:'IBM Plex Mono',monospace;letter-spacing:.04em">CARAHSOFT75</b> at checkout. It’s already filled in when you click through, so just hit Apply. Book ASAP before tickets are gone.</p></div>
+<div class="pj-tiers"><div class="pj-tier"><div><span class="pj-tier-name">GENERAL ADMISSION</span>
+<div class="pj-price" style="margin-top:12px"><b>$99.75</b><s>$399</s><small>75% OFF</small></div>
+<span class="pj-tier-tag" style="display:block;margin-top:10px">Get in the room.</span></div>
+<ul class="pj-list"><li>2 days, Tue–Wed</li><li>Keynotes, panels, breakouts</li><li>8–13 CPE credit hours</li><li>GA swag bag</li><li>The Jimmy Eat World concert</li><li class="plus">Winter activities, $150 add-on</li><li class="plus">Thursday workshops, $150 add-on</li></ul><p class="pj-tier-note">GA doesn’t include winter activities or workshops. Add either for $150 per person at checkout.</p>
+<a class="pj-btn" href="/checkout?tier=ga&amp;code=CARAHSOFT75"><span class="pj-car">&gt;</span><span>Get General Admission</span></a></div><div class="pj-tier pop"><div><span class="pj-tier-name">PREFERRED · MOST POPULAR</span>
+<div class="pj-price" style="margin-top:12px"><b>$149.75</b><s>$599</s><small>75% OFF</small></div>
+<span class="pj-tier-tag" style="display:block;margin-top:10px">The full Paramijam.</span></div>
+<ul class="pj-list"><li>3 days, Tue–Thu</li><li>Keynotes, panels, breakouts</li><li>8–13 CPE credit hours</li><li>Preferred swag bag</li><li>2 days of winter activities: ski, snowboard or bobsled (lift passes, equipment, group lesson if needed)</li><li>Thursday hands-on workshops</li></ul>
+<a class="pj-btn" href="/checkout?tier=preferred&amp;code=CARAHSOFT75"><span class="pj-car">&gt;</span><span>Get Preferred</span></a></div><div class="pj-tier"><div><span class="pj-tier-name">VIP</span>
+<div class="pj-price" style="margin-top:12px"><b>$212.25</b><s>$849</s><small>75% OFF</small></div>
+<span class="pj-tier-tag" style="display:block;margin-top:10px">The best seat in the house.</span></div>
+<ul class="pj-list"><li>Everything in Preferred</li><li>VIP swag bag</li><li>Reserved main-stage seating for all major keynotes, sessions and experiences</li><li>VIP Experience Lounge: exclusive gifting, all-day catering, keynote networking</li></ul>
+<a class="pj-btn" href="/checkout?tier=vip&amp;code=CARAHSOFT75"><span class="pj-car">&gt;</span><span>Get VIP</span></a></div><div class="pj-tier"><div><span class="pj-tier-name">BLACK</span>
+<div class="pj-price" style="margin-top:12px"><b>$299.75</b><s>$1,199</s><small>75% OFF</small></div>
+<span class="pj-tier-tag" style="display:block;margin-top:10px">Door to door.</span></div>
+<ul class="pj-list"><li>Everything in VIP</li><li>Snowmobiling: the only tier that includes it</li><li>VIP access at the Jimmy Eat World concert</li><li>VIP transport to and from SLC Airport</li></ul>
+<a class="pj-btn" href="/checkout?tier=black&amp;code=CARAHSOFT75"><span class="pj-car">&gt;</span><span>Get Black</span></a></div></div></div></section>
+<section class="pj-sec" id="explore" data-screen-label="09b Explore"><div class="pj-wrap"><div class="pj-sec-head"><div><span class="pj-eyebrow">&gt; Explore Paramijam</span><h2 class="pj-h2">Everything in one place.</h2></div><span></span></div>
+<div class="pj-grid" style="grid-template-columns:repeat(auto-fit,minmax(min(100%,380px),1fr))"><a class="pj-cell" href="#tickets" style="text-decoration:none;color:#fff"><span class="pj-tag">&gt; TICKETS</span><h3>Guests of Carahsoft get 75% off any ticket with code CARAHSOFT75. Book ASAP before tickets are gone.</h3><span class="pj-kicker-link" style="margin-top:auto;color:#20FC8F">GO →</span></a><a class="pj-cell" href="/agenda" style="text-decoration:none;color:#fff"><span class="pj-tag">&gt; AGENDA</span><h3>Speakers, topics and Thursday workshops.</h3><span class="pj-kicker-link" style="margin-top:auto;color:#20FC8F">GO →</span></a><a class="pj-cell" href="/what-you-get" style="text-decoration:none;color:#fff"><span class="pj-tag">&gt; WHAT YOU GET</span><h3>Class A packages, evidence scripts, CPE credits and more.</h3><span class="pj-kicker-link" style="margin-top:auto;color:#20FC8F">GO →</span></a><a class="pj-cell" href="/stay" style="text-decoration:none;color:#fff"><span class="pj-tag">&gt; HOTEL</span><h3>Book the Paramijam room block at the Pendry Park City.</h3><span class="pj-kicker-link" style="margin-top:auto;color:#20FC8F">GO →</span></a><a class="pj-cell" href="/faq" style="text-decoration:none;color:#fff"><span class="pj-tag">&gt; FAQ</span><h3>Refunds, invoices, drops, travel and everything else.</h3><span class="pj-kicker-link" style="margin-top:auto;color:#20FC8F">GO →</span></a><a class="pj-cell" href="/sponsor" style="text-decoration:none;color:#fff"><span class="pj-tag">&gt; SPONSOR</span><h3>Interested in sponsoring? Build your package.</h3><span class="pj-kicker-link" style="margin-top:auto;color:#20FC8F">GO →</span></a></div></div></section>
+</div>
+
+<!-- 10 BOSS TO YES -->
+<section data-screen-label="10 Boss to yes" style="max-width:1600px;margin:0 auto;padding:clamp(140px,16vw,260px) clamp(16px,3.4vw,56px) clamp(80px,10vw,160px);display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,420px),1fr));gap:clamp(40px,6vw,96px);align-items:center">
+  <div style="display:flex;flex-direction:column;gap:28px">
+    <span style="font-family:'IBM Plex Mono',monospace;font-weight:700;font-size:13px;letter-spacing:.06em;color:#20FC8F">&gt; GET YOUR BOSS TO SAY YES</span>
+    <h2 style="margin:0;font-weight:700;font-size:clamp(36px,4.6vw,80px);line-height:1;letter-spacing:-.04em;text-wrap:balance">The easiest "yes" your boss gives all year.</h2>
+    <p style="margin:0;font-weight:700;font-size:clamp(19px,1.6vw,24px);line-height:1.2;letter-spacing:-.01em;color:rgba(255,255,255,.7);max-width:38ch">8–13 CPE credit hours, a FedRAMP Class A submission package and working evidence scripts. We wrote the justification letter for you, cost breakdown included.</p>
+    <div style="display:flex;flex-wrap:wrap;gap:12px"><a href="{{ letterHref }}" target="_blank" rel="noopener noreferrer" style="display:flex;align-items:center;gap:12px;padding:16px 22px;border:1px solid #20FC8F;color:#20FC8F;text-decoration:none;font-family:'IBM Plex Mono',monospace;font-weight:700;font-size:14px;letter-spacing:.04em" style-hover="background:#20FC8F;color:#000000"><span>↓</span><span>DOWNLOAD THE LETTER</span></a><a href="#tickets" style="display:flex;align-items:center;gap:12px;background:#20FC8F;color:#000000;text-decoration:none;padding:16px 22px;font-family:'IBM Plex Mono',monospace;font-weight:700;font-size:14px;letter-spacing:.04em" style-hover="background:#FFFFFF"><span>&gt;</span><span>GOT THE YES? GET TICKETS</span></a></div>
+  </div>
+  <div style="position:relative;aspect-ratio:4/5;max-height:720px;background:url(/assets/pj-dan-copier.jpg) center 40%/cover">
+    <div style="position:absolute;inset:0;background:rgba(0,0,0,.18)"></div>
+    <div style="position:absolute;right:0;bottom:0;max-width:340px;background:#0B0A0A;padding:20px 22px;display:flex;flex-direction:column;gap:10px;font-family:'IBM Plex Mono',monospace;font-size:13px;line-height:1.5;letter-spacing:.02em">
+      <span style="font-weight:700;color:#20FC8F">JUSTIFICATION.DOC</span>
+      <span>[✓] 8–13 CPE CREDIT HOURS</span><span>[✓] FEDRAMP 20X CLASS A SUBMISSION PACKAGE</span><span>[✓] EVIDENCE SCRIPTS</span><span>[✓] COST BREAKDOWN</span>
+    </div>
+  </div>
+</section>
+
+<!-- 11 DROPS -->
+<div class="pj-site" style="background:#0B0A0A;color:#fff;font-family:'Helvetica Neue',Helvetica,Arial,sans-serif">
+<section class="pj-sec" id="drops" data-screen-label="11 Drops"><div class="pj-wrap"><div class="pj-sec-head"><div><span class="pj-eyebrow">&gt; How drops work</span><h2 class="pj-h2">Tickets are on sale every day. <em>Drops</em> are the deals.</h2></div><p class="pj-p">Each drop has its own limited batch of tickets and its own perks. <a href="#drops">More on drops</a>.</p></div>
+<div class="pj-drops"><div class="pj-drop closed"><span class="pj-st">CLOSED</span><b>Drop 1</b><span class="pj-dt">Nov 3–13</span><p>The first 120 tickets at $300 off. Done and dusted.</p></div><div class="pj-drop closed"><span class="pj-st">CLOSED</span><b>Drop 2 · Black Friday</b><span class="pj-dt">Nov 17–Dec 2</span><p>50% off GA, Preferred and VIP, plus a $100 GTA VI gift card for tickets bought Nov 17–20.</p></div><div class="pj-drop live"><span class="pj-st">LIVE NOW</span><b>Guest of Carahsoft</b><span class="pj-dt">Live now</span><p>Guests of Carahsoft: 75% off any ticket with code CARAHSOFT75, plus buy now and pay later. <a href="#tickets">Book now</a></p></div><div class="pj-drop "><span class="pj-st">LOCKED</span><b>Final call</b><span class="pj-dt">Jan 5–24</span><p>Full price. Last chance for remaining seats. Pay now only.</p></div></div></div></section>
+</div>
+
+<!-- 13 SITE FOOTER -->
+<footer class="pj-foot pj-site" data-screen-label="Site footer">
+  <div class="pj-wrap">
+    <div class="pj-foot-top">
+      <div class="pj-foot-tag"><span>Party like it's 1999.</span><span>Authorize like it's 2027.</span></div>
+      <a class="pj-btn lg" href="#tickets"><span class="pj-car">&gt;</span><span>Get your ticket</span></a>
+    </div>
+    <img class="pj-foot-mark" src="/assets/paramijam-wordmark.svg" alt="paramijam">
+    <div class="pj-foot-cols">
+      <div><h4>THE EVENT</h4><ul><li><a href="/">Home</a></li><li><a href="#tickets">Tickets</a></li><li><a href="/agenda">Agenda</a></li><li><a href="/what-you-get">What you get</a></li><li><a href="/stay">Hotel</a></li></ul></div>
+      <div><h4>GOOD TO KNOW</h4><ul><li><a href="/faq">FAQ</a></li><li><a href="/cpe">CPE credits</a></li><li><a href="/Paramijam-Justification-Letter.pdf" target="_blank" rel="noopener">Justification letter</a></li><li><a href="/sponsor">Sponsor</a></li></ul></div>
+      <div><h4>GET IN TOUCH</h4><ul><li><a href="mailto:paramijam@paramify.com">paramijam@paramify.com</a></li><li><a href="https://www.paramify.com">Paramify.com</a></li><li><a class="pj-quiet" href="/advisory">Advisory Board + Club 7739 members</a></li></ul></div>
+    </div>
+    <div class="pj-foot-base"><span>HOSTED BY<img src="/assets/logo-black-cropped.png" alt="Paramify"></span><span>PENDRY PARK CITY · PARK CITY, UT · JAN 26–28, 2027</span></div>
+  </div>
+</footer>
+
+<sc-if value="{{ crtOn }}" hint-placeholder-val="{{ true }}">
+  <div style="position:fixed;inset:0;z-index:150;pointer-events:none;background:repeating-linear-gradient(0deg,rgba(0,0,0,.22) 0 1px,transparent 1px 3px);animation:flicker 3.4s infinite"></div>
+  <div style="position:fixed;inset:0;z-index:151;pointer-events:none;background:radial-gradient(ellipse at 50% 50%,transparent 60%,rgba(0,0,0,.5) 100%)"></div>
+</sc-if>
+<sc-if value="{{ crtFull }}" hint-placeholder-val="{{ false }}">
+  <div style="position:fixed;left:0;right:0;top:0;height:22vh;z-index:152;pointer-events:none;background:linear-gradient(180deg,transparent,rgba(255,255,255,.05),transparent);animation:scan 6.5s linear infinite"></div>
+</sc-if>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props="{&quot;checkoutUrl&quot;:{&quot;editor&quot;:&quot;text&quot;,&quot;default&quot;:&quot;/checkout&quot;,&quot;tsType&quot;:&quot;string&quot;,&quot;section&quot;:&quot;Links&quot;},&quot;letterUrl&quot;:{&quot;editor&quot;:&quot;text&quot;,&quot;default&quot;:&quot;https://www.paramijam.com/Paramijam-Justification-Letter.pdf&quot;,&quot;tsType&quot;:&quot;string&quot;,&quot;section&quot;:&quot;Links&quot;},&quot;lodgingUrl&quot;:{&quot;editor&quot;:&quot;text&quot;,&quot;default&quot;:&quot;https://book.passkey.com/event/51361247/owner/50282924/home&quot;,&quot;tsType&quot;:&quot;string&quot;,&quot;section&quot;:&quot;Links&quot;},&quot;seatsLeft&quot;:{&quot;editor&quot;:&quot;range&quot;,&quot;default&quot;:100,&quot;min&quot;:0,&quot;max&quot;:100,&quot;step&quot;:1,&quot;tsType&quot;:&quot;number&quot;,&quot;section&quot;:&quot;Drop state&quot;},&quot;soldOut&quot;:{&quot;editor&quot;:&quot;boolean&quot;,&quot;default&quot;:false,&quot;tsType&quot;:&quot;boolean&quot;,&quot;section&quot;:&quot;Drop state&quot;},&quot;crt&quot;:{&quot;editor&quot;:&quot;enum&quot;,&quot;options&quot;:[&quot;Off&quot;,&quot;Subtle&quot;,&quot;Full&quot;],&quot;default&quot;:&quot;Subtle&quot;,&quot;tsType&quot;:&quot;'Off'|'Subtle'|'Full'&quot;,&quot;section&quot;:&quot;Effects&quot;},&quot;hubspotPortalId&quot;:{&quot;editor&quot;:&quot;text&quot;,&quot;default&quot;:&quot;24251729&quot;,&quot;tsType&quot;:&quot;string&quot;,&quot;section&quot;:&quot;HubSpot&quot;},&quot;hubspotNotifyFormId&quot;:{&quot;editor&quot;:&quot;text&quot;,&quot;default&quot;:&quot;ba935007-0f43-4292-bed4-b0e28e3bccd8&quot;,&quot;tsType&quot;:&quot;string&quot;,&quot;section&quot;:&quot;HubSpot&quot;},&quot;liveCountUrl&quot;:{&quot;editor&quot;:&quot;text&quot;,&quot;default&quot;:&quot;https://paramijam-checkout.pages.dev/count&quot;,&quot;tsType&quot;:&quot;string&quot;,&quot;section&quot;:&quot;Links&quot;,&quot;description&quot;:&quot;JSON endpoint returning {\&quot;sold\&quot;: n} or {\&quot;left\&quot;: n}. Polled every 30s.&quot;}}">
+class Component extends DCLogic {
+  state = { now: Date.now(), wl: { first: '', last: '', email: '', title: '', company: '' }, nStatus: 'idle', nErr: '' };
+  componentDidMount() { this.t = setInterval(() => this.setState({ now: Date.now() }), 1000); this.poll(); this.p = setInterval(() => this.poll(), 30000); }
+  componentWillUnmount() { clearInterval(this.t); clearInterval(this.p); }
+  async poll() {
+    const url = (this.props.liveCountUrl || '').trim();
+    if (!url) return;
+    try {
+      const r = await fetch(url, { cache: 'no-store' });
+      if (!r.ok) throw new Error(r.status);
+      const j = await r.json();
+      const n = typeof j.left === 'number' ? j.left : typeof j.sold === 'number' ? 80 - j.sold : null;
+      if (n !== null && isFinite(n)) this.setState({ liveLeft: Math.max(9, Math.min(80, Math.round(n))) });
+    } catch (e) { /* keep last known / manual value */ }
+  }
+  async notify(ev) {
+    ev.preventDefault();
+    const w = this.state.wl, em = w.email.trim();
+    if (!w.first.trim() || !w.last.trim() || !w.title.trim() || !w.company.trim()) return this.setState({ nErr: 'Fill in every field' });
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(em)) return this.setState({ nErr: 'Enter a valid work email' });
+    this.setState({ nStatus: 'sending', nErr: '' });
+    const portal = (this.props.hubspotPortalId || '24251729').trim(), form = (this.props.hubspotNotifyFormId || '').trim();
+    try {
+      if (portal && form) {
+        const hutk = (document.cookie.match(/hubspotutk=([^;]+)/) || [])[1];
+        const r = await fetch(`https://api.hsforms.com/submissions/v3/integration/submit/${portal}/${form}`, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ fields: [['firstname', w.first], ['lastname', w.last], ['email', em], ['jobtitle', w.title], ['company', w.company]].map(([name, value]) => ({ objectTypeId: '0-1', name, value: value.trim() })), context: { pageUri: location.href, pageName: 'Paramijam Drop 2 Notify', ...(hutk ? { hutk } : {}) } }) });
+        if (!r.ok) throw new Error(r.status);
+      } else await new Promise(r => setTimeout(r, 600));
+      this.setState({ nStatus: 'done' });
+    } catch (e) { this.setState({ nStatus: 'idle', nErr: 'Transmission failed. Try again in a moment.' }); }
+  }
+  renderVals() {
+    const total = 80;
+    const live = this.state.liveLeft;
+    const soldOut = !!this.props.soldOut || live === 0;
+    const left = soldOut ? 0 : Math.max(0, Math.min(total, live ?? this.props.seatsLeft ?? 80));
+    const claimed = total - left;
+    const base = (this.props.checkoutUrl || '').trim() || '/checkout';
+    const tier = t => base + (base.includes('?') ? '&' : '?') + 'tier=' + t + '&code=CARAHSOFT75';
+    const ticketHref = '#tickets';
+    const target = Date.parse('2027-01-26T08:00:00-07:00');
+    let d = Math.max(0, Math.floor((target - this.state.now) / 1000));
+    if (soldOut) d = 0;
+    const p = n => String(n).padStart(2, '0');
+    const parts = [Math.floor(d / 86400), Math.floor(d % 86400 / 3600), Math.floor(d % 3600 / 60), d % 60].map(p), L = ['DAYS', 'HRS', 'MIN', 'SEC'];
+    const clock = []; parts.forEach((v, i) => { if (i) clock.push({ v: ':', l: '\u00a0' }); clock.push({ v, l: L[i] }); });
+    const seg = (n, c) => Array.from({ length: n }, (_, i) => ({ bg: i < Math.round(c / total * n) ? '#343434' : (soldOut ? '#FF273B' : '#20FC8F') }));
+    const dropNames = ['DROP 1', 'DROP 2', 'DROP 3', 'DROP 4', 'DROP 5', 'DROP 6'];
+    const st = this.state.nStatus;
+    return {
+      live: !soldOut, soldOut,
+      heroLine1: 'Party like it’s 1999.',
+      heroLine2: 'Authorize like it’s 2027.',
+      heroUrgency: soldOut ? 'Drop 2 is coming.' : "Once they're gone, they're gone.",
+      seatsLeftNum: String(left), bigMeter: seg(120, claimed), midMeter: seg(40, claimed),
+      daysLeft: String(Math.ceil(d / 86400)), daysUnit: Math.ceil(d / 86400) === 1 ? 'day' : 'days', daysUnitUpper: Math.ceil(d / 86400) === 1 ? 'DAY' : 'DAYS',
+      daysLine: soldOut ? 'Tickets are sold out.' : 'until Paramijam. Book ASAP before tickets are gone',
+      remainingHeadline: soldOut ? 'Drop 1 is sold out.' : 'tickets remaining in Drop 1.',
+      leftLabel: soldOut ? '0 LEFT' : left + ' LEFT',
+      dropEyebrow: soldOut ? 'SOLD OUT' : 'GUEST OF CARAHSOFT · 75% OFF',
+      ticketHref, ctaHref: '#tickets', ctaShort: 'GET TICKETS',
+      tierCta: soldOut ? 'NOTIFY ME FOR NEXT DROP' : 'CLAIM YOUR SEAT',
+      tierGa: soldOut ? '#waitlist' : tier('ga'), tierPreferred: soldOut ? '#waitlist' : tier('preferred'), tierVip: soldOut ? '#waitlist' : tier('vip'), tierBlack: soldOut ? '#waitlist' : tier('black'),
+      letterHref: (this.props.letterUrl || '').trim() || 'https://www.paramijam.com/Paramijam-Justification-Letter.pdf',
+      lodgingHref: (this.props.lodgingUrl || '').trim() || '#',
+      meter: seg(60, claimed), miniMeter: seg(20, claimed),
+      meterColor: soldOut ? '#FF273B' : '#20FC8F',
+      seatsLabel: soldOut ? 'DROP 3 SOLD OUT' : `${left}/${total} LEFT`,
+      claimedLabel: `${claimed} CLAIMED`,
+      remainingLabel: soldOut ? 'DROP 1 SOLD OUT' : `${left} OF ${total} REMAINING IN DROP 1`,
+      clock, clockLabel: soldOut ? 'DROP 1 CLOSED' : 'DROP 1 CLOSES IN',
+      dropStatus: soldOut ? 'Drop 1 is sold out. Drop 2 is next.' : 'Drop 1 of 6 is live.',
+      drops: dropNames.map((label, i) => {
+        const on = soldOut ? i === 1 : i === 0, done = soldOut && i === 0;
+        return { label: done ? 'SOLD OUT' : on ? (soldOut ? 'NEXT' : 'LIVE NOW') : 'LOCKED', bg: done ? '#FF273B' : on ? '#20FC8F' : 'transparent', bd: done ? '#FF273B' : on ? '#20FC8F' : '#343434', fg: done ? '#FF273B' : on ? '#20FC8F' : '#595959' };
+      }),
+      wl: this.state.wl, wlSet: Object.fromEntries(['first', 'last', 'email', 'title', 'company'].map(k => [k, e => { const v = e.target.value; this.setState(s => ({ wl: { ...s.wl, [k]: v }, nErr: '' })); }])),
+      notify: e => this.notify(e), notifyDone: st === 'done', notifyNotDone: st !== 'done',
+      hasNotifyErr: !!this.state.nErr, notifyErr: this.state.nErr,
+      crtOn: (this.props.crt || 'Subtle') !== 'Off', crtFull: this.props.crt === 'Full'
+    };
+  }
+}
+</script>
+<!-- Start of HubSpot Embed Code -->
+<script type="text/javascript" id="hs-script-loader" async defer src="//js.hs-scripts.com/24251729.js"></script>
+<!-- End of HubSpot Embed Code -->
+<!-- Adamir site engagement + waitlist signup tracking -->
+<script>
+(function () {
+  var PROD = "https://www.adamir.com/api/track";
+  var DEV = "http://localhost:3000/api/track";
+  var VID = "adamir_vid";
+  var SID = "adamir_ses";
+  var TICK_MS = 5000;
+  var IDLE_MS = 120000;
+
+  try {
+    var flag = new URLSearchParams(location.search).get("adamir_dev");
+    if (flag === "0") localStorage.removeItem("adamir_collector");
+    else if (flag === "1") localStorage.setItem("adamir_collector", DEV);
+    else if (flag) localStorage.setItem("adamir_collector", flag);
+  } catch (e) {}
+  var COLLECTOR = PROD;
+  try { COLLECTOR = localStorage.getItem("adamir_collector") || PROD; } catch (e) {}
+
+  function getCookie(name) {
+    var m = document.cookie.match(new RegExp("(?:^|; )" + name + "=([^;]*)"));
+    return m ? decodeURIComponent(m[1]) : "";
+  }
+  function setCookie(name, value, maxAgeSec) {
+    document.cookie = name + "=" + encodeURIComponent(value) +
+      "; path=/; max-age=" + maxAgeSec + "; SameSite=Lax; Secure";
+  }
+  function uuid() {
+    try { return crypto.randomUUID(); } catch (e) {
+      return "xxxxxxxx-xxxx-4xxx-yxxx-xxxxxxxxxxxx".replace(/[xy]/g, function (c) {
+        var r = (Math.random() * 16) | 0;
+        return (c === "x" ? r : (r & 0x3) | 0x8).toString(16);
+      });
+    }
+  }
+  function ssGet(k, d) { try { var v = sessionStorage.getItem(k); return v == null ? d : v; } catch (e) { return d; } }
+  function ssSet(k, v) { try { sessionStorage.setItem(k, String(v)); } catch (e) {} }
+  function ssNum(k) { return parseInt(ssGet(k, "0"), 10) || 0; }
+
+  var vid = getCookie(VID);
+  if (!vid) { vid = uuid(); setCookie(VID, vid, 63072000); }
+  var sid = getCookie(SID);
+  var newSession = !sid;
+  if (newSession) sid = uuid();
+  setCookie(SID, sid, 1800);
+
+  if (ssGet("adamir_ses_id", "") !== sid) {
+    ssSet("adamir_ses_id", sid);
+    ssSet("adamir_ses_eg", 0);
+    ssSet("adamir_ses_pv", 0);
+    ssSet("adamir_ses_ck", 0);
+  }
+  ssSet("adamir_ses_pv", ssNum("adamir_ses_pv") + 1);
+
+  var lastTick = Date.now();
+  var lastAct = Date.now();
+  function creditTick() {
+    var now = Date.now();
+    var visible = (document.visibilityState || "visible") === "visible";
+    if (visible && now - lastAct < IDLE_MS) {
+      ssSet("adamir_ses_eg", ssNum("adamir_ses_eg") + Math.min(now - lastTick, TICK_MS * 2));
+    }
+    lastTick = now;
+  }
+  setInterval(creditTick, TICK_MS);
+
+  function markActive() { lastAct = Date.now(); }
+  var ACTIVITY = ["keydown", "scroll", "wheel", "mousemove", "touchstart", "pointerdown"];
+  for (var a = 0; a < ACTIVITY.length; a++) {
+    document.addEventListener(ACTIVITY[a], markActive, { capture: true, passive: true });
+  }
+
+  function post(body) {
+    var payload = JSON.stringify(body);
+    if (navigator.sendBeacon) navigator.sendBeacon(COLLECTOR, payload);
+    else fetch(COLLECTOR, { method: "POST", body: payload, keepalive: true, mode: "no-cors" });
+  }
+
+  function touchBeacon(email) {
+    var body = {
+      visitorId: vid,
+      sessionId: sid,
+      hubspotutk: getCookie("hubspotutk"),
+      url: location.href,
+      referrer: document.referrer
+    };
+    if (email) body.email = email;
+    var ab = window.adamirAb;
+    if (ab && ab.test && ab.variant) {
+      body.abTest = String(ab.test);
+      body.abVariant = String(ab.variant);
+    }
+    post(body);
+  }
+
+  function engagementBeacon() {
+    creditTick();
+    post({
+      visitorId: vid,
+      sessionId: sid,
+      durationMs: ssNum("adamir_ses_eg"),
+      pageViews: ssNum("adamir_ses_pv"),
+      clicks: ssNum("adamir_ses_ck")
+    });
+  }
+
+  document.addEventListener("click", function () {
+    markActive();
+    ssSet("adamir_ses_ck", ssNum("adamir_ses_ck") + 1);
+  }, true);
+
+  var sentEmail = "";
+  function sendEmail(email) {
+    email = (email || "").trim().toLowerCase();
+    if (!email || email.indexOf("@") < 1 || email.indexOf(".") < 0) return;
+    if (email === sentEmail) return;
+    sentEmail = email;
+    touchBeacon(email);
+  }
+
+  window.addEventListener("message", function (e) {
+    var d = e && e.data;
+    if (!d || d.type !== "hsFormCallback") return;
+    if (d.eventName !== "onFormSubmit" && d.eventName !== "onFormSubmitted") return;
+    var fields = d.data || [];
+    for (var i = 0; i < fields.length; i++) {
+      var name = (fields[i].name || "").toLowerCase();
+      if ((name === "email" || name.indexOf("email") > -1) && fields[i].value) {
+        sendEmail(fields[i].value);
+        return;
+      }
+    }
+  });
+
+  document.addEventListener("submit", function (e) {
+    var form = e && e.target;
+    if (!form || typeof form.querySelectorAll !== "function") return;
+    var inputs = form.querySelectorAll("input");
+    for (var i = 0; i < inputs.length; i++) {
+      var el = inputs[i];
+      var type = (el.type || "").toLowerCase();
+      var name = (el.name || el.id || "").toLowerCase();
+      if (type === "email" || name.indexOf("email") > -1) {
+        if (el.value) { sendEmail(el.value); return; }
+      }
+    }
+  }, true);
+
+  document.addEventListener("visibilitychange", function () {
+    if (document.visibilityState === "hidden") engagementBeacon();
+    else { lastTick = Date.now(); markActive(); }
+  });
+  window.addEventListener("pagehide", engagementBeacon);
+
+  if (newSession) touchBeacon();
+})();
+</script>
+<script>
+(function(){
+  var POOL=["<div class=\"pj-spk\"><div class=\"pj-spk-img\"><img src=\"/assets/speakers/irfan-nawaz-v2.jpg\" alt=\"Irfan Nawaz\" loading=\"lazy\"></div><div class=\"pj-spk-body\"><span class=\"pj-spk-name\">Irfan Nawaz</span><span class=\"pj-spk-title\">Salesforce Government Cloud</span><span class=\"pj-spk-co\">Salesforce</span></div></div>", "<div class=\"pj-spk\"><div class=\"pj-spk-img\"><img src=\"/assets/speakers/karen-laughton.jpg\" alt=\"Karen Laughton\" loading=\"lazy\"></div><div class=\"pj-spk-body\"><span class=\"pj-spk-name\">Karen Laughton</span><span class=\"pj-spk-title\">Executive Vice President, Advisory Services</span><span class=\"pj-spk-co\">Coalfire</span></div></div>", "<div class=\"pj-spk\"><div class=\"pj-spk-img\"><img src=\"/assets/speakers/rob-stratton.jpg\" alt=\"Rob Stratton\" loading=\"lazy\"></div><div class=\"pj-spk-body\"><span class=\"pj-spk-name\">Rob Stratton</span><span class=\"pj-spk-title\">Staff Federal Security Compliance Analyst</span><span class=\"pj-spk-co\">Okta</span></div></div>", "<div class=\"pj-spk\"><div class=\"pj-spk-img\"><img src=\"/assets/speakers/travis-abatemarco.jpg\" alt=\"Travis Abatemarco\" loading=\"lazy\"></div><div class=\"pj-spk-body\"><span class=\"pj-spk-name\">Travis Abatemarco</span><span class=\"pj-spk-title\">Director, Federal Compliance</span><span class=\"pj-spk-co\">Okta</span></div></div>", "<div class=\"pj-spk\"><div class=\"pj-spk-img\"><img src=\"/assets/speakers/colton-bohn.jpg\" alt=\"Colton Bohn\" loading=\"lazy\"></div><div class=\"pj-spk-body\"><span class=\"pj-spk-name\">Colton Bohn</span><span class=\"pj-spk-title\">Senior Security Engineer</span><span class=\"pj-spk-co\">Axon</span></div></div>", "<div class=\"pj-spk\"><div class=\"pj-spk-img\"><img src=\"/assets/speakers/allen-dewalt.jpg\" alt=\"Allen Dewalt\" loading=\"lazy\"></div><div class=\"pj-spk-body\"><span class=\"pj-spk-name\">Allen Dewalt</span><span class=\"pj-spk-title\">Global System Engineering Leader</span><span class=\"pj-spk-co\">AWS</span></div></div>", "<div class=\"pj-spk\"><div class=\"pj-spk-img\"><img src=\"/assets/speakers/dean-sapp.jpg\" alt=\"Dean Sapp\" loading=\"lazy\"></div><div class=\"pj-spk-body\"><span class=\"pj-spk-name\">Dean Sapp</span><span class=\"pj-spk-title\">Chief Information Security Officer</span><span class=\"pj-spk-co\">Filevine</span></div></div>", "<div class=\"pj-spk\"><div class=\"pj-spk-img\"><img src=\"/assets/speakers/forrest-mcmahon.jpg\" alt=\"Forrest McMahon\" loading=\"lazy\"></div><div class=\"pj-spk-body\"><span class=\"pj-spk-name\">Forrest McMahon</span><span class=\"pj-spk-title\">VP, Information Security &amp; Global GRC Officer</span><span class=\"pj-spk-co\">Netskope</span></div></div>", "<div class=\"pj-spk\"><div class=\"pj-spk-img\"><img src=\"/assets/speakers/griffin-brown.jpg\" alt=\"Griffin Brown\" loading=\"lazy\"></div><div class=\"pj-spk-body\"><span class=\"pj-spk-name\">Griffin Brown</span><span class=\"pj-spk-title\">Principal Security Architect</span><span class=\"pj-spk-co\">CDW</span></div></div>", "<div class=\"pj-spk\"><div class=\"pj-spk-img\"><img src=\"/assets/speakers/chris-carpenter.jpg\" alt=\"Chris Carpenter\" loading=\"lazy\"></div><div class=\"pj-spk-body\"><span class=\"pj-spk-name\">Chris Carpenter</span><span class=\"pj-spk-title\">Principal Federal Program Manager / ISSO</span><span class=\"pj-spk-co\">Wiz</span></div></div>", "<div class=\"pj-spk\"><div class=\"pj-spk-img\"><img src=\"/assets/speakers/bryan-rosensteel.jpg\" alt=\"Bryan Rosensteel\" loading=\"lazy\"></div><div class=\"pj-spk-body\"><span class=\"pj-spk-name\">Bryan Rosensteel</span><span class=\"pj-spk-title\">Head of Public Sector Product Marketing</span><span class=\"pj-spk-co\">Wiz</span></div></div>", "<div class=\"pj-spk\"><div class=\"pj-spk-img\"><img src=\"/assets/speakers/nic-hall.jpg\" alt=\"Nic Hall\" loading=\"lazy\"></div><div class=\"pj-spk-body\"><span class=\"pj-spk-name\">Nic Hall</span><span class=\"pj-spk-title\">Technical Program Manager</span><span class=\"pj-spk-co\">Wiz</span></div></div>", "<div class=\"pj-spk\"><div class=\"pj-spk-img\"><img src=\"/assets/speakers/gagandeep-singh.jpg\" alt=\"Gagandeep Singh\" loading=\"lazy\"></div><div class=\"pj-spk-body\"><span class=\"pj-spk-name\">Gagandeep Singh</span><span class=\"pj-spk-title\">Head of GRC</span><span class=\"pj-spk-co\">ID.me</span></div></div>", "<div class=\"pj-spk\"><div class=\"pj-spk-img\"><img src=\"/assets/speakers/drew-mylkegard.jpg\" alt=\"Drew Mylkegard\" loading=\"lazy\"></div><div class=\"pj-spk-body\"><span class=\"pj-spk-name\">Drew Mylkegard</span><span class=\"pj-spk-title\">Executive Director of Federal Programs</span><span class=\"pj-spk-co\">Carahsoft</span></div></div>", "<div class=\"pj-spk\"><div class=\"pj-spk-img\"><img src=\"/assets/speakers/abdie-mohomed.jpg\" alt=\"Abdie Mohomed\" loading=\"lazy\"></div><div class=\"pj-spk-body\"><span class=\"pj-spk-name\">Abdie Mohomed</span><span class=\"pj-spk-title\">President</span><span class=\"pj-spk-co\">GRC Engineering Club</span></div></div>", "<div class=\"pj-spk\"><div class=\"pj-spk-img\"><img src=\"/assets/speakers/isaac-painter.jpg\" alt=\"Isaac Painter\" loading=\"lazy\"></div><div class=\"pj-spk-body\"><span class=\"pj-spk-name\">Isaac Painter</span><span class=\"pj-spk-title\">Senior Manager, Risk &amp; Governance</span><span class=\"pj-spk-co\">Adobe</span></div></div>", "<div class=\"pj-spk\"><div class=\"pj-spk-img\"><img src=\"/assets/speakers/pete-dudek.jpg\" alt=\"Pete Dudek\" loading=\"lazy\"></div><div class=\"pj-spk-body\"><span class=\"pj-spk-name\">Pete Dudek</span><span class=\"pj-spk-title\">Federal Director</span><span class=\"pj-spk-co\">A-LIGN</span></div></div>", "<div class=\"pj-spk\"><div class=\"pj-spk-img\"><img src=\"/assets/speakers/peter-besalev.jpg\" alt=\"Peter Besalev\" loading=\"lazy\"></div><div class=\"pj-spk-body\"><span class=\"pj-spk-name\">Peter Besalev</span><span class=\"pj-spk-title\">EVP Cybersecurity and Compliance Services</span><span class=\"pj-spk-co\">A-LIGN</span></div></div>", "<div class=\"pj-spk\"><div class=\"pj-spk-img\"><img src=\"/assets/speakers/matt-bruggeman.jpg\" alt=\"Matt Bruggeman\" loading=\"lazy\"></div><div class=\"pj-spk-body\"><span class=\"pj-spk-name\">Matt Bruggeman</span><span class=\"pj-spk-title\">Director of GTM Federal</span><span class=\"pj-spk-co\">A-LIGN</span></div></div>", "<div class=\"pj-spk\"><div class=\"pj-spk-img\"><img src=\"/assets/speakers/ethan-troy.jpg\" alt=\"Ethan Troy\" loading=\"lazy\"></div><div class=\"pj-spk-body\"><span class=\"pj-spk-name\">Ethan Troy</span><span class=\"pj-spk-title\">Senior Security Engineer</span><span class=\"pj-spk-co\">SpaceX Super Intelligence</span></div></div>", "<div class=\"pj-spk\"><div class=\"pj-spk-img\"><img src=\"/assets/speakers/davey-gibian.jpg\" alt=\"Davey Gibian\" loading=\"lazy\"></div><div class=\"pj-spk-body\"><span class=\"pj-spk-name\">Davey Gibian</span><span class=\"pj-spk-title\">Chief Technology Officer</span><span class=\"pj-spk-co\">U.S. Joint Special Operations Command</span></div></div>", "<div class=\"pj-spk\"><div class=\"pj-spk-img\"><img src=\"/assets/speakers/christian-b.jpg\" alt=\"Christian Brechbuhl\" loading=\"lazy\"></div><div class=\"pj-spk-body\"><span class=\"pj-spk-name\">Christian Brechbuhl</span><span class=\"pj-spk-title\">Senior Director, DAF Operations</span><span class=\"pj-spk-co\">Defense Unicorns</span></div></div>", "<div class=\"pj-spk\"><div class=\"pj-spk-img\"><img src=\"/assets/speakers/bobby-anderson.jpg\" alt=\"Bobby Anderson\" loading=\"lazy\"></div><div class=\"pj-spk-body\"><span class=\"pj-spk-name\">Bobby Anderson</span><span class=\"pj-spk-title\">VP, Commercial</span><span class=\"pj-spk-co\">Defense Unicorns</span></div></div>", "<div class=\"pj-spk\"><div class=\"pj-spk-img\"><img src=\"/assets/speakers/kenny-scott.jpg\" alt=\"Kenny Scott\" loading=\"lazy\"></div><div class=\"pj-spk-body\"><span class=\"pj-spk-name\">Kenny Scott</span><span class=\"pj-spk-title\">Chief Executive Officer</span><span class=\"pj-spk-co\">Paramify</span></div></div>", "<div class=\"pj-spk\"><div class=\"pj-spk-img\"><img src=\"/assets/speakers/mike-schreiner.jpg\" alt=\"Mike Schreiner\" loading=\"lazy\"></div><div class=\"pj-spk-body\"><span class=\"pj-spk-name\">Mike Schreiner</span><span class=\"pj-spk-title\">Chief Operating Officer</span><span class=\"pj-spk-co\">Paramify</span></div></div>", "<div class=\"pj-spk\"><div class=\"pj-spk-img\"><img src=\"/assets/speakers/brad-bartholomew.jpg\" alt=\"Brad Bartholomew\" loading=\"lazy\"></div><div class=\"pj-spk-body\"><span class=\"pj-spk-name\">Brad Bartholomew</span><span class=\"pj-spk-title\">Chief Information Security Officer</span><span class=\"pj-spk-co\">Paramify</span></div></div>", "<div class=\"pj-spk\"><div class=\"pj-spk-img\"><img src=\"/assets/speakers/isaac-teuscher.jpg\" alt=\"Isaac Teuscher\" loading=\"lazy\"></div><div class=\"pj-spk-body\"><span class=\"pj-spk-name\">Isaac Teuscher</span><span class=\"pj-spk-title\">Head of Security Engineering</span><span class=\"pj-spk-co\">Paramify</span></div></div>"];
+  if(matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+  POOL.forEach(function(h){var m=h.match(/src="/([^"]+)"/);if(m){var i=new Image();i.src=m[1];}});
+  function start(grid){
+    var first=[].slice.call(grid.children).slice(1).map(function(n){return n.outerHTML}); /* card 1 (Pete Waterman) is pinned */
+    var queue=POOL.concat(first),qi=0,slot=0,paused=false,order=[3,1,4,2,5];
+    grid.addEventListener('mouseenter',function(){paused=true});grid.addEventListener('mouseleave',function(){paused=false});
+    function swap(){
+      if(paused||document.hidden||!grid.isConnected)return;
+      var cells=grid.children,el=cells[order[slot++%order.length]%cells.length];
+      el.classList.add('pj-out');
+      setTimeout(function(){var d=document.createElement('div');d.innerHTML=queue[qi++%queue.length];var n=d.firstElementChild;n.classList.add('pj-in');el.replaceWith(n);requestAnimationFrame(function(){requestAnimationFrame(function(){n.classList.remove('pj-in')})});},280);
+    }
+    var started=false;
+    new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting&&!started){started=true;setTimeout(function(){swap();setInterval(swap,1760)},750);}})},{threshold:.3}).observe(grid);
+  }
+  var tries=0,t=setInterval(function(){var g=document.querySelector('.pj-rotate');if(g&&g.children.length){clearInterval(t);start(g);}else if(++tries>100)clearInterval(t);},150);
+})();
+</script>
+<!-- 12 Days sticker script removed on the Carahsoft page --></body>
+</html>
