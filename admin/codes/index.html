@@ -1,0 +1,214 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Discount Codes · Paramijam Admin</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;700&display=swap" rel="stylesheet">
+<style>
+:root{--ink:#0B0A0A;--jam:#20FC8F;--red:#FF273B;--gold:#FFD23F;--g1:#141414;--g2:#2A2A2A;--g3:#343434;--g5:#8C8C8C;--g6:#BFBFBF;--mono:'IBM Plex Mono',ui-monospace,monospace;--sans:'Helvetica Neue',Helvetica,Arial,sans-serif}
+*{box-sizing:border-box}html,body{margin:0;background:var(--ink);color:#fff;font-family:var(--sans)}
+button,input{font:inherit}[hidden]{display:none!important}
+a{color:var(--jam)}
+.mono{font-family:var(--mono);font-weight:700;letter-spacing:.06em;text-transform:uppercase}
+.wrap{max-width:1360px;margin:0 auto;padding:32px clamp(16px,3vw,40px) 80px}
+.top{display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap;font-size:12px;color:var(--g6)}
+.top a{text-decoration:none}
+h1{font-size:clamp(36px,5vw,64px);letter-spacing:-.045em;line-height:.95;margin:28px 0 8px}h1 em{font-style:normal;color:var(--jam)}
+.sub{color:var(--g6);font-size:16px;margin:0 0 28px;max-width:80ch;line-height:1.45}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:1px;background:var(--g2);border:1px solid var(--g2);margin-bottom:28px}
+.stat{background:var(--ink);padding:20px}.stat span{font-size:11px;color:var(--g6)}.stat b{display:block;font-family:var(--mono);font-size:40px;letter-spacing:-.04em;margin-top:8px}.stat.hi b{color:var(--jam)}.stat i{font-style:normal;font-size:13px;color:var(--g5)}
+.tabs{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:16px}
+.tabs button{cursor:pointer;padding:12px 16px;font-family:var(--mono);font-weight:700;font-size:12px;letter-spacing:.06em;border:1px solid var(--g3);background:transparent;color:#fff}
+.tabs button[aria-pressed=true]{background:var(--jam);border-color:var(--jam);color:#000}
+.bar{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin-bottom:14px}
+.bar input[type=text]{flex:1;min-width:220px;background:var(--g1);border:1px solid var(--g3);color:#fff;padding:12px;font-family:var(--mono);outline:none}.bar input:focus{border-color:var(--jam)}
+.bar label{display:flex;align-items:center;gap:8px;font-family:var(--mono);font-size:12px;color:var(--g6);cursor:pointer}
+.btn{cursor:pointer;background:var(--jam);color:#000;border:0;padding:12px 16px;font-family:var(--mono);font-weight:700;font-size:12px;letter-spacing:.06em;text-transform:uppercase}
+.btn.ghost{background:transparent;color:#fff;border:1px solid var(--g3)}.btn.ghost:hover{border-color:var(--jam);color:var(--jam)}
+.tw{overflow-x:auto;border:1px solid var(--g2)}
+table{width:100%;border-collapse:collapse;font-size:14px}
+th{text-align:left;font-family:var(--mono);font-size:11px;letter-spacing:.06em;color:var(--g6);padding:12px 14px;border-bottom:1px solid var(--g3);white-space:nowrap;background:#000}
+td{padding:12px 14px;border-bottom:1px solid var(--g2);vertical-align:top}
+td small{display:block;color:var(--g5);font-size:12px;margin-top:3px;line-height:1.35}
+.code{font-family:var(--mono);font-weight:700;font-size:14px;letter-spacing:.03em}
+.pill{display:inline-block;font-family:var(--mono);font-weight:700;font-size:10.5px;letter-spacing:.06em;padding:3px 7px;border:1px solid;white-space:nowrap}
+.p-on{color:var(--jam);border-color:var(--jam)}.p-off{color:var(--g5);border-color:var(--g3)}.p-red{color:var(--red);border-color:var(--red)}.p-gold{color:var(--gold);border-color:var(--gold)}
+.num{font-family:var(--mono);font-weight:700;white-space:nowrap}
+.muted{color:var(--g5)}
+tr.grp{cursor:pointer}tr.grp:hover td{background:#111}
+tr.grp td:first-child::before{content:'▸ ';color:var(--g5)}tr.grp.open td:first-child::before{content:'▾ ';color:var(--jam)}
+tr.det td{background:#0E0E0E;padding:0}
+.det-in{padding:6px 14px 14px 34px}
+.det-in table{font-size:13px;border:1px solid var(--g2)}
+.det-in th{background:#0B0A0A}
+.empty{padding:40px;text-align:center;color:var(--g5)}
+.note{font-size:13px;color:var(--g5);line-height:1.5;margin-top:14px;max-width:90ch}
+.signin{max-width:520px;margin:12vh auto;padding:0 20px;display:flex;flex-direction:column;gap:18px}
+.signin h1{margin:0;font-size:44px}.signin input{background:var(--g1);border:1px solid var(--g3);color:#fff;padding:14px;font-family:var(--mono);outline:none}
+.err{color:var(--red);font-family:var(--mono);font-size:13px}
+</style>
+</head>
+<body>
+<form class="signin" id="si" hidden>
+  <span class="mono" style="font-size:12px;color:var(--jam)">&gt; PARAMIJAM ADMIN</span>
+  <h1>Discount codes</h1>
+  <input id="k" type="password" placeholder="Admin key" autocomplete="current-password">
+  <button class="btn" type="submit">Sign in</button>
+  <span class="err" id="err"></span>
+</form>
+<div class="wrap" id="app" hidden>
+  <div class="top mono"><span>&gt; PARAMIJAM ADMIN · DISCOUNT CODES</span><span><a href="/admin/">← ALL ORDERS</a></span></div>
+  <h1>Discount <em>codes.</em></h1>
+  <p class="sub">Every promotion code in Stripe, what it does, and every Paramijam order that used one. Codes don’t stack with Drop pricing: checkout applies whichever discount is bigger.</p>
+  <div class="stats" id="stats"></div>
+  <div class="tabs"><button type="button" data-t="usage" aria-pressed="true">CODE USAGE</button><button type="button" data-t="all" aria-pressed="false">ALL CODES</button></div>
+  <div class="bar"><input type="text" id="q" placeholder="Search code, buyer, company, order ID"><label id="inactL"><input type="checkbox" id="inact"> SHOW INACTIVE CODES</label><button class="btn ghost" id="rf" type="button">Refresh</button><button class="btn" id="csv" type="button">Download CSV</button></div>
+  <div id="err2" class="err"></div>
+  <div class="tw" id="tbl"></div>
+  <p class="note" id="note"></p>
+</div>
+<script>
+(function () {
+  var API = 'https://paramijam-checkout.pages.dev', KEY = 'pj-admin-key';
+  var TN = { ga: 'GA', preferred: 'Preferred', vip: 'VIP', black: 'Black' };
+  var $ = function (id) { return document.getElementById(id); };
+  var esc = function (s) { return String(s == null ? '' : s).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); };
+  var money = function (n) { n = Number(n) || 0; return '$' + n.toLocaleString('en-US', { minimumFractionDigits: n % 1 ? 2 : 0, maximumFractionDigits: 2 }); };
+  var key = ''; try { key = localStorage.getItem(KEY) || ''; } catch (e) {}
+  var codes = [], drop = null, orders = [], tab = 'usage', q = '', inact = false, open = {};
+  function show() { $('si').hidden = !!key; $('app').hidden = !key; }
+  function day(t) { if (!t) return ''; var d = typeof t === 'number' ? new Date(t * (t < 1e12 ? 1000 : 1)) : new Date(t); return d.toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: d.getFullYear() !== new Date().getFullYear() ? 'numeric' : undefined }); }
+  function pname(a) { return ((a && a.first || '') + ' ' + (a && a.last || '')).trim(); }
+  function tierList(s) { return s.split(',').map(function (x) { return TN[x.trim()] || x.trim(); }).filter(Boolean); }
+  function joinAnd(a) { return a.length < 2 ? a.join('') : a.slice(0, -1).join(', ') + ' and ' + a[a.length - 1]; }
+
+  /* Plain-English description of what a code does (mirrors the worker's discount() rules). */
+  function what(c) {
+    var m = c.metadata || {}, cp = c.coupon || {}, tiers = m.tiers ? tierList(m.tiers) : [], tt = tiers.length ? joinAnd(tiers) + ' ' : '', s;
+    if (c.drop && drop) return 'Drop code: the same ' + drop.pct + '% off ' + joinAnd(drop.tiers.map(function (x) { return TN[x]; })) + ' as the automatic Drop pricing. Never Black.';
+    if (cp.percentOff) {
+      if (m.max_tickets) { var n = parseInt(m.max_tickets, 10); s = cp.percentOff + '% off ' + (n === 1 ? 'the most expensive ' + tt + 'ticket' : 'the ' + n + ' most expensive ' + tt + 'tickets'); }
+      else if (tiers.length) s = cp.percentOff + '% off every ' + tt + 'ticket';
+      else s = cp.percentOff + '% off the order';
+      if (cp.percentOff >= 100 && !m.max_tickets && !tiers.length) s = 'Free: 100% off the order';
+    } else if (cp.amountOff != null) {
+      if (m.per_ticket === 'true') s = money(cp.amountOff) + ' off every ' + tt + 'ticket';
+      else s = money(cp.amountOff) + ' off the order' + (tiers.length ? ' (' + joinAnd(tiers) + ' tickets only)' : '');
+    } else s = 'Unknown discount';
+    if (m.max_tickets && tiers.length && cp.percentOff == null) s += ' (' + joinAnd(tiers) + ' only)';
+    return s + '.';
+  }
+  function limits(c) {
+    var out = [], r = c.restrictions || {};
+    var max = c.maxRedemptions || (c.coupon && c.coupon.maxRedemptions);
+    if (max) out.push('Max ' + max + ' use' + (max === 1 ? '' : 's'));
+    if (c.expiresAt) out.push('Expires ' + day(c.expiresAt));
+    else if (c.coupon && c.coupon.redeemBy) out.push('Redeem by ' + day(c.coupon.redeemBy));
+    if (r.first_time_transaction) out.push('First purchase only');
+    if (r.minimum_amount) out.push('Min ' + money(r.minimum_amount / 100));
+    if (c.drop && drop) out.push('Ends ' + day(drop.ends));
+    return out;
+  }
+  function status(c) {
+    var max = c.maxRedemptions || (c.coupon && c.coupon.maxRedemptions), used = Math.max(c.timesRedeemed + c.localUses, usage(c.code).orders.length);
+    if (!c.active) return ['INACTIVE', 'p-off'];
+    if (c.coupon && !c.coupon.valid) return ['EXPIRED', 'p-off'];
+    if (c.expiresAt && c.expiresAt * 1000 < Date.now()) return ['EXPIRED', 'p-off'];
+    if (max && used >= max) return ['FULLY USED', 'p-gold'];
+    return ['ACTIVE', 'p-on'];
+  }
+  var useMap = {};
+  function buildUsage() {
+    useMap = {};
+    orders.forEach(function (o) {
+      var k = o.code ? String(o.code).toLowerCase() : (o.dropDiscount > 0 ? '__drop' : '');
+      if (!k) return;
+      (useMap[k] = useMap[k] || { orders: [] }).orders.push(o);
+    });
+    Object.keys(useMap).forEach(function (k) { useMap[k].orders.sort(function (a, b) { return String(b.paidAt || b.created).localeCompare(String(a.paidAt || a.created)); }); });
+  }
+  function usage(code) { return useMap[String(code || '').toLowerCase()] || { orders: [] }; }
+  function discOf(o) { return o.code ? (o.discount || 0) : (o.dropDiscount || 0); }
+  function tix(o) { var m = {}; o.attendees.forEach(function (a) { var t = TN[a.tier] || a.tier; m[t] = (m[t] || 0) + 1; }); return Object.keys(m).map(function (t) { return m[t] + ' × ' + t; }).join(', '); }
+  function match(o, t) { var b = o.attendees[o.buyer] || o.attendees[0] || {}; return [o.id, o.email, o.code, pname(b), b.company].concat(o.attendees.map(pname)).join(' ').toLowerCase().indexOf(t) >= 0; }
+
+  function render() {
+    var used = Object.keys(useMap).filter(function (k) { return k !== '__drop'; });
+    var codeOrders = orders.filter(function (o) { return o.code; }), totalDisc = codeOrders.reduce(function (s, o) { return s + (o.discount || 0); }, 0);
+    var active = codes.filter(function (c) { return status(c)[0] === 'ACTIVE'; }).length;
+    $('stats').innerHTML = [['hi', 'ACTIVE CODES', active, codes.length + ' in Stripe'], ['', 'CODES USED', used.length, 'At least one order'], ['', 'ORDERS WITH A CODE', codeOrders.length, codeOrders.reduce(function (s, o) { return s + o.attendees.length; }, 0) + ' tickets'], ['', 'CODE DISCOUNTS', money(totalDisc), 'Total taken off'], ['', 'DROP PRICING', (useMap.__drop || { orders: [] }).orders.length, 'Orders, no code']]
+      .map(function (s) { return '<div class="stat ' + s[0] + '"><span class="mono">' + s[1] + '</span><b>' + s[2] + '</b><i>' + s[3] + '</i></div>'; }).join('');
+    document.querySelectorAll('.tabs button').forEach(function (b) { b.setAttribute('aria-pressed', b.dataset.t === tab ? 'true' : 'false'); });
+    $('inactL').hidden = tab !== 'all';
+    var t = q.toLowerCase().trim();
+    if (tab === 'all') {
+      var list = codes.filter(function (c) { return (inact || c.active) && (!t || (c.code + ' ' + what(c) + ' ' + (c.coupon.name || '')).toLowerCase().indexOf(t) >= 0); })
+        .sort(function (a, b) { return (b.active - a.active) || (usage(b.code).orders.length - usage(a.code).orders.length) || String(a.code).localeCompare(b.code); });
+      $('tbl').innerHTML = '<table><thead><tr><th>CODE</th><th>STATUS</th><th>WHAT IT DOES</th><th>LIMITS</th><th>PARAMIJAM ORDERS</th><th>STRIPE REDEMPTIONS</th><th>CREATED</th></tr></thead><tbody>' +
+        (list.length ? list.map(function (c) {
+          var st = status(c), u = usage(c.code).orders.length, lim = limits(c);
+          return '<tr><td><span class="code">' + esc(c.code) + '</span>' + (c.coupon.name && c.coupon.name.toLowerCase() !== String(c.code).toLowerCase() ? '<small>' + esc(c.coupon.name) + '</small>' : '') + '</td>' +
+            '<td><span class="pill ' + st[1] + '">' + st[0] + '</span></td><td>' + esc(what(c)) + '</td>' +
+            '<td>' + (lim.length ? esc(lim.join(' · ')) : '<span class="muted">No limits</span>') + '</td>' +
+            '<td class="num">' + (u ? '<a href="#" data-goto="' + esc(c.code) + '">' + u + ' order' + (u === 1 ? '' : 's') + ' →</a>' : '<span class="muted">0</span>') + '</td>' +
+            '<td class="num">' + (c.timesRedeemed + c.localUses) + (c.maxRedemptions ? '<span class="muted"> / ' + c.maxRedemptions + '</span>' : '') + '</td><td class="muted" style="white-space:nowrap">' + day(c.created) + '</td></tr>';
+        }).join('') : '<tr><td colspan="7" class="empty">' + (codes.length ? 'No matches.' : 'No codes found in Stripe.') + '</td></tr>') + '</tbody></table>';
+      $('note').innerHTML = '“Paramijam orders” counts paid and invoiced orders on this site. “Stripe redemptions” is Stripe’s own count plus custom-rule uses we track, so it can differ (for example, invoiced or $0 orders).';
+    } else {
+      var keys = Object.keys(useMap).sort(function (a, b) { return useMap[b].orders.length - useMap[a].orders.length; });
+      var rows = keys.map(function (k) {
+        var os = useMap[k].orders.filter(function (o) { return !t || k.indexOf(t) >= 0 || match(o, t); });
+        if (!os.length) return '';
+        var c = codes.find(function (x) { return String(x.code).toLowerCase() === k; }), isDrop = k === '__drop';
+        var label = isDrop ? 'Drop pricing (no code)' : (c ? c.code : os[0].code), d = os.reduce(function (s, o) { return s + discOf(o); }, 0), n = os.reduce(function (s, o) { return s + o.attendees.length; }, 0);
+        var desc = isDrop ? 'Automatic Drop discount on GA, Preferred and VIP.' : c ? what(c) : 'Not found in Stripe (deleted or renamed).';
+        var isOpen = !!open[k] || !!t;
+        var det = '<tr class="det"' + (isOpen ? '' : ' hidden') + ' data-k="' + esc(k) + '"><td colspan="7"><div class="det-in"><table><thead><tr><th>ORDER</th><th>DATE</th><th>BUYER</th><th>TICKETS</th><th>ATTENDEES</th><th>SUBTOTAL</th><th>DISCOUNT</th><th>TOTAL</th><th>STATUS</th></tr></thead><tbody>' +
+          os.map(function (o) {
+            var b = o.attendees[o.buyer] || o.attendees[0] || {};
+            return '<tr><td class="code" style="font-size:12px">' + esc(o.id) + '</td><td class="muted" style="white-space:nowrap">' + day(o.paidAt || o.created) + '</td><td><b>' + esc(pname(b)) + '</b><small>' + esc(b.company || '') + '</small><small>' + esc(o.email || b.email || '') + '</small></td>' +
+              '<td style="white-space:nowrap">' + esc(tix(o)) + '</td><td>' + o.attendees.map(function (a) { return esc(pname(a) || '—') + ' <span class="muted">(' + (TN[a.tier] || a.tier) + ')</span>'; }).join('<br>') + '</td>' +
+              '<td class="num">' + money(o.subtotal) + '</td><td class="num" style="color:var(--jam)">−' + money(discOf(o)) + '</td><td class="num">' + money(o.total) + '</td>' +
+              '<td><span class="pill ' + (o.status === 'paid' ? 'p-on' : 'p-gold') + '">' + (o.status === 'paid' ? 'PAID' : 'INVOICED') + '</span></td></tr>';
+          }).join('') + '</tbody></table></div></td></tr>';
+        return '<tr class="grp' + (isOpen ? ' open' : '') + '" data-k="' + esc(k) + '"><td><span class="code">' + esc(label) + '</span></td><td>' + esc(desc) + '</td><td class="num">' + os.length + '</td><td class="num">' + n + '</td><td class="num" style="color:var(--jam)">−' + money(d) + '</td><td class="muted" style="white-space:nowrap">' + day(os[0].paidAt || os[0].created) + '</td><td>' + (c ? '<span class="pill ' + status(c)[1] + '">' + status(c)[0] + '</span>' : '') + '</td></tr>' + det;
+      }).join('');
+      $('tbl').innerHTML = '<table><thead><tr><th>CODE</th><th>WHAT IT DOES</th><th>ORDERS</th><th>TICKETS</th><th>TOTAL DISCOUNT</th><th>LAST USED</th><th>STATUS</th></tr></thead><tbody>' + (rows || '<tr><td colspan="7" class="empty">' + (orders.length ? 'No matches.' : 'No orders yet.') + '</td></tr>') + '</tbody></table>';
+      $('note').innerHTML = 'Click a code to see every order and ticket it was used on. Only paid and invoiced orders are counted. Comp tickets from sponsor codes show here too.';
+    }
+  }
+  async function load() {
+    $('err2').textContent = ''; $('tbl').innerHTML = '<div class="empty">Loading…</div>';
+    try {
+      var h = { headers: { 'X-Admin-Key': key }, cache: 'no-store' };
+      var rs = await Promise.all([fetch(API + '/admin/codes', h), fetch(API + '/admin/orders', h)]);
+      if (rs[0].status === 403 || rs[1].status === 403) { try { localStorage.removeItem(KEY); } catch (e) {} key = ''; $('err').textContent = "That key didn't work."; return show(); }
+      var o = await rs[1].json(); orders = o.orders || [];
+      if (rs[0].ok) { var c = await rs[0].json(); codes = c.codes || []; drop = c.drop || null; }
+      else { codes = []; $('err2').textContent = 'Couldn’t load codes from Stripe. The checkout worker may need the latest deploy. Usage below still works.'; }
+      buildUsage(); render();
+    } catch (e) { $('tbl').innerHTML = '<div class="empty">Couldn’t load. Check your connection and try Refresh.</div>'; }
+  }
+  function csv() {
+    var c = function (v) { v = String(v == null ? '' : v); return /[",\n]/.test(v) ? '"' + v.replace(/"/g, '""') + '"' : v; }, lines, name;
+    if (tab === 'all') { name = 'paramijam-discount-codes.csv'; lines = [['Code', 'Status', 'What it does', 'Limits', 'Paramijam orders', 'Stripe redemptions', 'Created']].concat(codes.map(function (x) { return [x.code, status(x)[0], what(x), limits(x).join(' · '), usage(x.code).orders.length, x.timesRedeemed + x.localUses, day(x.created)]; })); }
+    else { name = 'paramijam-code-usage.csv'; lines = [['Code', 'Order', 'Date', 'Buyer', 'Buyer email', 'Company', 'Tickets', 'Attendees', 'Subtotal', 'Discount', 'Total', 'Status']]; Object.keys(useMap).forEach(function (k) { useMap[k].orders.forEach(function (o) { var b = o.attendees[o.buyer] || o.attendees[0] || {}; lines.push([k === '__drop' ? 'Drop pricing' : o.code, o.id, day(o.paidAt || o.created), pname(b), o.email || b.email, b.company, tix(o), o.attendees.map(function (a) { return pname(a) + ' (' + (TN[a.tier] || a.tier) + ')'; }).join('; '), o.subtotal, discOf(o), o.total, o.status]); }); }); }
+    var a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([lines.map(function (l) { return l.map(c).join(','); }).join('\n')], { type: 'text/csv' })); a.download = name; a.click();
+  }
+  $('si').addEventListener('submit', function (e) { e.preventDefault(); var k = $('k').value.trim(); if (!k) return; key = k; try { localStorage.setItem(KEY, k); } catch (x) {} show(); load(); });
+  document.querySelector('.tabs').addEventListener('click', function (e) { var b = e.target.closest('button'); if (b) { tab = b.dataset.t; render(); } });
+  $('tbl').addEventListener('click', function (e) {
+    var g = e.target.closest('[data-goto]'); if (g) { e.preventDefault(); tab = 'usage'; open[String(g.dataset.goto).toLowerCase()] = true; render(); return; }
+    var r = e.target.closest('tr.grp'); if (r) { var k = r.dataset.k; open[k] = !open[k]; render(); }
+  });
+  $('q').addEventListener('input', function (e) { q = e.target.value; render(); });
+  $('inact').addEventListener('change', function (e) { inact = e.target.checked; render(); });
+  $('rf').addEventListener('click', load); $('csv').addEventListener('click', csv);
+  show(); if (key) load();
+})();
+</script>
+</body>
+</html>
