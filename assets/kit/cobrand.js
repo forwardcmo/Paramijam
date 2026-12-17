@@ -22,7 +22,7 @@
   var LEAD = {}, LAST = {}; POVS.forEach(function (g) { g[1].forEach(function (p) { LEAD[p[0]] = p[2]; LAST[p[0]] = p[3] || 'Paramijam.'; }); });
   var STYLES = [['midnight', 'Midnight'], ['jam', 'Jam green'], ['powder', 'Powder day']];
 
-  var st = { platform: ROOT.dataset.platform || '', pov: ROOT.dataset.pov || '', logo: null, logoName: '', code: ROOT.dataset.code || '', style: 'midnight' };
+  var st = { platform: ROOT.dataset.platform || '', pov: ROOT.dataset.pov || '', logo: null, logoName: '', logoLight: false, code: ROOT.dataset.code || '', style: 'midnight', person: null, session: '', copyBlock: ROOT.dataset.copy !== 'off' };
   var wmWhite = null, wmBlack = null, photo = null, assetsReady = null;
 
   /* ---------- styles ---------- */
@@ -71,7 +71,7 @@
       return;
     }
     var a = e.target.closest('[data-act]'); if (!a) return;
-    if (a.dataset.act === 'rmlogo') { st.logo = null; Q('.cb-logo').hidden = true; a.hidden = true; Q('input[type=file]').value = ''; }
+    if (a.dataset.act === 'rmlogo') { st.logo = null; st.logoLight = false; Q('.cb-logo').hidden = true; a.hidden = true; Q('input[type=file]').value = ''; }
     if (a.dataset.act === 'go') generate();
   });
   Q('input[type=file]').addEventListener('change', function (e) {
@@ -79,11 +79,12 @@
     if (!/^image\/(png|jpeg|svg\+xml|webp)$/.test(f.type)) { err('logo', 'Use a PNG, JPG, SVG or WebP file.'); return; }
     if (f.size > 8e6) { err('logo', 'That file is over 8 MB. Try a smaller version.'); return; }
     var r = new FileReader();
-    r.onload = function () { var im = new Image(); im.onload = function () { st.logo = im; st.logoName = f.name; var p = Q('.cb-logo'); p.src = r.result; p.hidden = false; Q('[data-act="rmlogo"]').hidden = false; if (!Q('.cb-out').hidden) render(); }; im.onerror = function () { err('logo', 'We couldn’t read that image. Try a PNG.'); }; im.src = r.result; };
+    r.onload = function () { var im = new Image(); im.onload = function () { st.logo = im; st.logoName = f.name; st.logoLight = isLight(im); var p = Q('.cb-logo'); p.src = r.result; p.style.background = st.logoLight ? '#141414' : '#fff'; p.hidden = false; Q('[data-act="rmlogo"]').hidden = false; if (!Q('.cb-out').hidden) render(); }; im.onerror = function () { err('logo', 'We couldn’t read that image. Try a PNG.'); }; im.src = r.result; };
     r.readAsDataURL(f);
   });
   Q('input[type=text]').addEventListener('input', function (e) { err('code', ''); var v = e.target.value.toUpperCase().replace(/[^A-Z0-9-]/g, ''); if (v !== e.target.value) e.target.value = v; st.code = v; });
 
+  function isLight(img) { try { var c = document.createElement('canvas'), n = 48; c.width = n; c.height = Math.max(1, Math.round(n * img.height / img.width)); var x = c.getContext('2d'); x.drawImage(img, 0, 0, c.width, c.height); var d = x.getImageData(0, 0, c.width, c.height).data, s = 0, k = 0; for (var i = 0; i < d.length; i += 4) { if (d[i + 3] > 128) { s += (d[i] * 0.299 + d[i + 1] * 0.587 + d[i + 2] * 0.114); k++; } } return k > 0 && s / k > 205; } catch (e) { return false; } }
   /* ---------- assets ---------- */
   function loadImg(src) { return new Promise(function (res, rej) { var i = new Image(); i.onload = function () { res(i); }; i.onerror = rej; i.src = src; }); }
   function svgImg(txt, color) {
@@ -135,7 +136,7 @@
   }
   function rr(ctx, x, y, w, h, r) { ctx.beginPath(); ctx.moveTo(x + r, y); ctx.arcTo(x + w, y, x + w, y + h, r); ctx.arcTo(x + w, y + h, x, y + h, r); ctx.arcTo(x, y + h, x, y, r); ctx.arcTo(x, y, x + w, y, r); ctx.closePath(); }
   // Paramijam wordmark × partner logo. Returns width used.
-  function lockup(ctx, x, y, h, dark, logo, align, maxW) {
+  function lockup(ctx, x, y, h, dark, logo, align, maxW, logoLight) {
     var wm = dark ? wmBlack : wmWhite, wmW = wm ? h * wm.width / wm.height : h * 5.2;
     var chipH = h * 1.75, chipW = 0, lw = 0, lh = 0;
     if (logo) { var pad = chipH * 0.16, ar = logo.width / logo.height; lh = chipH - pad * 2; lw = lh * ar; var maxLw = Math.min(chipH * 3.4, (maxW || 1e9) - wmW - h * 1.6) - pad * 2; if (lw > maxLw) { lw = maxLw; lh = lw / ar; } chipW = lw + pad * 2; }
@@ -145,15 +146,15 @@
     if (logo) {
       ctx.strokeStyle = dark ? '#000' : 'rgba(255,255,255,.75)'; ctx.lineWidth = Math.max(2, h * 0.07); var cx = sx + wmW + gap + xw / 2, d = xw / 2;
       ctx.beginPath(); ctx.moveTo(cx - d, cy - d); ctx.lineTo(cx + d, cy + d); ctx.moveTo(cx + d, cy - d); ctx.lineTo(cx - d, cy + d); ctx.stroke();
-      var kx = sx + wmW + gap * 2 + xw; ctx.fillStyle = '#fff'; rr(ctx, kx, y, chipW, chipH, chipH * 0.12); ctx.fill();
-      if (dark) { ctx.strokeStyle = '#000'; ctx.lineWidth = Math.max(2, h * 0.05); ctx.stroke(); }
+      var kx = sx + wmW + gap * 2 + xw; ctx.fillStyle = logoLight ? '#141414' : '#fff'; rr(ctx, kx, y, chipW, chipH, chipH * 0.12); ctx.fill();
+      if (dark || logoLight) { ctx.strokeStyle = logoLight && !dark ? 'rgba(255,255,255,.35)' : '#000'; ctx.lineWidth = Math.max(2, h * 0.05); ctx.stroke(); }
       ctx.drawImage(logo, kx + (chipW - lw) / 2, y + (chipH - lh) / 2, lw, lh);
     }
     return { w: total, h: chipH };
   }
   function grid(ctx, W, H, step, color) { ctx.strokeStyle = color; ctx.lineWidth = 1; ctx.beginPath(); for (var x = step; x < W; x += step) { ctx.moveTo(x + .5, 0); ctx.lineTo(x + .5, H); } for (var y = step; y < H; y += step) { ctx.moveTo(0, y + .5); ctx.lineTo(W, y + .5); } ctx.stroke(); }
   function cover(ctx, img, x, y, w, h, focusY) { var s = Math.max(w / img.width, h / img.height), iw = img.width * s, ih = img.height * s; ctx.drawImage(img, x + (w - iw) / 2, y + (h - ih) * (focusY == null ? 0.5 : focusY), iw, ih); }
-  function codeLine(code) { return code === DEFAULT_CODE ? '25% OFF ANY TICKET' : 'SAVE ON TICKETS WITH CODE'; }
+  function codeLine(code) { return /75$/.test(code) ? '75% OFF TICKETS WITH CODE' : /25$/.test(code) ? '25% OFF ANY TICKET' : 'SAVE ON TICKETS WITH CODE'; }
   // The green (or black) code block. Returns nothing; fills box.
   function codeBox(ctx, x, y, w, h, code, theme, vertical, qr) {
     var bg = theme === 'jam' ? INK : JAM, fg = theme === 'jam' ? JAM : '#000';
@@ -185,6 +186,23 @@
     for (var r = 0; r < n; r++) for (var c = 0; c < n; c++) if (qr.isDark(r, c)) ctx.fillRect(Math.floor(x + (c + q) * cell), Math.floor(y + (r + q) * cell), Math.ceil(cell), Math.ceil(cell));
   }
 
+  // Speaker / person row: round headshot + name + title. Returns {w, h}.
+  function personRow(ctx, x, y, size, pr, ink, sub, maxW) {
+    if (pr.img) { ctx.save(); ctx.beginPath(); ctx.arc(x + size / 2, y + size / 2, size / 2, 0, Math.PI * 2); ctx.closePath(); ctx.clip(); cover(ctx, pr.img, x, y, size, size, 0.25); ctx.restore();
+      ctx.strokeStyle = JAM; ctx.lineWidth = Math.max(3, size * 0.035); ctx.beginPath(); ctx.arc(x + size / 2, y + size / 2, size / 2, 0, Math.PI * 2); ctx.stroke(); }
+    var tx = x + (pr.img ? size * 1.18 : 0), tw = maxW - (tx - x), ns = size * 0.3, ts = size * 0.17;
+    ctx.textBaseline = 'alphabetic'; ctx.textAlign = 'left';
+    ctx.font = font(ns, 800); while (ns > 10 && ctx.measureText(pr.name).width > tw) { ns -= 1; ctx.font = font(ns, 800); }
+    ctx.fillStyle = ink; ctx.fillText(pr.name, tx, y + size * 0.47);
+    var line = [pr.title, pr.co].filter(Boolean).join(' · ');
+    ctx.font = font(ts, 700); var ll = wrap(ctx, line.split(' '), tw).slice(0, 2);
+    ctx.fillStyle = sub; ll.forEach(function (l, i) { ctx.fillText(l, tx, y + size * 0.47 + ts * 1.45 * (i + 1)); });
+    return { w: maxW, h: size };
+  }
+  function drawPersonOrLockup(ctx, x, y, h, dark, o, maxW, ink, sub) {
+    if (o.person) return personRow(ctx, x, y, h * 2.6, o.person, ink, sub, maxW);
+    return lockup(ctx, x, y, h, dark, o.logo, 'left', maxW, o.logoLight);
+  }
   function draw(cv, W, H, o) {
     var ctx = cv.getContext('2d'), th = o.style, dark = th === 'jam', ink = dark ? '#000' : '#fff', accent = dark ? '#000' : JAM, sub = dark ? 'rgba(0,0,0,.72)' : 'rgba(255,255,255,.78)';
     cv.width = W; cv.height = H;
@@ -195,7 +213,7 @@
     if (ar >= 2.6) { // ---------- banner (email header / signature)
       if (th === 'powder' && photo) { cover(ctx, photo, 0, 0, W, H, 0.35); ctx.fillStyle = 'rgba(11,10,10,.72)'; ctx.fillRect(0, 0, W, H); }
       var p = H * 0.14, cbW = Math.min(W * 0.32, H * 1.45), lx = p, avail = W - cbW - p * 3;
-      var lu = lockup(ctx, lx, p, H * 0.13, dark, o.logo, 'left', avail);
+      var lu = o.person ? personRow(ctx, lx, p, H * 0.3, o.person, ink, sub, avail) : lockup(ctx, lx, p, H * 0.13, dark, o.logo, 'left', avail, o.logoLight);
       var hd = fitHead(ctx, lead, avail, H - p * 2.6 - lu.h - H * 0.12, H * 0.3, 2, lastW);
       if (hd.lines.length > 1 && ctx.measureText(hd.lines.join(' ')).width < avail) hd.lines = [hd.lines.join(' ')];
       ctx.font = font(hd.size); var y2 = drawHead(ctx, hd, lx, p + lu.h + H * 0.07, accent, ink);
@@ -206,7 +224,7 @@
     if (ar > 1.25) { // ---------- landscape
       var pd = H * 0.09, colW = W * 0.62 - pd;
       if (th === 'powder' && photo) { cover(ctx, photo, 0, 0, W, H, 0.4); ctx.fillStyle = 'rgba(11,10,10,.62)'; ctx.fillRect(0, 0, W, H); }
-      lockup(ctx, pd, pd, H * 0.07, dark, o.logo, 'left', colW);
+      drawPersonOrLockup(ctx, pd, pd, H * 0.07, dark, o, colW, ink, sub);
       var hd2 = fitHead(ctx, lead, colW, H * 0.5, H * 0.17, 4, lastW), bottom = H - pd - H * 0.08;
       var hh = hd2.lines.length * hd2.size * 0.93; drawHead(ctx, hd2, pd, bottom - hh, accent, ink);
       ctx.font = font(H * 0.034, 700, true); ctx.fillStyle = sub; ctx.textBaseline = 'alphabetic'; spaced(ctx, DATES, pd, H - pd, H * 0.034, 0.06);
@@ -222,8 +240,9 @@
         ctx.fillStyle = 'rgba(11,10,10,.25)'; ctx.fillRect(0, 0, W, ph * 0.3);
       } else { cover(ctx, photo, 0, 0, W, H, 0.35); ctx.fillStyle = 'rgba(11,10,10,.66)'; ctx.fillRect(0, 0, W, H); }
     }
-    var lu2 = lockup(ctx, P, top, W * (isTall ? 0.07 : 0.065), dark, o.logo, 'left', W - P * 2);
-    if (!isTall || th !== 'powder') { ctx.font = font(W * 0.02, 700, true); ctx.fillStyle = sub; ctx.textBaseline = 'middle'; if (!o.logo) spaced(ctx, 'JAN 26–28, 2027', W - P, top + lu2.h / 2, W * 0.02, 0.06, 'right'); }
+    var lu2 = drawPersonOrLockup(ctx, P, top, W * (isTall ? 0.07 : 0.065), dark, o, W - P * 2, ink, sub);
+    if (o.person && wmWhite) { var wmI = dark ? wmBlack : wmWhite, wmH = W * 0.04; ctx.drawImage(wmI, W - P - wmH * wmI.width / wmI.height, top + lu2.h + W * 0.03, wmH * wmI.width / wmI.height, wmH); }
+    if (!isTall || th !== 'powder') { ctx.font = font(W * 0.02, 700, true); ctx.fillStyle = sub; ctx.textBaseline = 'middle'; if (!o.logo && !o.person) spaced(ctx, 'JAN 26–28, 2027', W - P, top + lu2.h / 2, W * 0.02, 0.06, 'right'); }
     var boxH = Math.min(W * 0.15, H * 0.12), boxY = H - P - boxH, tagS = W * 0.031;
     var tagY = boxY - W * 0.055, hdMaxH = (tagY - tagS * 1.6) - (top + lu2.h + W * 0.12);
     var hd3 = fitHead(ctx, lead, W - P * 2, Math.min(hdMaxH, isTall ? H * 0.34 : H * 0.42), W * (isTall ? 0.15 : 0.13), 4, lastW);
@@ -232,7 +251,8 @@
     spaced(ctx, '> ' + DATES, P, headY - W * 0.03, W * 0.022, 0.06);
     drawHead(ctx, hd3, P, headY, accent, ink);
     ctx.font = font(tagS, 700); ctx.fillStyle = sub; ctx.textBaseline = 'alphabetic'; ctx.textAlign = 'left';
-    ctx.fillText('Party like it’s 1999. Authorize like it’s 2027.', P, tagY);
+    var tagTxt = o.session ? 'Catch my session: ' + o.session : 'Party like it’s 1999. Authorize like it’s 2027.'; while (ctx.measureText(tagTxt).width > W - P * 2 && tagS > 10) { tagS -= 1; ctx.font = font(tagS, 700); }
+    ctx.fillText(tagTxt, P, tagY);
     codeBox(ctx, P, boxY, W - P * 2, boxH, code, th, false, o.qr);
   }
 
@@ -267,10 +287,13 @@
     'i-attend': { li: 'I’m heading to Paramijam, January 26–28 in Park City: ' + ABOUT + '. If you work on federal ATOs, come with me.', x: 'I’m going to #Paramijam in Park City, Jan 26–28. Who’s coming with me?', subj: 'Want to come to Paramijam with me? (Jan 26–28)', open: 'I’m going to Paramijam this January 26–28 in Park City, Utah, and I think you’d get a lot out of it.', close: 'Let me know if you’re in. It’s more fun with friends.' }
   };
   function winterOn() { return Date.now() < Date.parse('2026-12-22T00:00:00-07:00'); }
-  function copySet() {
-    var c = COPY[st.pov] || COPY['i-attend'], code = st.code || DEFAULT_CODE, def = code === DEFAULT_CODE;
-    var offer = def ? 'Use code ' + code + ' for 25% off any ticket' : 'Use code ' + code + ' to save on your ticket';
-    var shortOffer = def ? '25% off with code ' + code : 'Save with code ' + code;
+  function copySet(povArg, codeArg, sessionArg) {
+    var pov = povArg || st.pov, ses = sessionArg != null ? sessionArg : st.session;
+    var c = COPY[pov] || COPY['i-attend'], code = codeArg || st.code || DEFAULT_CODE, def = code === DEFAULT_CODE;
+    if (pov === 'i-speaker' && ses) { c = Object.assign({}, c, { li: c.li.replace('Come to my session,', 'Come to my session, “' + ses + '”,'), x: c.x.replace('Come say hi.', 'Catch my session: ' + ses + '.'), open: c.open + ' My session is “' + ses + '.”' }); }
+    var p75 = /75$/.test(code), p25 = /25$/.test(code);
+    var offer = p75 ? 'Use code ' + code + ' for 75% off GA, Preferred and VIP tickets' : p25 ? 'Use code ' + code + ' for 25% off any ticket' : 'Use code ' + code + ' to save on your ticket';
+    var shortOffer = p75 ? '75% off with code ' + code : p25 ? '25% off with code ' + code : 'Save with code ' + code;
     var winter = winterOn() ? '\n\nP.S. Preferred, VIP and Black tickets bought by December 21 include a free winter activity: skiing, snowboarding, bobsledding or snowmobiling (with Black).' : '';
     return [
       ['LinkedIn post', c.li + '\n\n' + offer + ' → https://www.paramijam.com\n\n#Paramijam @Paramify' + winter],
@@ -300,13 +323,38 @@
     gridEl.innerHTML = '';
     sizes.forEach(function (s) {
       var card = document.createElement('div'); card.className = 'cb-card';
-      var cv = document.createElement('canvas'); draw(cv, s[1], s[2], { pov: st.pov, logo: st.logo, code: st.code || DEFAULT_CODE, style: st.style, qr: qr });
+      var cv = document.createElement('canvas'); draw(cv, s[1], s[2], { person: st.person, session: st.session, logoLight: st.logoLight, pov: st.pov, logo: st.logo, code: st.code || DEFAULT_CODE, style: st.style, qr: qr });
       var meta = document.createElement('div'); meta.className = 'cb-meta';
       meta.innerHTML = '<span>' + s[0] + ' · ' + (s[3] || s[1] + '×' + s[2]) + '</span>';
       var dl = document.createElement('button'); dl.type = 'button'; dl.className = 'cb-dl'; dl.textContent = '↓ PNG';
       dl.onclick = function () { cv.toBlob(function (b) { var a = document.createElement('a'); a.href = URL_.createObjectURL(b); a.download = 'paramijam-' + slug(st.pov) + '-' + slug(s[0]) + '-' + st.style + '.png'; document.body.appendChild(a); a.click(); a.remove(); setTimeout(function () { URL_.revokeObjectURL(a.href); }, 4000); }, 'image/png'); try { if (window.gtag) gtag('event', 'cobrand_download', { platform: st.platform, pov: st.pov, style: st.style, custom_code: !!st.code, logo: !!st.logo }); } catch (x) {} };
       meta.appendChild(dl); card.appendChild(cv); card.appendChild(meta); gridEl.appendChild(card);
     });
-    renderCopy();
+    if (st.copyBlock) renderCopy(); else { var cbx = Q('.cb-copy'); if (cbx) cbx.hidden = true; }
   }
+  /* ---------- public API for kit pages ---------- */
+  function pick(name, val) { QA('.cb-opt[data-n="' + name + '"]').forEach(function (x) { x.setAttribute('aria-pressed', x.dataset.v === val ? 'true' : 'false'); }); }
+  window.PJCobrand = {
+    configure: function (o) {
+      o = o || {}; var jobs = [];
+      if ('pov' in o) { st.pov = o.pov || ''; pick('pov', st.pov); err('pov', ''); }
+      if ('platform' in o) { st.platform = o.platform || ''; pick('platform', st.platform); }
+      if ('code' in o) { st.code = (o.code || '').toUpperCase(); var ci = Q('input[type=text]'); if (ci) ci.value = st.code; }
+      if ('session' in o) st.session = o.session || '';
+      if ('copyBlock' in o) st.copyBlock = !!o.copyBlock;
+      if ('logoUrl' in o) {
+        st.logo = null; st.logoLight = false; var pv = Q('.cb-logo'), rm = Q('[data-act="rmlogo"]'); pv.hidden = true; rm.hidden = true;
+        if (o.logoUrl) jobs.push(loadImg(o.logoUrl).then(function (im) { st.logo = im; st.logoLight = isLight(im); pv.src = o.logoUrl; pv.hidden = false; pv.style.background = st.logoLight ? '#141414' : '#fff'; rm.hidden = false; }).catch(function () {}));
+      }
+      if ('person' in o) {
+        st.person = null;
+        if (o.person) { var pr = { name: o.person.name, title: o.person.title || '', co: o.person.co || '', img: null }; st.person = pr;
+          if (o.person.photo) jobs.push(loadImg(o.person.photo).then(function (im) { pr.img = im; }).catch(function () {})); }
+      }
+      return Promise.all(jobs).then(function () { if (!Q('.cb-out').hidden && st.platform && st.pov) return ready().then(render); });
+    },
+    copy: function (pov, code, session) { return copySet(pov, code, session); },
+    defaultCode: DEFAULT_CODE
+  };
+  document.dispatchEvent(new CustomEvent('pjcobrand:ready'));
 })();
