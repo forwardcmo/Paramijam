@@ -50,7 +50,7 @@ td.n{max-width:320px;color:var(--g6)}td small{display:block;color:var(--g5);font
   <p class="sub">Mon, Jan 25, 2027 · Park City. Venue depends on headcount.</p>
   <div class="stats" id="stats"></div>
   <div class="bar"><input id="q" placeholder="Search name, company, email, notes"><button class="btn ghost" id="rf" type="button">Refresh</button><button class="btn" id="csv" type="button">Download CSV</button></div>
-  <div class="tw"><table><thead><tr><th>#</th><th>NAME</th><th>COMPANY</th><th>EMAIL</th><th>PLUS ONE</th><th>DIETARY</th><th>NOTES</th><th>RSVP'D</th></tr></thead><tbody id="rows"></tbody></table></div>
+  <div class="tw"><table><thead><tr><th>#</th><th>NAME</th><th>COMPANY</th><th>EMAIL</th><th>RSVP</th><th>DIETARY</th><th>NOTES</th><th>RSVP'D</th></tr></thead><tbody id="rows"></tbody></table></div>
 </div>
 <script>
 (function () {
@@ -62,14 +62,15 @@ td.n{max-width:320px;color:var(--g6)}td small{display:block;color:var(--g5);font
   function show() { $('si').hidden = !!key; $('app').hidden = !key; }
   function when(t) { if (!t) return ''; var d = new Date(t); return d.toLocaleDateString('en-US', { month: 'short', day: 'numeric' }) + ' · ' + d.toLocaleTimeString('en-US', { hour: 'numeric', minute: '2-digit' }); }
   function render() {
-    var plus = list.filter(function (r) { return r.plusOne; }).length, diets = list.filter(function (r) { return r.diet; }).length + list.filter(function (r) { return r.plusOne && r.plusDiet; }).length;
-    var cos = new Set(list.map(function (r) { return (r.company || '').trim().toLowerCase(); }).filter(Boolean)).size;
-    $('stats').innerHTML = [['hi', 'TOTAL HEADCOUNT', list.length + plus, 'RSVPs + plus ones'], ['', 'RSVPS', list.length, ''], ['', 'PLUS ONES', plus, ''], ['', 'DIETARY NEEDS', diets, 'Guests with a note'], ['', 'COMPANIES', cos, '']]
+    var yes = list.filter(function (r) { return r.attending !== false; }), no = list.length - yes.length;
+    var plus = yes.filter(function (r) { return r.plusOne; }).length, diets = yes.filter(function (r) { return r.diet; }).length + yes.filter(function (r) { return r.plusOne && r.plusDiet; }).length;
+    var cos = new Set(yes.map(function (r) { return (r.company || '').trim().toLowerCase(); }).filter(Boolean)).size;
+    $('stats').innerHTML = [['hi', 'TOTAL HEADCOUNT', yes.length + plus, 'Coming + plus ones'], ['', 'COMING', yes.length, ''], ['', 'PLUS ONES', plus, ''], ['', 'CAN’T MAKE IT', no, 'Declined'], ['', 'DIETARY NEEDS', diets, 'Guests with a note'], ['', 'COMPANIES', cos, 'Coming']]
       .map(function (s) { return '<div class="stat ' + s[0] + '"><span class="mono">' + s[1] + '</span><b>' + s[2] + '</b><i>' + s[3] + '</i></div>'; }).join('');
-    var t = q.toLowerCase(), rows = list.filter(function (r) { return !t || [r.first, r.last, r.company, r.email, r.notes, r.diet, r.plusName].join(' ').toLowerCase().indexOf(t) >= 0; });
+    var t = q.toLowerCase(), rows = list.slice().sort(function (a, b) { return (a.attending === false) - (b.attending === false); }).filter(function (r) { return !t || [r.first, r.last, r.company, r.email, r.notes, r.diet, r.plusName].join(' ').toLowerCase().indexOf(t) >= 0; });
     $('rows').innerHTML = rows.length ? rows.map(function (r, i) {
       return '<tr><td class="mono" style="color:var(--g5)">' + (i + 1) + '</td><td><b>' + esc(r.first + ' ' + r.last) + '</b></td><td>' + esc(r.company) + '</td><td><a style="color:#fff" href="mailto:' + esc(r.email) + '">' + esc(r.email) + '</a></td>' +
-        '<td>' + (r.plusOne ? '<span class="tag">+1</span> ' + esc(r.plusName || '') : '<span style="color:var(--g5)">—</span>') + '</td>' +
+        '<td>' + (r.attending === false ? '<span class="tag" style="border-color:var(--red);color:var(--red)">CAN’T MAKE IT</span>' : r.plusOne ? '<span class="tag">+1</span> ' + esc(r.plusName || '') : '<span style="color:var(--g5)">—</span>') + '</td>' +
         '<td>' + (r.diet ? '<span class="diet">' + esc(r.diet) + '</span>' : '<span style="color:var(--g5)">—</span>') + (r.plusOne && r.plusDiet ? '<small>+1: ' + esc(r.plusDiet) + '</small>' : '') + '</td>' +
         '<td class="n">' + (esc(r.notes) || '<span style="color:var(--g5)">—</span>') + '</td><td style="white-space:nowrap;color:var(--g6)">' + when(r.created) + (r.updated && r.updated !== r.created ? '<small>Updated ' + when(r.updated) + '</small>' : '') + '</td></tr>';
     }).join('') : '<tr><td colspan="8" class="empty">' + (list.length ? 'No matches.' : 'No RSVPs yet.') + '</td></tr>';
@@ -83,7 +84,7 @@ td.n{max-width:320px;color:var(--g6)}td small{display:block;color:var(--g5);font
   }
   function csv() {
     var c = function (v) { v = String(v == null ? '' : v); return /[",\n]/.test(v) ? '"' + v.replace(/"/g, '""') + '"' : v; };
-    var lines = [['First', 'Last', 'Email', 'Company', 'Dietary', 'Plus one', 'Plus one name', 'Plus one dietary', 'Notes', 'RSVPd', 'Updated']].concat(list.map(function (r) { return [r.first, r.last, r.email, r.company, r.diet, r.plusOne ? 'Yes' : 'No', r.plusName, r.plusDiet, r.notes, r.created, r.updated]; }));
+    var lines = [['First', 'Last', 'Email', 'Company', 'Attending', 'Dietary', 'Plus one', 'Plus one name', 'Plus one dietary', 'Notes', 'RSVPd', 'Updated']].concat(list.map(function (r) { return [r.first, r.last, r.email, r.company, r.attending === false ? 'No' : 'Yes', r.diet, r.plusOne ? 'Yes' : 'No', r.plusName, r.plusDiet, r.notes, r.created, r.updated]; }));
     var a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([lines.map(function (l) { return l.map(c).join(','); }).join('\n')], { type: 'text/csv' })); a.download = 'paramijam-monday-dinner-rsvps.csv'; a.click();
   }
   $('si').addEventListener('submit', function (e) { e.preventDefault(); var k = $('k').value.trim(); if (!k) return; key = k; try { localStorage.setItem(KEY, k); } catch (x) {} show(); load(); });

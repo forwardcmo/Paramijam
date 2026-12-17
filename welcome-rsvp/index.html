@@ -42,6 +42,31 @@
 </div>
 <main id="main">
 <style>
+.dn-hero{min-height:clamp(480px,64vh,700px)}
+.dn-hero .pj-hero-img{background-size:cover;background-position:72% 50%;filter:none}
+.dn-shade{position:absolute;inset:0;background:linear-gradient(90deg,rgba(11,10,10,.94) 0%,rgba(11,10,10,.78) 38%,rgba(11,10,10,.25) 70%,rgba(11,10,10,.05) 100%),linear-gradient(180deg,rgba(11,10,10,0) 60%,#0B0A0A 100%)}
+.dn-hero .pj-wrap{position:relative;z-index:1;width:100%}
+.dn-hero .pj-lede{max-width:44ch}
+@media (max-width:760px){.dn-shade{background:linear-gradient(180deg,rgba(11,10,10,.55) 0%,rgba(11,10,10,.85) 55%,#0B0A0A 100%)}.dn-hero .pj-hero-img{background-position:70% 30%}}
+.dn-by{display:flex;align-items:center;gap:16px;flex-wrap:wrap;margin-top:28px}
+.dn-by span{font-family:var(--mono);font-weight:700;font-size:13px;letter-spacing:.08em;text-transform:uppercase;color:var(--jam)}
+.dn-by img{height:clamp(30px,3vw,42px);width:auto;display:block}
+.dn-hero .pj-h1{margin:0}
+.dn-hero .pj-lede{margin-top:clamp(14px,1.6vw,22px)}.dn-hero .pj-lede u{text-decoration-color:var(--jam);text-decoration-thickness:3px;text-underline-offset:6px}
+.dn-ask{border-bottom:1px solid #2A2A2A}
+.dn-intro{margin:0 0 clamp(26px,3vw,40px);max-width:58ch;font-size:clamp(19px,1.7vw,24px);line-height:1.4;font-weight:700;color:rgba(255,255,255,.82);letter-spacing:-.015em}
+.dn-ask-h{margin:0 0 22px}
+.dn-answers{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+@media (max-width:820px){.dn-answers{grid-template-columns:1fr}}
+.dn-ans{cursor:pointer;text-align:left;border:2px solid #343434;background:#0E0E0E;color:#fff;padding:clamp(22px,2.4vw,32px);display:flex;flex-direction:column;gap:8px;min-height:clamp(150px,14vw,190px);font:inherit;transition:border-color .15s,background .15s}
+.dn-ans i{font-style:normal;font-family:var(--mono);font-weight:700;font-size:13px;color:var(--jam);letter-spacing:.06em}
+.dn-ans b{font-size:clamp(26px,2.6vw,38px);letter-spacing:-.04em;line-height:1;margin-top:auto}
+.dn-ans span{font-family:var(--mono);font-weight:700;font-size:14px;letter-spacing:.06em;text-transform:uppercase;color:#BFBFBF}
+.dn-ans:hover{border-color:var(--jam)}
+.dn-ans[aria-pressed=true]{background:var(--jam);border-color:var(--jam);color:#000}.dn-ans[aria-pressed=true] i,.dn-ans[aria-pressed=true] span{color:#000}
+.dn-ans.no[aria-pressed=true]{background:#fff;border-color:#fff}
+.dn-pick{margin:12px 0 0;font-size:15px;color:#BFBFBF}.dn-pick b{color:#fff}
+.dn-decline{grid-template-columns:minmax(0,640px)!important;justify-content:center}.dn-decline>div:first-child{display:none}
 .dn-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.35fr);gap:clamp(32px,5vw,80px);align-items:start}
 @media (max-width:900px){.dn-grid{grid-template-columns:1fr}}
 .dn-facts{display:flex;flex-direction:column;border-top:2px solid #fff}
@@ -67,17 +92,27 @@
 .dn-done h3{margin:0;font-size:clamp(30px,3.4vw,46px);letter-spacing:-.04em;line-height:1}
 .dn-done p{margin:0;font-size:17px;line-height:1.5;color:rgba(255,255,255,.8)}
 .dn-form.sent .dn-fields{display:none}.dn-form.sent .dn-done{display:flex}
-</style><section class="pj-hero"><div class="pj-wrap">
-<div class="pj-hero-top pj-eyebrow"><span>&gt; Monday welcome dinner · By invitation</span><span>Park City, UT · Mon, Jan 25 · 7 PM</span></div>
-<h1 class="pj-h1">Dinner’s on us, <em>Monday night.</em></h1>
-<p class="pj-lede">Before Paramijam kicks off, join many of our speakers, ambassadors, sponsors, partners and Customer Advisory Board for a welcome dinner in Park City. Monday, January 25 at 7:00 PM.</p>
-</div></section><section class="pj-sec"><div class="pj-wrap dn-grid">
+</style><section class="pj-hero pj-hero-bg dn-hero"><div class="pj-hero-img" style="background-image:url(../assets/rsvp-dinner.jpg)" aria-hidden="true"></div><div class="dn-shade" aria-hidden="true"></div><div class="pj-wrap">
+<h1 class="pj-h1">Paramijam-<em>eve.</em></h1>
+<p class="pj-lede">Monday night. Invite only. And looks like <u>you</u> made the list.</p>
+<div class="dn-by"><span>Dinner sponsored by</span><img src="../assets/logos/a-lign.png" alt="A-LIGN"></div>
+</div></section>
+<section class="pj-sec dn-ask" id="dn-ask"><div class="pj-wrap">
+<p class="dn-intro">Before Paramijam kicks off, join many of our speakers, ambassadors, sponsors, partners and Customer Advisory Board for a welcome dinner in Park City. Monday, January 25 at 7:00 PM.</p>
+<h2 class="pj-h2 dn-ask-h">All you need to do is simply <em>RSVP.</em></h2>
+<div class="dn-answers" role="group" aria-label="Your RSVP">
+<button type="button" class="dn-ans" data-a="plus" aria-pressed="false"><i>A</i><b>I’ll be there!</b><span>With a +1</span></button>
+<button type="button" class="dn-ans" data-a="solo" aria-pressed="false"><i>B</i><b>I’ll be there!</b><span>No +1</span></button>
+<button type="button" class="dn-ans no" data-a="no" aria-pressed="false"><i>C</i><b>I can’t make it.</b><span>We’ll miss you</span></button>
+</div>
+</div></section>
+<section class="pj-sec" id="dn-rest" hidden><div class="pj-wrap dn-grid">
 <div><span class="pj-eyebrow">&gt; THE DETAILS</span><h2 class="pj-h2" style="margin:10px 0 26px">Pre-game party.</h2>
-<div class="dn-facts"><div class="dn-fact"><span>WHEN</span><div><b>Monday, January 25, 2027 · 7:00 PM</b><br>The night before Paramijam kicks off. Paramijam-Eve, if you will.</div></div><div class="dn-fact"><span>WHERE</span><div>Indoors at one of Park City’s most sought-after group-dinner reservations. Once all RSVP's are in, we'll send you the location.</div></div><div class="dn-fact"><span>WHO</span><div>Many of Paramijam's speakers, ambassadors, sponsors, partners and CAB members.</div></div><div class="dn-fact"><span>PLUS ONE</span><div>Welcome. Let us know below so we save them a seat.</div></div><div class="dn-fact"><span>RSVP</span><div>Please RSVP as soon as you can.</div></div></div><div class="dn-who"><i>SPEAKERS</i><i>AMBASSADORS</i><i>SPONSORS</i><i>PARTNERS</i><i>CAB MEMBERS</i></div>
+<div class="dn-facts"><div class="dn-fact"><span>SPONSOR</span><div><img src="../assets/logos/a-lign.png" alt="A-LIGN" style="height:30px;width:auto;display:block;margin:0 0 8px"><b>A-LIGN</b> is sponsoring this welcome dinner. Thank you, A-LIGN!</div></div><div class="dn-fact"><span>WHEN</span><div><b>Monday, January 25, 2027 · 7:00 PM</b><br>The night before Paramijam kicks off. Paramijam-Eve, if you will.</div></div><div class="dn-fact"><span>WHERE</span><div>Indoors at one of Park City’s most sought-after group-dinner reservations. Once all RSVP's are in, we'll send you the location.</div></div><div class="dn-fact"><span>WHO</span><div>Many of Paramijam's speakers, ambassadors, sponsors, partners and CAB members.</div></div><div class="dn-fact"><span>PLUS ONE</span><div>Welcome. Let us know below so we save them a seat.</div></div><div class="dn-fact"><span>RSVP</span><div>Please RSVP as soon as you can.</div></div></div><div class="dn-who"><i>SPEAKERS</i><i>AMBASSADORS</i><i>SPONSORS</i><i>PARTNERS</i><i>CAB MEMBERS</i></div>
 <p class="pj-p" style="margin-top:22px">Questions? Email <a href="mailto:paramijam@paramify.com">paramijam@paramify.com</a>.</p></div>
 <form class="dn-form" id="dn" novalidate>
 <div class="dn-fields" style="display:flex;flex-direction:column;gap:20px">
-  <div><span class="pj-eyebrow">&gt; RSVP</span><h2 class="pj-h2" style="margin-top:10px">Save your seat.</h2></div>
+  <div><span class="pj-eyebrow" id="dn-eb">&gt; RSVP</span><h2 class="pj-h2" style="margin-top:10px" id="dn-fh">Save your seat.</h2><p class="dn-pick">Your answer: <b id="dn-ans"></b> · <a href="#dn-ask" id="dn-change">Change</a></p></div>
   <div class="dn-row">
     <label><span>First name *</span><input type="text" name="first" autocomplete="given-name" required></label>
     <label><span>Last name *</span><input type="text" name="last" autocomplete="family-name" required></label>
@@ -86,16 +121,12 @@
     <label><span>Email *</span><input type="email" name="email" autocomplete="email" required></label>
     <label><span>Company *</span><input type="text" name="company" autocomplete="organization" required></label>
   </div>
-  <label><span>Food allergies or dietary requirements</span><input type="text" name="diet" placeholder="Optional, e.g. vegetarian, nut allergy"></label>
-  <div style="display:flex;flex-direction:column;gap:10px">
-    <span class="dn-q">Bringing a plus one? *</span>
-    <div class="dn-chips" id="dn-plus"><button type="button" data-v="no" aria-pressed="false">JUST ME</button><button type="button" data-v="yes" aria-pressed="false">YES, PLUS ONE</button></div>
-  </div>
+  <label class="dn-yes"><span>Food allergies or dietary requirements</span><input type="text" name="diet" placeholder="Optional, e.g. vegetarian, nut allergy"></label>
   <div class="dn-plus" id="dn-plusf">
     <label><span>Plus one’s name</span><input type="text" name="plusName" placeholder="Optional"></label>
     <label><span>Their allergies or dietary requirements</span><input type="text" name="plusDiet" placeholder="Optional"></label>
   </div>
-  <label><span>Anything else we should know?</span><textarea name="notes" placeholder="Optional notes for the team"></textarea></label>
+  <label><span id="dn-notes-l">Anything else we should know?</span><textarea name="notes" placeholder="Optional notes for the team"></textarea></label>
   <input class="dn-hp" type="text" name="hp" tabindex="-1" autocomplete="off" aria-hidden="true">
   <div class="dn-msg" id="dn-msg" role="alert"></div>
   <div><button class="pj-btn" type="submit" id="dn-go"><span class="pj-car">&gt;</span> RSVP FOR DINNER</button></div>
@@ -109,24 +140,50 @@
 </form>
 </div></section><script>
 (function(){
-  var f=document.getElementById('dn'),msg=document.getElementById('dn-msg'),go=document.getElementById('dn-go'),plus='',pf=document.getElementById('dn-plusf');
-  var bs=document.querySelectorAll('#dn-plus button');
-  bs.forEach(function(b){b.addEventListener('click',function(){plus=b.dataset.v;bs.forEach(function(x){x.setAttribute('aria-pressed',x===b?'true':'false')});pf.classList.toggle('on',plus==='yes');msg.textContent=''})});
-  document.getElementById('dn-again').addEventListener('click',function(e){e.preventDefault();f.classList.remove('sent');window.scrollTo(0,f.getBoundingClientRect().top+scrollY-90)});
+  var f=document.getElementById('dn'),msg=document.getElementById('dn-msg'),go=document.getElementById('dn-go'),pf=document.getElementById('dn-plusf'),rest=document.getElementById('dn-rest'),grid=rest.querySelector('.dn-grid'),ans='';
+  var LABEL={plus:'I’ll be there! (with a +1)',solo:'I’ll be there! (no +1)',no:'I can’t make it.'};
+  function btnTxt(){return ans==='no'?'SEND MY RSVP':'RSVP FOR DINNER'}
+  function pick(a){
+    ans=a;msg.textContent='';
+    document.querySelectorAll('.dn-ans').forEach(function(b){b.setAttribute('aria-pressed',b.dataset.a===a?'true':'false')});
+    var no=a==='no';rest.hidden=false;grid.classList.toggle('dn-decline',no);
+    pf.classList.toggle('on',a==='plus');
+    document.querySelectorAll('.dn-yes').forEach(function(el){el.style.display=no?'none':''});
+    document.getElementById('dn-ans').textContent=LABEL[a];
+    document.getElementById('dn-eb').innerHTML=no?'&gt; RSVP · NOT ATTENDING':'&gt; RSVP';
+    document.getElementById('dn-fh').textContent=no?'Sorry we’ll miss you.':(a==='plus'?'Save two seats.':'Save your seat.');
+    document.getElementById('dn-notes-l').textContent=no?'Want to pass along a note?':'Anything else we should know?';
+    go.innerHTML='<span class="pj-car">&gt;</span> '+btnTxt();
+    f.classList.remove('sent');
+    setTimeout(function(){window.scrollTo({top:f.getBoundingClientRect().top+scrollY-90,behavior:'smooth'})},60);
+    try{if(window.gtag)gtag('event','dinner_rsvp_choice',{answer:a})}catch(x){}
+  }
+  document.querySelectorAll('.dn-ans').forEach(function(b){b.addEventListener('click',function(){pick(b.dataset.a)})});
+  document.getElementById('dn-change').addEventListener('click',function(e){e.preventDefault();document.getElementById('dn-ask').scrollIntoView({behavior:'smooth'})});
+  document.getElementById('dn-again').addEventListener('click',function(e){e.preventDefault();f.classList.remove('sent');document.getElementById('dn-ask').scrollIntoView({behavior:'smooth'})});
   f.addEventListener('submit',async function(e){
     e.preventDefault();var d={};new FormData(f).forEach(function(v,k){d[k]=String(v).trim()});
+    if(!ans){msg.textContent='> Pick your answer above first.';document.getElementById('dn-ask').scrollIntoView({behavior:'smooth'});return}
     if(!d.first||!d.last||!d.company||!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(d.email)){msg.textContent='> Add your name, a valid email and your company.';return}
-    if(!plus){msg.textContent='> Let us know if you’re bringing a plus one.';return}
-    d.plusOne=plus==='yes';msg.textContent='';go.disabled=true;go.textContent='ONE SEC…';
+    d.attending=ans!=='no';d.plusOne=ans==='plus';if(!d.attending){d.diet='';d.plusName='';d.plusDiet=''}
+    msg.textContent='';go.disabled=true;go.textContent='ONE SEC…';
     try{
       var r=await fetch('https://paramijam-checkout.pages.dev/rsvp',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(d)});var j={};try{j=await r.json()}catch(x){}
       if(!r.ok)throw new Error(j.error||'');
-      document.getElementById('dn-done-h').textContent=j.updated?'RSVP updated.':'See you Monday night, '+d.first+'.';
-      document.getElementById('dn-done-p').textContent='Dinner is at 7:00 PM on Monday, January 25'+(d.plusOne?', and we’ve saved a seat for your plus one':'')+'. We’ll email the venue and details once it’s booked.';
+      var done=f.querySelector('.dn-done .pj-eyebrow');
+      if(d.attending){
+        done.innerHTML='&gt; YOU’RE ON THE LIST';
+        document.getElementById('dn-done-h').textContent=j.updated?'RSVP updated.':'See you Monday night, '+d.first+'.';
+        document.getElementById('dn-done-p').textContent='Dinner is at 7:00 PM on Monday, January 25'+(d.plusOne?', and we’ve saved a seat for your plus one':'')+'. We’ll email the venue and details once it’s booked. Dinner is sponsored by A-LIGN.';
+      } else {
+        done.innerHTML='&gt; THANKS FOR LETTING US KNOW';
+        document.getElementById('dn-done-h').textContent='We’ll miss you, '+d.first+'.';
+        document.getElementById('dn-done-p').textContent='Thanks for the heads up. If your plans change, come back and update your RSVP. We’d love to see you there.';
+      }
       f.classList.add('sent');window.scrollTo(0,f.getBoundingClientRect().top+scrollY-90);
-      try{if(window.gtag)gtag('event','dinner_rsvp',{plus_one:d.plusOne})}catch(x){}
+      try{if(window.gtag)gtag('event','dinner_rsvp',{answer:ans})}catch(x){}
     }catch(err){msg.textContent='> '+(err.message||'Something went wrong. Try again, or email paramijam@paramify.com.')}
-    go.disabled=false;go.innerHTML='<span class="pj-car">&gt;</span> RSVP FOR DINNER';
+    go.disabled=false;go.innerHTML='<span class="pj-car">&gt;</span> '+btnTxt();
   });
 })();
 </script>
