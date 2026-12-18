@@ -456,7 +456,7 @@ class Component extends DCLogic {
     const cap = d ? d.cap || 100 : 100, sold = d ? d.sold || 0 : 0, left = d ? (d.left ?? cap - sold) : cap;
     const dropName = d && d.drop ? d.drop.replace(/^drop/i, 'DROP ') : 'DROP';
     const stats = [
-      { label: dropName + ' LEFT', value: String(left), sub: sold + ' of ' + cap + ' claimed in this drop', bg: left === 0 ? '#FF273B' : '#20FC8F', fg: '#000000', labelColor: '#000000', subColor: '#000000' },
+      { label: dropName + ' LEFT', value: String(left), sub: sold + ' of ' + cap + ' claimed in this drop', bg: '#20FC8F', fg: '#000000', labelColor: '#000000', subColor: '#000000' },
       { label: 'PUBLIC TICKETS', value: String(counted), sub: 'Bought through the public checkout', bg: '#0B0A0A', fg: '#FFFFFF', labelColor: '#BFBFBF', subColor: '#8C8C8C' },
       { label: 'ADVISORY TICKETS', value: String(advTix), sub: "CAB + Club 7739. Don't count toward the drop", bg: '#0B0A0A', fg: '#FFFFFF', labelColor: '#BFBFBF', subColor: '#8C8C8C' },
       { label: 'ORDERS', value: String(orders.length), sub: money(revenue) + ' paid · ' + money(invoicedAmt) + ' invoiced', bg: '#0B0A0A', fg: '#FFFFFF', labelColor: '#BFBFBF', subColor: '#8C8C8C' },
