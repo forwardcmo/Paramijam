@@ -34,7 +34,7 @@ section[id]{scroll-margin-top:72px}
 .adm-tool b{width:18px;height:18px;display:grid;place-items:center;background:#20FC8F;color:#000;font-size:11px}
 .adm-tool span{color:#5FAF85}
 .adm-tool:hover{background:#20FC8F;color:#000;border-color:#20FC8F}.adm-tool:hover b{background:#000;color:#20FC8F}.adm-tool:hover span{color:#000}
-#overview,#by-day,#reps,#customers,#attendees{scroll-margin-top:140px}
+#overview,#by-day,#reps,#customers,#attendees,#cancelled{scroll-margin-top:140px}
 </style>
 </helmet>
 
@@ -53,7 +53,7 @@ section[id]{scroll-margin-top:72px}
       <sc-if value="{{ canSignOut }}"><button onClick="{{ signOut }}" style="cursor:pointer;background:transparent;border:0;color:#8C8C8C;font-family:'IBM Plex Mono',monospace;font-weight:700;font-size:11px;letter-spacing:.06em" style-hover="color:#FF273B">SIGN OUT</button></sc-if>
     </div>
   </div>
-<sc-if value="{{ authed }}"><nav class="adm-nav" aria-label="Admin"><div class="adm-in"><div class="adm-grp"><span class="adm-lbl">ON THIS PAGE</span><a class="adm-sec" href="#overview"><i>01</i>Overview</a><a class="adm-sec" href="#by-day"><i>02</i>By day + gifts</a><a class="adm-sec" href="#reps"><i>03</i>AE + SDR invites</a><a class="adm-sec" href="#customers"><i>04</i>Customers (CS)</a><a class="adm-sec" href="#attendees"><i>05</i>Attendees</a></div><div class="adm-grp"><span class="adm-lbl">TOOLS</span><a class="adm-tool" href="/admin/reconcile/"><b>✓</b>Reconciliation <span>↗</span></a><a class="adm-tool" href="/admin/sdr/"><b>▣</b>SDR spiff TV <span>↗</span></a><a class="adm-tool" href="/admin/dinner/"><b>◉</b>Dinner RSVPs <span>↗</span></a><a class="adm-tool" href="/admin/codes/"><b>%</b>Discount codes <span>↗</span></a><a class="adm-tool" href="/kit/"><b>✦</b>Media kit <span>↗</span></a></div></div></nav></sc-if>
+<sc-if value="{{ authed }}"><nav class="adm-nav" aria-label="Admin"><div class="adm-in"><div class="adm-grp"><span class="adm-lbl">ON THIS PAGE</span><a class="adm-sec" href="#overview"><i>01</i>Overview</a><a class="adm-sec" href="#by-day"><i>02</i>By day + gifts</a><a class="adm-sec" href="#reps"><i>03</i>AE + SDR invites</a><a class="adm-sec" href="#customers"><i>04</i>Customers (CS)</a><a class="adm-sec" href="#attendees"><i>05</i>Attendees</a><a class="adm-sec" href="#cancelled"><i>06</i>Cancelled</a></div><div class="adm-grp"><span class="adm-lbl">TOOLS</span><a class="adm-tool" href="/admin/reconcile/"><b>✓</b>Reconciliation <span>↗</span></a><a class="adm-tool" href="/admin/sdr/"><b>▣</b>SDR spiff TV <span>↗</span></a><a class="adm-tool" href="/admin/dinner/"><b>◉</b>Dinner RSVPs <span>↗</span></a><a class="adm-tool" href="/admin/codes/"><b>%</b>Discount codes <span>↗</span></a><a class="adm-tool" href="/kit/"><b>✦</b>Media kit <span>↗</span></a></div></div></nav></sc-if>
 </header>
 
 <sc-if value="{{ needKey }}" hint-placeholder-val="{{ false }}">
@@ -323,13 +323,45 @@ section[id]{scroll-margin-top:72px}
               <td style="padding:12px 14px;color:#BFBFBF">{{ r.know }}</td>
               <td style="padding:12px 14px;color:#BFBFBF">{{ r.rep }}</td>
               <td style="padding:12px 14px;font-family:'IBM Plex Mono',monospace;font-size:12px;color:#BFBFBF">{{ r.order }}</td>
-              <td style="padding:12px 14px"><button onClick="{{ r.editLink }}" style="cursor:pointer;background:transparent;border:1px solid #343434;color:#FFFFFF;padding:6px 10px;font-family:'IBM Plex Mono',monospace;font-weight:700;font-size:10.5px;letter-spacing:.06em;white-space:nowrap" style-hover="border-color:#20FC8F;color:#20FC8F">EDIT LINK</button></td>
+              <td style="padding:12px 14px"><div style="display:flex;gap:6px"><button onClick="{{ r.editLink }}" style="cursor:pointer;background:transparent;border:1px solid #343434;color:#FFFFFF;padding:6px 10px;font-family:'IBM Plex Mono',monospace;font-weight:700;font-size:10.5px;letter-spacing:.06em;white-space:nowrap" style-hover="border-color:#20FC8F;color:#20FC8F">EDIT LINK</button><button onClick="{{ r.cancel }}" style="cursor:pointer;background:transparent;border:1px solid #343434;color:#BFBFBF;padding:6px 10px;font-family:'IBM Plex Mono',monospace;font-weight:700;font-size:10.5px;letter-spacing:.06em;white-space:nowrap" style-hover="border-color:#FF273B;color:#FF273B">CANCEL</button></div></td>
             </tr>
           </sc-for>
         </tbody>
       </table>
     </div>
   </section>
+
+  <section id="cancelled" style="display:flex;flex-direction:column;gap:14px">
+    <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:baseline;gap:8px 20px"><h2 style="margin:0;font-weight:700;font-size:clamp(24px,2.4vw,34px);letter-spacing:-.03em">Cancelled <span style="color:#8C8C8C">{{ cxCount }}</span></h2><span style="font-family:'IBM Plex Mono',monospace;font-weight:700;font-size:12px;letter-spacing:.04em;color:#8C8C8C">Not counted anywhere else on this page</span></div>
+    <sc-if value="{{ noCancelled }}"><span style="font-size:14px;color:#8C8C8C">No cancellations yet. Use CANCEL on any attendee below to cancel a ticket or a whole order.</span></sc-if>
+    <div style="overflow-x:auto;border:1px solid #2A2A2A;display:{{ cxListDisplay }}">
+      <table style="width:100%;min-width:900px;border-collapse:collapse;font-size:14px;line-height:1.35">
+        <thead><tr style="text-align:left;font-family:'IBM Plex Mono',monospace;font-weight:700;font-size:11px;letter-spacing:.06em;color:#8C8C8C;background:#000000"><th style="padding:12px 14px">WHEN</th><th style="padding:12px 14px">ORDER</th><th style="padding:12px 14px">CANCELLED</th><th style="padding:12px 14px">STRIPE</th><th style="padding:12px 14px">EMAIL</th></tr></thead>
+        <tbody><sc-for list="{{ cxRows }}" as="c"><tr style="border-top:1px solid #1F1F1F;vertical-align:top">
+          <td style="padding:12px 14px;font-family:'IBM Plex Mono',monospace;font-size:12px;color:#BFBFBF;white-space:nowrap">{{ c.when }}</td>
+          <td style="padding:12px 14px;font-family:'IBM Plex Mono',monospace;font-size:12px"><div>{{ c.order }}</div><div style="color:#8C8C8C">{{ c.scope }}</div></td>
+          <td style="padding:12px 14px"><div style="font-weight:700">{{ c.names }}</div><div style="color:#8C8C8C;font-size:13px">{{ c.buyer }}</div></td>
+          <td style="padding:12px 14px;color:#E9E9E9">{{ c.money }}</td>
+          <td style="padding:12px 14px;font-family:'IBM Plex Mono',monospace;font-size:12px;color:{{ c.emailColor }}">{{ c.email }}</td>
+        </tr></sc-for></tbody>
+      </table>
+    </div>
+  </section>
+
+  <div role="dialog" aria-modal="true" aria-label="Cancel tickets" style="display:{{ cxDisplay }};position:fixed;inset:0;z-index:100;background:rgba(0,0,0,.78);align-items:flex-start;justify-content:center;padding:clamp(16px,6vh,72px) 16px;overflow-y:auto">
+    <div style="width:100%;max-width:620px;background:#0B0A0A;border:1px solid #343434;border-top:3px solid #FF273B;display:flex;flex-direction:column;gap:18px;padding:clamp(20px,3vw,32px)">
+      <div style="display:flex;justify-content:space-between;align-items:flex-start;gap:16px"><div style="display:flex;flex-direction:column;gap:6px"><span style="font-family:'IBM Plex Mono',monospace;font-weight:700;font-size:12px;letter-spacing:.06em;color:#FF273B">&gt; CANCEL TICKETS · {{ cxOrder }}</span><span style="font-weight:700;font-size:clamp(22px,2.4vw,30px);letter-spacing:-.03em;line-height:1.1">{{ cxTitle }}</span><span style="color:#8C8C8C;font-size:14px">{{ cxSub }}</span></div><button onClick="{{ cxClose }}" aria-label="Close" style="cursor:pointer;background:transparent;border:1px solid #343434;color:#FFFFFF;width:36px;height:36px;font-size:18px;flex:none" style-hover="border-color:#FFFFFF">×</button></div>
+      <div style="display:{{ cxFormDisplay }};flex-direction:column;gap:18px">
+        <div style="display:flex;flex-direction:column;gap:8px"><div style="display:flex;justify-content:space-between;align-items:baseline;gap:12px"><span style="font-family:'IBM Plex Mono',monospace;font-weight:700;font-size:11px;letter-spacing:.06em;color:#8C8C8C">WHICH TICKETS?</span><button onClick="{{ cxAll }}" style="cursor:pointer;background:transparent;border:0;color:#20FC8F;font-family:'IBM Plex Mono',monospace;font-weight:700;font-size:11px;letter-spacing:.06em;text-decoration:underline">{{ cxAllLabel }}</button></div>
+          <sc-for list="{{ cxTix }}" as="t"><button onClick="{{ t.toggle }}" style="cursor:pointer;display:flex;align-items:center;gap:10px;text-align:left;background:{{ t.bg }};border:1px solid {{ t.border }};color:#FFFFFF;padding:12px 14px;font-size:15px"><span style="font-family:'IBM Plex Mono',monospace;font-weight:700;font-size:13px;color:{{ t.mark }}">{{ t.box }}</span><span style="flex:1"><b>{{ t.name }}</b> <span style="color:#8C8C8C">{{ t.sub }}</span></span></button></sc-for></div>
+        <button onClick="{{ cxMail.toggle }}" style="cursor:pointer;display:flex;align-items:center;gap:10px;text-align:left;background:{{ cxMail.bg }};border:1px solid {{ cxMail.border }};color:#FFFFFF;padding:12px 14px;font-size:15px"><span style="font-family:'IBM Plex Mono',monospace;font-weight:700;font-size:13px;color:{{ cxMail.mark }}">{{ cxMail.box }}</span><span style="flex:1"><b>{{ cxMail.name }}</b> <span style="color:#8C8C8C">{{ cxMail.sub }}</span></span></button>
+        <div style="display:flex;flex-direction:column;gap:10px;border:1px solid #2A2A2A;background:#000000;padding:16px 18px"><span style="font-family:'IBM Plex Mono',monospace;font-weight:700;font-size:11px;letter-spacing:.06em;color:#20FC8F">WHAT WILL HAPPEN</span><span style="display:{{ cxLoadingDisplay }};color:#8C8C8C;font-size:14px">Checking Stripe…</span><sc-for list="{{ cxPlan }}" as="l"><div style="display:flex;gap:10px;font-size:15px;line-height:1.45;color:#E9E9E9"><span style="color:#20FC8F;font-family:'IBM Plex Mono',monospace">&gt;</span><span>{{ l }}</span></div></sc-for></div>
+        <span style="display:{{ cxErrDisplay }};font-family:'IBM Plex Mono',monospace;font-weight:700;font-size:13px;line-height:1.5;color:#FF273B">&gt; {{ cxErr }}</span>
+        <div style="display:flex;flex-wrap:wrap;justify-content:flex-end;gap:10px"><button onClick="{{ cxClose }}" style="cursor:pointer;background:transparent;border:1px solid #343434;color:#FFFFFF;padding:14px 18px;font-family:'IBM Plex Mono',monospace;font-weight:700;font-size:13px;letter-spacing:.04em" style-hover="border-color:#FFFFFF">KEEP TICKETS</button><button onClick="{{ cxGo }}" disabled="{{ cxBusy }}" style="cursor:pointer;background:#FF273B;border:1px solid #FF273B;color:#FFFFFF;padding:14px 18px;font-family:'IBM Plex Mono',monospace;font-weight:700;font-size:13px;letter-spacing:.04em;opacity:{{ cxGoOpacity }}">{{ cxGoLabel }}</button></div>
+      </div>
+      <div style="display:{{ cxDoneDisplay }};flex-direction:column;gap:14px"><div style="border:1px solid #1E5C3E;background:#0D1F16;padding:16px 18px;display:flex;flex-direction:column;gap:8px"><span style="font-family:'IBM Plex Mono',monospace;font-weight:700;font-size:12px;letter-spacing:.06em;color:#20FC8F">✓ DONE</span><sc-for list="{{ cxDoneLines }}" as="l"><span style="font-size:15px;line-height:1.45;color:#E9E9E9">{{ l }}</span></sc-for></div><button onClick="{{ cxClose }}" style="align-self:flex-end;cursor:pointer;background:#20FC8F;border:0;color:#000000;padding:14px 18px;font-family:'IBM Plex Mono',monospace;font-weight:700;font-size:13px;letter-spacing:.04em">CLOSE</button></div>
+    </div>
+  </div>
 
 </main>
 </sc-if>
@@ -349,6 +381,7 @@ const CUSTOMER_KNOW = ['Current Customer', 'Previous Customer', 'Partner (Club 7
 const TIERS = [['ga', 'General Admission'], ['preferred', 'Preferred'], ['vip', 'VIP'], ['black', 'Black']];
 const WS = { 'class-a': 'Class A ready submission package', evidence: 'GRC evidence script automation', gap: 'Gap assessments', rev5: 'FedRAMP Rev5 to 20x advisory', automate: 'Automate up to 90% of a Paramify instance', na: 'N/A' };
 const money = n => '$' + Math.round(n || 0).toLocaleString('en-US');
+const money2 = n => '$' + Number(n || 0).toLocaleString('en-US', { minimumFractionDigits: Number(n || 0) % 1 ? 2 : 0, maximumFractionDigits: 2 });
 const hasPicks = a => !!a.wType && Array.isArray(a.ws) && a.ws.length > 0;
 const winterText = a => !a.wType ? 'Pending' : a.wType === 'none' ? 'None' : a.wType === 'ski' ? (a.sport === 'board' ? 'Snowboard' : 'Ski') + (a.lesson === 'yes' ? ' + lesson' : '') + (a.equip === 'yes' ? ' + gear' : '') : 'Tue ' + a.tue + ' / Wed ' + a.wed;
 /* Same credit rules as the SDR Spiff page: a manager's manual credit wins; 'none' clears SDR credit (an AE referral still counts). */
@@ -421,6 +454,48 @@ class Component extends DCLogic {
       const b = o.attendees[o.buyer] || o.attendees[0] || {};
       this.setState({ editMsg: who ? (copied ? 'COPIED. ' : '') + 'Send this to ' + (pname(who) || 'ticket ' + (i + 1)) + (who.email ? ' (' + who.email + ')' : '') + '. It opens straight to their ticket on order ' + o.id + ' (others on the order can still be reached with the Jump to ticket buttons): ' + url : (copied ? 'COPIED. ' : '') + 'Send this to ' + (pname(b) || 'the buyer') + ' (' + (b.email || '') + '). It edits every ticket on order ' + o.id + ': ' + url });
     } catch (e) { this.setState({ editMsg: "Couldn't make the link (" + e.message + '). The checkout worker may need the latest deploy.' }); }
+  }
+
+  /* ---------- Cancel tickets ---------- */
+  openCancel(o, i) { this.setState({ cx: { o, sel: [i], email: true, plan: null, err: '', busy: false, loading: true, done: null } }, () => this.cxPreview()); }
+  cxSet(patch, preview) { this.setState(s => ({ cx: s.cx ? { ...s.cx, ...patch } : null }), () => { if (preview) this.cxPreview(); }); }
+  async cxCall(dryRun) {
+    const cx = this.state.cx, o = cx.o, all = cx.sel.length === o.attendees.length;
+    if (this.props.demo) {
+      const who = cx.sel.map(i => pname(o.attendees[i]) || 'Ticket ' + (i + 1));
+      const base = o.status === 'paid' ? (o.paidTotal ?? o.total ?? 0) : (o.amountDue ?? o.total ?? 0), part = all ? base : Math.round(base * cx.sel.length / o.attendees.length * 100) / 100;
+      const lines = [(all ? 'Cancel the whole order: ' : 'Cancel ' + cx.sel.length + ' of ' + o.attendees.length + ' tickets: ') + who.join(', ') + '.', o.status === 'paid' ? 'Refund ' + money2(part) + ' to the card or bank account that paid.' : 'Void the Stripe invoice (' + money2(base) + ' due). Reminders and collections stop.'];
+      if (!all && o.status !== 'paid') lines.push('Send the buyer a new invoice for ' + money2(base - part) + ' covering the tickets that stay.');
+      lines.push(o.source === 'advisory' ? 'No drop seat to give back (advisory orders don’t count toward a drop).' : 'Give ' + cx.sel.length + (cx.sel.length === 1 ? ' seat' : ' seats') + ' back to the drop.', cx.email ? 'Email a cancellation confirmation to ' + (o.email || 'the buyer') + '.' : 'Don’t send an email.');
+      return dryRun ? { plan: { lines } } : { ok: true, done: { action: o.status === 'paid' ? 'refund' : 'void', amount: part }, emailed: cx.email, plan: { lines } };
+    }
+    const r = await fetch(this.api() + '/admin/cancel', { method: 'POST', headers: { 'Content-Type': 'application/json', 'X-Admin-Key': this.state.key }, body: JSON.stringify({ id: o.id, tickets: cx.sel, all, email: cx.email, dryRun }) });
+    let j = {}; try { j = await r.json(); } catch (e) {}
+    if (r.status === 404 && (!j.error || j.error === 'not found')) throw new Error('The checkout worker needs the latest deploy (no /admin/cancel yet).');
+    if (!r.ok) throw new Error(j.error || 'Request failed (' + r.status + ').');
+    return j;
+  }
+  async cxPreview() {
+    const cx = this.state.cx; if (!cx) return;
+    if (!cx.sel.length) return this.cxSet({ plan: null, loading: false, err: 'Pick at least one ticket.' });
+    const ticket = (this.cxTicket = (this.cxTicket || 0) + 1);
+    this.cxSet({ loading: true, err: '' });
+    try { const j = await this.cxCall(true); if (ticket === this.cxTicket) this.cxSet({ plan: j.plan, loading: false }); }
+    catch (e) { if (ticket === this.cxTicket) this.cxSet({ plan: null, loading: false, err: e.message }); }
+  }
+  async cxGo() {
+    const cx = this.state.cx; if (!cx || cx.busy || !cx.plan || !cx.sel.length) return;
+    this.cxSet({ busy: true, err: '' });
+    try {
+      const j = await this.cxCall(false), d = j.done || {};
+      const lines = [];
+      lines.push(d.action === 'refund' ? 'Refunded ' + money2(d.amount) + ' in Stripe' + (d.refundId ? ' (' + d.refundId + ')' : '') + '.' : d.action === 'void' || d.action === 'delete' ? 'Voided the Stripe invoice.' : 'Nothing to charge or refund in Stripe.');
+      if (d.newInvoice) lines.push('Sent a new invoice for ' + money2(d.newInvoiceAmount) + ' for the tickets that stay.');
+      lines.push(j.emailed ? 'Emailed the cancellation confirmation to ' + (cx.o.email || 'the buyer') + '.' : cx.email ? 'The email didn’t go out. Send the buyer a quick note yourself.' : 'No email sent.');
+      lines.push('Order ' + cx.o.id + ' is updated on this page and the counts are adjusted.');
+      this.cxSet({ busy: false, done: lines });
+      if (!this.props.demo) this.load();
+    } catch (e) { this.cxSet({ busy: false, err: e.message }); }
   }
   renderVals() {
     const st = this.state, demo = !!this.props.demo, d = st.data;
@@ -560,8 +635,41 @@ class Component extends DCLogic {
     const rows = att.filter(a => !q || [a.first, a.last, a.email, a.company, a.o.id].join(' ').toLowerCase().includes(q)).map(a => ({
       name: pname(a) || '—', email: a.email || '', tier: tn(a.tier).toUpperCase() + (a.o.source === 'advisory' ? ' · ADV' : ''), tierColor: a.tier === 'ga' ? '#BFBFBF' : '#20FC8F',
       company: [a.company, a.title].filter(Boolean).join(' · ') || '—', winter: winterText(a), workshops: (a.ws || []).filter(x => x !== 'na').map(x => WS[x] || x).join(', ') || (a.ws && a.ws.includes('na') ? 'N/A' : 'Pending'),
-      shirt: a.size || '—', know: a.know || '—', rep: repOf(a.o) ? repName(repOf(a.o)) : '—', order: a.o.id, editLink: () => this.editLink(a.o, a.i)
+      shirt: a.size || '—', know: a.know || '—', rep: repOf(a.o) ? repName(repOf(a.o)) : '—', order: a.o.id, editLink: () => this.editLink(a.o, a.i), cancel: () => this.openCancel(a.o, a.i)
     }));
+    /* ---------- Cancel modal + cancelled list ---------- */
+    const cx = st.cx, cxo = cx ? cx.o : null;
+    const chipOf = (on, name, sub, toggle) => ({ name, sub, toggle, box: on ? '[×]' : '[ ]', mark: on ? '#FF273B' : '#8C8C8C', bg: on ? '#1F0B0D' : 'transparent', border: on ? '#FF273B' : '#343434' });
+    const cxTix = cxo ? cxo.attendees.map((a, i) => chipOf(cx.sel.includes(i), pname(a) || 'Ticket ' + (i + 1), [tn(a.tier), a.email, i === cxo.buyer ? 'buyer' : ''].filter(Boolean).join(' · '), () => { const sel = cx.sel.includes(i) ? cx.sel.filter(x => x !== i) : cx.sel.concat(i).sort((x, y) => x - y); this.cxSet({ sel, plan: null }, true); })) : [];
+    const cxAllOn = !!cxo && cx.sel.length === cxo.attendees.length;
+    const cxMail = chipOf(!!cx && cx.email, 'Email the buyer a cancellation confirmation', cxo ? (cxo.email || (cxo.attendees[cxo.buyer] || {}).email || '') : '', () => this.cxSet({ email: !cx.email, plan: null }, true));
+    cxMail.border = cx && cx.email ? '#20FC8F' : '#343434'; cxMail.mark = cx && cx.email ? '#20FC8F' : '#8C8C8C'; cxMail.bg = cx && cx.email ? '#0D1F16' : 'transparent'; cxMail.box = cx && cx.email ? '[✓]' : '[ ]';
+    const nSel = cx ? cx.sel.length : 0;
+    const cxRecs = [];
+    (d ? (d.cancelled || []).concat(orders) : []).forEach(o => (o.cancellations || []).forEach(c => cxRecs.push({ o, c })));
+    cxRecs.sort((x, y) => String(y.c.at).localeCompare(String(x.c.at)));
+    const cxRows = cxRecs.map(({ o, c }) => {
+      const b = o.buyerCancelled || o.attendees[o.buyer] || {};
+      return {
+        when: new Date(c.at).toLocaleString([], { month: 'short', day: 'numeric', hour: 'numeric', minute: '2-digit' }), order: o.id,
+        scope: c.all ? 'WHOLE ORDER' : c.tickets.length + ' OF ' + (c.tickets.length + o.attendees.length) + ' TICKETS',
+        names: c.tickets.map(t => t.name + ' (' + tn(t.tier) + ')').join(', '), buyer: 'Buyer: ' + ([b.first ? pname(b) : b.name, o.email].filter(Boolean).join(' · ')),
+        money: c.action === 'refund' ? 'Refunded ' + money2(c.amount) : c.action === 'void' || c.action === 'delete' ? 'Invoice voided (' + money2(c.amount) + ')' + (c.newInvoice ? ' · new invoice ' + money2(c.newInvoiceAmount) : '') : 'Nothing to refund',
+        email: c.emailed ? 'SENT' : 'NOT SENT', emailColor: c.emailed ? '#20FC8F' : '#8C8C8C'
+      };
+    });
+    const cxVals = {
+      cxDisplay: cx ? 'flex' : 'none', cxOrder: cxo ? cxo.id : '', cxTitle: cxo ? (cxAllOn ? 'Cancel the whole order' : 'Cancel ' + nSel + (nSel === 1 ? ' ticket' : ' tickets')) : '',
+      cxSub: cxo ? [cxo.attendees.length + (cxo.attendees.length === 1 ? ' ticket' : ' tickets'), cxo.status === 'invoiced' ? 'Pay later · invoice ' + money2(cxo.amountDue ?? cxo.total) + ' due' : 'Paid ' + money2(cxo.paidTotal ?? cxo.total), 'Buyer: ' + (cxo.email || (cxo.attendees[cxo.buyer] || {}).email || '')].join(' · ') : '',
+      cxFormDisplay: cx && !cx.done ? 'flex' : 'none', cxDoneDisplay: cx && cx.done ? 'flex' : 'none', cxDoneLines: cx && cx.done ? cx.done : [],
+      cxTix, cxMail, cxAll: () => cxo && this.cxSet({ sel: cxAllOn ? [] : cxo.attendees.map((_, i) => i), plan: null }, true), cxAllLabel: cxAllOn ? 'CLEAR' : 'SELECT ALL (WHOLE ORDER)',
+      cxPlan: cx && cx.plan && !cx.loading ? cx.plan.lines : [], cxLoadingDisplay: cx && cx.loading ? 'block' : 'none',
+      cxErr: cx ? cx.err : '', cxErrDisplay: cx && cx.err ? 'block' : 'none',
+      cxBusy: !cx || cx.busy || cx.loading || !cx.plan || !nSel, cxGoOpacity: !cx || cx.busy || cx.loading || !cx.plan || !nSel ? '.45' : '1',
+      cxGoLabel: cx && cx.busy ? 'CANCELLING…' : '> ' + (cxAllOn ? 'CANCEL WHOLE ORDER' : 'CANCEL ' + nSel + (nSel === 1 ? ' TICKET' : ' TICKETS')),
+      cxGo: () => this.cxGo(), cxClose: () => this.setState({ cx: null }),
+      cxRows, noCancelled: !cxRows.length, cxListDisplay: cxRows.length ? 'block' : 'none', cxCount: String(cxRows.length)
+    };
     const upd = st.updated ? st.updated.toLocaleTimeString([], { hour: 'numeric', minute: '2-digit', second: '2-digit' }) : '';
     return {
       authed, needKey: !authed, canSignOut: authed && !demo,
@@ -577,6 +685,7 @@ class Component extends DCLogic {
       repListDisplay: (st.repOpen || st.rep) ? 'block' : 'none', repListLabel: (st.repOpen || st.rep) ? '▾ HIDE LIST' : '▸ SHOW LIST', toggleRepList: () => this.setState({ repOpen: !(st.repOpen || st.rep), rep: (st.repOpen || st.rep) ? null : st.rep }), downloadReps,
       custStats, custChips, custRows, noCust: !custRows.length, cq: st.cq, setCq: e => this.setState({ cq: e.target.value }), downloadCustomers,
       dayChips, dayRows, dayPeople, noDays: !dayRows.length, hasDay: !!sel, dayDisplay: sel ? 'flex' : 'none', dayTitle: sel ? dayLabel(sel.k) + ' · ' + dayPeople.length + (dayPeople.length === 1 ? ' person' : ' people') + (sel.g ? ' · Day ' + sel.g[0] + ': ' + sel.g[2] : sel.perk ? ' · ' + sel.perk : '') : '', clearDay: () => this.setState({ day: null }), downloadDays, dayCsvLabel: sel ? 'THIS DAY CSV' : 'DOWNLOAD CSV',
+      ...cxVals,
       rows, editMsg: st.editMsg || '', editMsgDisplay: st.editMsg ? 'block' : 'none', attendeeCount: String(att.length), q: st.q, setQ: e => this.setState({ q: e.target.value })
     };
   }
